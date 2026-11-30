@@ -676,6 +676,7 @@ document.querySelectorAll("[data-zip]").forEach(form => {
       zip.setCustomValidity("ZIP code must be 5 digits"); zip.reportValidity(); return;
     }
     if(zip) zip.setCustomValidity("");
+    /* JJ double-submit guard */ if(f.dataset.jjSending==="1"){return;} f.dataset.jjSending="1"; var _jjBtn=f.querySelector('[type="submit"]'); if(_jjBtn){_jjBtn.disabled=true; _jjBtn.dataset.jjLabel=_jjBtn.textContent; _jjBtn.textContent="Sending\u2026";} window.addEventListener("pageshow",function(ev){if(ev.persisted){f.dataset.jjSending=""; if(_jjBtn){_jjBtn.disabled=false; if(_jjBtn.dataset.jjLabel){_jjBtn.textContent=_jjBtn.dataset.jjLabel;}}}},{once:true});
     // --- wait for any in-progress photo upload to finish before sending ---
     var _submitBtn = f.querySelector('[type="submit"]');
     if(ucWidget){
@@ -695,7 +696,7 @@ document.querySelectorAll("[data-zip]").forEach(form => {
         }
       }
     }
-    const data=Object.fromEntries(new FormData(f).entries());
+    if(_jjBtn){_jjBtn.disabled=true; _jjBtn.textContent="Sending\u2026";} const data=Object.fromEntries(new FormData(f).entries());
         try {
           ["gclid","wbraid","gbraid"].forEach(function(k){
             var v = sessionStorage.getItem("jj_"+k);

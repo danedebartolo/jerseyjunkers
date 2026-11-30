@@ -348,7 +348,8 @@ Serving Monmouth, Ocean, Middlesex, Mercer &amp; Somerset counties &middot; Sinc
     var em=f.querySelector('input[name="email"]');
     if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){em.setCustomValidity("Enter a valid email");em.reportValidity();return;}if(em)em.setCustomValidity("");
     if(zp&&zp.value&&!/^\d{5}$/.test(zp.value)){zp.setCustomValidity("Enter a 5-digit ZIP");zp.reportValidity();return;}if(zp)zp.setCustomValidity("");
-        // --- wait for any in-progress photo upload to finish before sending ---
+        /* JJ double-submit guard */ if(f.dataset.jjSending==="1"){return;} f.dataset.jjSending="1"; var _jjBtn=f.querySelector('[type="submit"]'); if(_jjBtn){_jjBtn.disabled=true; _jjBtn.dataset.jjLabel=_jjBtn.textContent; _jjBtn.textContent="Sending\u2026";} window.addEventListener("pageshow",function(ev){if(ev.persisted){f.dataset.jjSending=""; if(_jjBtn){_jjBtn.disabled=false; if(_jjBtn.dataset.jjLabel){_jjBtn.textContent=_jjBtn.dataset.jjLabel;}}}},{once:true});
+    // --- wait for any in-progress photo upload to finish before sending ---
     var _ucW=null;
     try{ var _ucEl=f.querySelector('[role="uploadcare-uploader"]'); if(_ucEl&&window.uploadcare){ _ucW=uploadcare.MultipleWidget(_ucEl); } }catch(_){}
     if(_ucW){
@@ -361,7 +362,7 @@ Serving Monmouth, Ocean, Middlesex, Mercer &amp; Somerset counties &middot; Sinc
         finally{ if(_sb){ _sb.disabled=false; if(_sb.dataset._t){_sb.textContent=_sb.dataset._t;} } }
       }
     }
-var data=Object.fromEntries(new FormData(f).entries());
+if(_jjBtn){_jjBtn.disabled=true; _jjBtn.textContent="Sending\u2026";} var data=Object.fromEntries(new FormData(f).entries());
     data.source="ad-garage-cleanout-nj";
     try{["gclid","wbraid","gbraid"].forEach(function(k){var v=sessionStorage.getItem("jj_"+k);if(v)data[k]=v;});}catch(_){}
     try{ await fetch(HOOK, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),keepalive:true}); }catch(_){}
