@@ -553,13 +553,19 @@ function gtag_report_conversion(url) {
 </div>
 <style>
 .loadpicker{margin-top:40px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 2px 16px rgba(0,0,0,.06);overflow:hidden}
-.lp-tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--cloud);border-bottom:1px solid var(--line)}
-.lp-tab{position:relative;appearance:none;border:0;background:none;cursor:pointer;padding:15px 6px 13px;font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:14px;color:#6f6c63;border-right:1px solid var(--line);transition:background .12s,color .12s;line-height:1.1}
+.lp-prompt{text-align:center;padding:15px 16px 14px;background:#fff;font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:12.5px;color:#7c7869;line-height:1.4}
+.lp-prompt b{color:var(--ink)}
+.lp-tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--cloud);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lp-tab{position:relative;appearance:none;border:0;background:none;cursor:pointer;padding:16px 6px 15px;font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:14px;color:#6f6c63;border-right:1px solid var(--line);transition:background .12s,color .12s,box-shadow .12s;line-height:1.1}
 .lp-tab:last-child{border-right:0}
 .lp-tab .lp-tsub{display:block;font-size:12px;font-weight:900;letter-spacing:.02em;color:#a7a295;margin-top:4px}
-.lp-tab:hover,.lp-tab.on{background:#fff;color:var(--ink)}
+.lp-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:transparent;transition:background .12s}
+.lp-tab:hover{background:#FFF4CE;color:var(--ink)}
+.lp-tab:hover .lp-tsub{color:var(--ink)}
+.lp-tab:hover::after{background:rgba(245,196,0,.55)}
+.lp-tab.on{background:#fff;color:var(--ink);box-shadow:0 -3px 12px rgba(0,0,0,.06)}
 .lp-tab.on .lp-tsub{color:var(--ink)}
-.lp-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--gold)}
+.lp-tab.on::after{background:var(--gold)}
 .popbadge{display:inline-block;background:var(--gold);color:var(--ink);font-family:'Archivo',sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.07em;padding:3px 9px;border-radius:5px;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
 .lp-bar{overflow:hidden;max-height:0;opacity:0;background:var(--gold);color:var(--ink);text-align:center;font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.11em;font-size:12px;padding:0 14px;transition:max-height .22s ease,opacity .2s ease,padding .22s ease}
 .lp-bar.show{max-height:48px;opacity:1;padding:11px 14px;border-bottom:1px solid var(--line)}
@@ -582,12 +588,13 @@ function gtag_report_conversion(url) {
 .meter{justify-content:center}
 .lp-photo{justify-content:center}
 .lp-price{font-size:42px}
-.lp-tabs{gap:6px;padding:9px}
-.lp-tab{font-size:11.5px;padding:11px 3px;border-radius:11px}
+.lp-prompt{font-size:11.5px;letter-spacing:.03em;padding:13px 14px 12px}
+.lp-tab{font-size:11.5px;padding:13px 3px 12px}
 .lp-tab .lp-tsub{font-size:11px}
 }
 </style>
 <div class="loadpicker">
+<div class="lp-prompt">&#128071; <b>Tap a size</b> to see it &mdash; truck, price &amp; a real load</div>
 <div class="lp-tabs" id="lpTabs">
 <button class="lp-tab" data-i="0" type="button">Minimum<span class="lp-tsub">$199</span></button>
 <button class="lp-tab" data-i="1" type="button">&frac14; Truck<span class="lp-tsub">$399</span></button>
