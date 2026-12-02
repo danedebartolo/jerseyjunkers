@@ -269,33 +269,41 @@ td.price{text-align:right;font-family:'Archivo',sans-serif;font-weight:800;white
 .tier-photo img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
 .tier small{flex:1 1 auto;display:block}
 .tier .tp{margin-top:auto}
-.tstack{display:flex;flex-direction:column;margin-top:44px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
-.trow{display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:center;padding:18px 26px;border-top:1px solid var(--line)}
+.tstack{display:flex;flex-direction:column;margin-top:40px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.trow{display:grid;grid-template-columns:300px 1fr 210px;gap:30px;align-items:center;padding:26px 32px;border-top:1px solid var(--line);transition:background .15s ease}
 .trow:first-child{border-top:0}
-.trow-truck{height:125px;display:flex;align-items:center;justify-content:center}
-.trow-truck img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.trow-copy h3{font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;font-size:18px;margin-bottom:4px;line-height:1.12}
-.trow-copy small{font-size:14.5px;color:#55524a;display:block;margin-bottom:10px}
-.trow-photo{display:inline-flex;align-items:center;gap:9px;background:none;border:0;padding:0;margin:0;cursor:zoom-in;font:inherit;text-align:left}
-.trow-photo img{width:44px;height:44px;border-radius:8px;object-fit:cover;display:block;border:1px solid rgba(0,0,0,.14)}
-.trow-photo span{font-size:12px;font-weight:800;color:var(--navy);font-family:'Archivo',sans-serif;text-transform:uppercase;letter-spacing:.03em;border-bottom:1.5px solid var(--gold);padding-bottom:1px}
+.trow:hover{background:#FCFBF6}
+.trow.pop:hover{background:#FFF3C4}
+.trow-truck{display:flex;align-items:center;justify-content:center}
+.trow-truck img{width:100%;max-width:300px;height:auto;object-fit:contain}
+.trow-copy h3{font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;font-size:22px;margin:0 0 12px;line-height:1.06;display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.meter{display:flex;align-items:center;gap:12px;margin:0 0 13px}
+.meter-track{flex:1;height:10px;border-radius:999px;background:#ECEAE1;overflow:hidden;max-width:230px}
+.meter-fill{height:100%;background:linear-gradient(90deg,#F5C400,#E3B400);border-radius:999px}
+.meter-label{font-size:12px;font-weight:800;color:#8c8778;font-family:'Archivo',sans-serif;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.trow-copy .desc{font-size:15.5px;color:#55524a;margin:0 0 15px;line-height:1.4}
+.trow-photo{display:inline-flex;align-items:center;gap:11px;background:none;border:0;padding:0;margin:0;cursor:zoom-in;font:inherit;text-align:left}
+.trow-photo img{width:54px;height:54px;border-radius:10px;object-fit:cover;display:block;border:1px solid rgba(0,0,0,.14);transition:transform .12s ease}
+.trow-photo:hover img{transform:scale(1.05)}
+.trow-photo span{font-size:12.5px;font-weight:800;color:var(--navy);font-family:'Archivo',sans-serif;text-transform:uppercase;letter-spacing:.03em;border-bottom:1.5px solid var(--gold);padding-bottom:1px}
 .trow-photo:hover span{color:var(--ink)}
-.trow-price{text-align:right;white-space:nowrap}
-.trow-price .tp{display:block;font-family:'Archivo',sans-serif;font-weight:900;font-size:30px}
-.trow-price .tcheck{margin:6px 0 0}
+.trow-price{text-align:center}
+.trow-price .tp{display:block;font-family:'Archivo',sans-serif;font-weight:900;font-size:40px;line-height:1;margin-bottom:14px}
+.trow-price .tbook{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;background:var(--gold);color:var(--ink);font-family:'Archivo',sans-serif;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em;padding:13px 18px;border-radius:999px;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
+.trow-price .tbook:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(245,196,0,.45)}
 .trow.pop{background:#FFF8D6}
-.trow-banner{text-align:center;background:var(--gold);color:var(--ink);font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:12px;padding:10px 14px;border-top:1px solid var(--line)}
-.bestval{display:inline-block;background:var(--ink);color:var(--gold);font-family:'Archivo',sans-serif;font-weight:800;font-size:10px;letter-spacing:.09em;padding:3px 8px;border-radius:4px;text-transform:uppercase;vertical-align:middle;margin-left:8px}
-@media (max-width:640px){
-.trow{grid-template-columns:76px 1fr;grid-template-areas:"truck copy" "price price";column-gap:16px;row-gap:10px;padding:16px;align-items:center}
-.trow-truck{grid-area:truck;height:auto}
-.trow-truck img{width:100%}
-.trow-copy{grid-area:copy}
-.trow-copy h3{font-size:16px}
-.trow-copy small{font-size:13.5px;margin-bottom:8px}
-.trow-price{grid-area:price;text-align:left;display:flex;align-items:center;gap:18px}
-.trow-price .tp{font-size:26px}
-.trow-price .tcheck{margin:0}
+.trow-banner{text-align:center;background:var(--gold);color:var(--ink);font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.11em;font-size:13px;padding:12px 14px;border-top:1px solid var(--line)}
+.bestval{display:inline-block;background:var(--ink);color:var(--gold);font-family:'Archivo',sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.09em;padding:3px 9px;border-radius:5px;text-transform:uppercase;vertical-align:middle}
+@media (max-width:820px){
+.trow{grid-template-columns:1fr;gap:16px;padding:26px 20px;text-align:center}
+.trow-truck img{max-width:330px;margin:0 auto}
+.trow-copy h3{justify-content:center;font-size:20px}
+.meter{justify-content:center}
+.meter-track{max-width:200px}
+.trow-photo{justify-content:center}
+.trow-price{display:flex;flex-direction:column;align-items:center}
+.trow-price .tp{font-size:36px;margin-bottom:12px}
+.trow-price .tbook{width:auto;padding:13px 34px}
 }
 .funnel3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .f3-card{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:24px 22px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
@@ -521,12 +529,11 @@ function gtag_report_conversion(url) {
 .impact-l{font-size:13px;color:#6a675f;margin-top:5px;letter-spacing:.02em}
 @media(max-width:600px){.phero-in{padding:52px 0 54px}.impact-in{gap:20px 34px}.impact-n{font-size:22px}.phero-sub{font-size:15.5px}}
 </style>
-<div class="promobar">Mention code <b>CALL20</b> to save <b>$20.00</b> on your service</div>
 <section class="phero">
 <div class="phero-overlay"></div>
 <div class="wrap phero-in">
-<div class="phero-eyebrow">New Jersey&rsquo;s Junk Removal Company &middot; Since 2012</div>
-<div class="phero-h">Your Junk, Our Mission:<br>Simple, Fast, Gone!</div>
+<div class="phero-eyebrow">Truck-load pricing</div>
+<h1 class="phero-h">Straightforward &amp;<br>simple pricing</h1>
 <p class="phero-sub">Your cost is based on how much space your items take up in our truck. Here&rsquo;s exactly how our pricing works &mdash; tier by tier.</p>
 <a class="btn" href="/book/">Book Online &rarr;</a>
 </div>
@@ -540,38 +547,36 @@ function gtag_report_conversion(url) {
 <section id="tiers" class="band" style="padding:56px 0 64px;scroll-margin-top:110px"><div class="wrap">
 <div class="about-grid" style="margin-bottom:44px;align-items:center">
 <div>
-<div class="kicker">Truck-load pricing</div>
-<h1 style="font-family:'Archivo',sans-serif;font-weight:900;font-stretch:105%;text-transform:uppercase;font-size:clamp(30px,3.8vw,46px);line-height:1.06;margin:14px 0 16px">Straightforward &amp;<br>simple pricing</h1>
-<p>Your junk removal cost is based on how much space your items take up in our truck. Our teams will price your load size to match one of our service tiers below.<br><br><b>We're ready to take as much &mdash; or as little &mdash; as you'd like.</b> And if your job is bigger than one truck? We handle that too &mdash; <a href="#multitruck" style="color:var(--navy);font-weight:800">see how multi-truck jobs work</a></p>
+<p style="margin-top:0"><b>We're ready to take as much &mdash; or as little &mdash; as you'd like.</b> And if your job is bigger than one truck? We handle that too &mdash; <a href="#multitruck" style="color:var(--navy);font-weight:800">see how multi-truck jobs work</a></p>
 </div>
 <img src="/images/36a716_5580415bba124924a3a84416bf518786_1977c9.jpg" alt="Truck load sizes: quarter, half, three-quarter, and full loads" class="about-img" style="background:#fff" loading="lazy">
 </div>
 <div class="tstack">
 <div class="trow">
 <div class="trow-truck"><img loading="lazy" decoding="async" src="/images/36a716_072542fd6fa04ce9a8d2a5f6a6d3253f_1977c9.png" alt="Standard service call"></div>
-<div class="trow-copy"><h3>Standard service call</h3><small>A group of items about the size of a loveseat</small><button type="button" class="trow-photo" data-tier="min"><img loading="lazy" decoding="async" src="/images/36a716_630d717992e749a8ba49c9ececf0a5c5_a552c7.jpg" alt="Minimum load example"><span>See a real load &rarr;</span></button></div>
-<div class="trow-price"><span class="tp">$199</span><a class="tcheck" href="/book/">Book your pickup &rarr;</a></div>
+<div class="trow-copy"><h3>Standard service call</h3><div class="meter"><div class="meter-track"><div class="meter-fill" style="width:13%"></div></div><span class="meter-label">Minimum</span></div><p class="desc">A group of items about the size of a loveseat</p><button type="button" class="trow-photo" data-tier="min"><img loading="lazy" decoding="async" src="/images/36a716_630d717992e749a8ba49c9ececf0a5c5_a552c7.jpg" alt="Minimum load example"><span>See a real load &rarr;</span></button></div>
+<div class="trow-price"><span class="tp">$199</span><a class="tbook" href="/book/">Book this load &rarr;</a></div>
 </div>
 <div class="trow-banner">&#9733; Where most customers land &#9733;</div>
 <div class="trow pop">
-<div class="trow-truck"><img loading="lazy" decoding="async" src="/images/36a716_3983496f51214ad5aca86f0dc1dbd11b_1977c9.png" alt="&frac14; truck load"></div>
-<div class="trow-copy"><h3>&frac14; truck load</h3><small>Fills the bed of ONE extra-large pickup</small><button type="button" class="trow-photo" data-tier="quarter"><img loading="lazy" decoding="async" src="/images/36a716_0854235a275c46649a80d7a5c10cad0a_a552c7.jpg" alt="Quarter load example"><span>See a real load &rarr;</span></button></div>
-<div class="trow-price"><span class="tp">$399</span><a class="tcheck" href="/book/">Book your pickup &rarr;</a></div>
+<div class="trow-truck"><img loading="lazy" decoding="async" src="/images/36a716_3983496f51214ad5aca86f0dc1dbd11b_1977c9.png" alt="Quarter truck load"></div>
+<div class="trow-copy"><h3>&frac14; truck load</h3><div class="meter"><div class="meter-track"><div class="meter-fill" style="width:25%"></div></div><span class="meter-label">&frac14; full</span></div><p class="desc">Fills the bed of ONE extra-large pickup</p><button type="button" class="trow-photo" data-tier="quarter"><img loading="lazy" decoding="async" src="/images/36a716_0854235a275c46649a80d7a5c10cad0a_a552c7.jpg" alt="Quarter load example"><span>See a real load &rarr;</span></button></div>
+<div class="trow-price"><span class="tp">$399</span><a class="tbook" href="/book/">Book this load &rarr;</a></div>
 </div>
 <div class="trow pop">
-<div class="trow-truck"><img loading="lazy" decoding="async" src="/images/36a716_2a510040a639484e96a773afb8c85288_1977c9.png" alt="&frac12; truck load"></div>
-<div class="trow-copy"><h3>&frac12; truck load</h3><small>Fills the beds of TWO extra-large pickups</small><button type="button" class="trow-photo" data-tier="half"><img loading="lazy" decoding="async" src="/images/36a716_ffd77826b1ad40df870d3d4bc5943701_a552c7.png" alt="Half truck load example"><span>See a real load &rarr;</span></button></div>
-<div class="trow-price"><span class="tp">$669</span><a class="tcheck" href="/book/">Book your pickup &rarr;</a></div>
+<div class="trow-truck"><img loading="lazy" decoding="async" src="/images/36a716_2a510040a639484e96a773afb8c85288_1977c9.png" alt="Half truck load"></div>
+<div class="trow-copy"><h3>&frac12; truck load</h3><div class="meter"><div class="meter-track"><div class="meter-fill" style="width:50%"></div></div><span class="meter-label">&frac12; full</span></div><p class="desc">Fills the beds of TWO extra-large pickups</p><button type="button" class="trow-photo" data-tier="half"><img loading="lazy" decoding="async" src="/images/36a716_ffd77826b1ad40df870d3d4bc5943701_a552c7.png" alt="Half truck load example"><span>See a real load &rarr;</span></button></div>
+<div class="trow-price"><span class="tp">$669</span><a class="tbook" href="/book/">Book this load &rarr;</a></div>
 </div>
 <div class="trow">
-<div class="trow-truck"><img loading="lazy" decoding="async" src="/images/36a716_f21ccfb16d0a4c3380ea8929c5cde871_1977c9.png" alt="&frac34; truck load"></div>
-<div class="trow-copy"><h3>&frac34; truck load</h3><small>Fills the beds of THREE extra-large pickups</small><button type="button" class="trow-photo" data-tier="three-quarter"><img loading="lazy" decoding="async" src="/images/36a716_a15159ba0d254b3a89c22381c439da82_a552c7.jpg" alt="Three-quarter truck load example"><span>See a real load &rarr;</span></button></div>
-<div class="trow-price"><span class="tp">$829</span><a class="tcheck" href="/book/">Book your pickup &rarr;</a></div>
+<div class="trow-truck"><img loading="lazy" decoding="async" src="/images/36a716_f21ccfb16d0a4c3380ea8929c5cde871_1977c9.png" alt="Three-quarter truck load"></div>
+<div class="trow-copy"><h3>&frac34; truck load</h3><div class="meter"><div class="meter-track"><div class="meter-fill" style="width:75%"></div></div><span class="meter-label">&frac34; full</span></div><p class="desc">Fills the beds of THREE extra-large pickups</p><button type="button" class="trow-photo" data-tier="three-quarter"><img loading="lazy" decoding="async" src="/images/36a716_a15159ba0d254b3a89c22381c439da82_a552c7.jpg" alt="Three-quarter load example"><span>See a real load &rarr;</span></button></div>
+<div class="trow-price"><span class="tp">$829</span><a class="tbook" href="/book/">Book this load &rarr;</a></div>
 </div>
 <div class="trow">
 <div class="trow-truck"><img loading="lazy" decoding="async" src="/images/36a716_5470ad3c68ce4352aa97d0c5986aa0c4_1977c9.png" alt="Full truck load"></div>
-<div class="trow-copy"><h3>Full truck load <span class="bestval">Best value</span></h3><small>FOUR pickup beds &mdash; more bang for your buck when you fill our truck</small><button type="button" class="trow-photo" data-tier="full"><img loading="lazy" decoding="async" src="/images/36a716_83dd5b8733f44fc8a5eb8d72adb371c8_a552c7.jpg" alt="Full truck load example"><span>See a real load &rarr;</span></button></div>
-<div class="trow-price"><span class="tp">$949</span><a class="tcheck" href="/book/">Book your pickup &rarr;</a></div>
+<div class="trow-copy"><h3>Full truck load <span class="bestval">Best value</span></h3><div class="meter"><div class="meter-track"><div class="meter-fill" style="width:100%"></div></div><span class="meter-label">Full truck</span></div><p class="desc">FOUR pickup beds &mdash; more bang for your buck when you fill our truck</p><button type="button" class="trow-photo" data-tier="full"><img loading="lazy" decoding="async" src="/images/36a716_83dd5b8733f44fc8a5eb8d72adb371c8_a552c7.jpg" alt="Full truck load example"><span>See a real load &rarr;</span></button></div>
+<div class="trow-price"><span class="tp">$949</span><a class="tbook" href="/book/">Book this load &rarr;</a></div>
 </div>
 </div>
 <div style="position:relative;margin-top:36px">
