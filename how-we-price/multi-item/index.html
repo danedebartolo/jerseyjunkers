@@ -551,34 +551,78 @@ function gtag_report_conversion(url) {
 </div>
 <img src="/images/36a716_5580415bba124924a3a84416bf518786_1977c9.jpg" alt="Truck load sizes: quarter, half, three-quarter, and full loads" class="about-img" style="background:#fff" loading="lazy">
 </div>
-<div class="tstack">
-<div class="trow">
-<div class="trow-truck"><img loading="lazy" decoding="async" src="/images/36a716_072542fd6fa04ce9a8d2a5f6a6d3253f_1977c9.png" alt="Standard service call"></div>
-<div class="trow-copy"><h3>Minimum load</h3><div class="meter"><div class="meter-track"><div class="meter-fill" style="width:13%"></div></div><span class="meter-label">Our smallest</span></div><p class="desc">About half a large pickup truck load of junk &mdash; or a single item like a small sofa.</p><button type="button" class="trow-photo" data-tier="min"><img loading="lazy" decoding="async" src="/images/36a716_630d717992e749a8ba49c9ececf0a5c5_a552c7.jpg" alt="Minimum load example"><span>See a real load &rarr;</span></button></div>
-<div class="trow-price"><span class="tp">$199</span></div>
+<style>
+.loadpicker{margin-top:40px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 2px 16px rgba(0,0,0,.06);overflow:hidden}
+.lp-cap{text-align:center;background:var(--gold);color:var(--ink);font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;padding:11px 14px}
+.lp-tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--cloud);border-bottom:1px solid var(--line)}
+.lp-tab{position:relative;appearance:none;border:0;background:none;cursor:pointer;padding:15px 6px 13px;font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:14px;color:#6f6c63;border-right:1px solid var(--line);transition:background .12s,color .12s;line-height:1.1}
+.lp-tab:last-child{border-right:0}
+.lp-tab .lp-tsub{display:block;font-size:12px;font-weight:900;letter-spacing:.02em;color:#a7a295;margin-top:4px}
+.lp-tab:hover,.lp-tab.on{background:#fff;color:var(--ink)}
+.lp-tab.on .lp-tsub{color:var(--ink)}
+.lp-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--gold)}
+.lp-body{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:30px 36px 34px}
+.lp-stage{display:flex;align-items:center;justify-content:center;min-height:240px}
+.lp-truck{width:100%;max-width:460px;height:auto;object-fit:contain}
+.lp-name{font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;font-size:27px;margin:0 0 15px;line-height:1.05;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lp-desc{font-size:16px;color:#55524a;line-height:1.45;margin:14px 0 20px;min-height:2.9em}
+.lp-price{display:block;font-family:'Archivo',sans-serif;font-weight:900;font-size:50px;line-height:1;margin-bottom:6px}
+.lp-pricesub{font-size:12.5px;color:#8c8778;text-transform:uppercase;letter-spacing:.05em;font-weight:800;margin-bottom:22px}
+.lp-photo{display:inline-flex;align-items:center;gap:11px;background:none;border:0;padding:0;margin:0;cursor:zoom-in;font:inherit;text-align:left}
+.lp-photo img{width:58px;height:58px;border-radius:10px;object-fit:cover;border:1px solid rgba(0,0,0,.14);transition:transform .12s;display:block}
+.lp-photo:hover img{transform:scale(1.05)}
+.lp-photo span{font-size:12.5px;font-weight:800;color:var(--navy);font-family:'Archivo',sans-serif;text-transform:uppercase;letter-spacing:.03em;border-bottom:1.5px solid var(--gold);padding-bottom:1px}
+@media(max-width:820px){
+.lp-body{grid-template-columns:1fr;gap:14px;padding:24px 20px 28px;text-align:center}
+.lp-truck{max-width:360px}
+.lp-name{justify-content:center;font-size:23px}
+.meter{justify-content:center}
+.lp-photo{justify-content:center}
+.lp-price{font-size:42px}
+.lp-tab{font-size:12px;padding:13px 4px}
+.lp-tab .lp-tsub{font-size:11px}
+}
+</style>
+<div class="loadpicker">
+<div class="lp-cap">&#9733; Most customers land at a &frac14; or &frac12; truck load &#9733;</div>
+<div class="lp-tabs" id="lpTabs">
+<button class="lp-tab" data-i="0" type="button">Minimum<span class="lp-tsub">$199</span></button>
+<button class="lp-tab" data-i="1" type="button">&frac14; Truck<span class="lp-tsub">$399</span></button>
+<button class="lp-tab" data-i="2" type="button">&frac12; Truck<span class="lp-tsub">$669</span></button>
+<button class="lp-tab" data-i="3" type="button">&frac34; Truck<span class="lp-tsub">$829</span></button>
+<button class="lp-tab" data-i="4" type="button">Full Truck<span class="lp-tsub">$949</span></button>
 </div>
-<div class="trow-banner">&#9733; Where most customers land &#9733;</div>
-<div class="trow pop">
-<div class="trow-truck"><img loading="lazy" decoding="async" src="/images/36a716_3983496f51214ad5aca86f0dc1dbd11b_1977c9.png" alt="Quarter truck load"></div>
-<div class="trow-copy"><h3>&frac14; truck load</h3><div class="meter"><div class="meter-track"><div class="meter-fill" style="width:25%"></div></div><span class="meter-label">&frac14; full</span></div><p class="desc">The equivalent of one large pickup truck load of junk.</p><button type="button" class="trow-photo" data-tier="quarter"><img loading="lazy" decoding="async" src="/images/36a716_0854235a275c46649a80d7a5c10cad0a_a552c7.jpg" alt="Quarter load example"><span>See a real load &rarr;</span></button></div>
-<div class="trow-price"><span class="tp">$399</span></div>
-</div>
-<div class="trow pop">
-<div class="trow-truck"><img loading="lazy" decoding="async" src="/images/36a716_2a510040a639484e96a773afb8c85288_1977c9.png" alt="Half truck load"></div>
-<div class="trow-copy"><h3>&frac12; truck load</h3><div class="meter"><div class="meter-track"><div class="meter-fill" style="width:50%"></div></div><span class="meter-label">&frac12; full</span></div><p class="desc">The equivalent of two large pickup truck loads of junk.</p><button type="button" class="trow-photo" data-tier="half"><img loading="lazy" decoding="async" src="/images/36a716_ffd77826b1ad40df870d3d4bc5943701_a552c7.png" alt="Half truck load example"><span>See a real load &rarr;</span></button></div>
-<div class="trow-price"><span class="tp">$669</span></div>
-</div>
-<div class="trow">
-<div class="trow-truck"><img loading="lazy" decoding="async" src="/images/36a716_f21ccfb16d0a4c3380ea8929c5cde871_1977c9.png" alt="Three-quarter truck load"></div>
-<div class="trow-copy"><h3>&frac34; truck load</h3><div class="meter"><div class="meter-track"><div class="meter-fill" style="width:75%"></div></div><span class="meter-label">&frac34; full</span></div><p class="desc">The equivalent of three large pickup truck loads of junk.</p><button type="button" class="trow-photo" data-tier="three-quarter"><img loading="lazy" decoding="async" src="/images/36a716_a15159ba0d254b3a89c22381c439da82_a552c7.jpg" alt="Three-quarter load example"><span>See a real load &rarr;</span></button></div>
-<div class="trow-price"><span class="tp">$829</span></div>
-</div>
-<div class="trow">
-<div class="trow-truck"><img loading="lazy" decoding="async" src="/images/36a716_5470ad3c68ce4352aa97d0c5986aa0c4_1977c9.png" alt="Full truck load"></div>
-<div class="trow-copy"><h3>Full truck load <span class="bestval">Best value</span></h3><div class="meter"><div class="meter-track"><div class="meter-fill" style="width:100%"></div></div><span class="meter-label">Full truck</span></div><p class="desc">The equivalent of four large pickup truck loads of junk.</p><button type="button" class="trow-photo" data-tier="full"><img loading="lazy" decoding="async" src="/images/36a716_83dd5b8733f44fc8a5eb8d72adb371c8_a552c7.jpg" alt="Full truck load example"><span>See a real load &rarr;</span></button></div>
-<div class="trow-price"><span class="tp">$949</span></div>
+<div class="lp-body">
+<div class="lp-stage"><img class="lp-truck" id="lpTruck" loading="lazy" src="/images/36a716_3983496f51214ad5aca86f0dc1dbd11b_1977c9.png" alt="Quarter truck load"></div>
+<div class="lp-info">
+<h3 class="lp-name" id="lpName">&frac14; truck load</h3>
+<div class="meter"><div class="meter-track"><div class="meter-fill" id="lpFill" style="width:25%"></div></div><span class="meter-label" id="lpLabel">&frac14; full</span></div>
+<p class="lp-desc" id="lpDesc">The equivalent of one large pickup truck load of junk.</p>
+<span class="lp-price" id="lpPrice">$399</span>
+<div class="lp-pricesub">Labor, loading &amp; disposal included</div>
+<button class="lp-photo trow-photo" id="lpPhoto" type="button"><img id="lpPhotoImg" loading="lazy" src="/images/36a716_0854235a275c46649a80d7a5c10cad0a_a552c7.jpg" alt="Quarter load example"><span>See a real load &rarr;</span></button>
 </div>
 </div>
+</div>
+<script>
+(function(){
+ var T=[
+  {n:'Minimum load',f:12,l:'Our smallest',p:'$199',d:'About half a large pickup truck load of junk &mdash; or a single item like a small sofa.',i:'/images/36a716_072542fd6fa04ce9a8d2a5f6a6d3253f_1977c9.png',ph:'/images/36a716_630d717992e749a8ba49c9ececf0a5c5_a552c7.jpg',b:''},
+  {n:'&frac14; truck load',f:25,l:'&frac14; full',p:'$399',d:'The equivalent of one large pickup truck load of junk.',i:'/images/36a716_3983496f51214ad5aca86f0dc1dbd11b_1977c9.png',ph:'/images/36a716_0854235a275c46649a80d7a5c10cad0a_a552c7.jpg',b:''},
+  {n:'&frac12; truck load',f:50,l:'&frac12; full',p:'$669',d:'The equivalent of two large pickup truck loads of junk.',i:'/images/36a716_2a510040a639484e96a773afb8c85288_1977c9.png',ph:'/images/36a716_ffd77826b1ad40df870d3d4bc5943701_a552c7.png',b:''},
+  {n:'&frac34; truck load',f:75,l:'&frac34; full',p:'$829',d:'The equivalent of three large pickup truck loads of junk.',i:'/images/36a716_f21ccfb16d0a4c3380ea8929c5cde871_1977c9.png',ph:'/images/36a716_a15159ba0d254b3a89c22381c439da82_a552c7.jpg',b:''},
+  {n:'Full truck load',f:100,l:'Full truck',p:'$949',d:'The equivalent of four large pickup truck loads of junk.',i:'/images/36a716_5470ad3c68ce4352aa97d0c5986aa0c4_1977c9.png',ph:'/images/36a716_83dd5b8733f44fc8a5eb8d72adb371c8_a552c7.jpg',b:'Best value'}
+ ];
+ var truck=document.getElementById('lpTruck'),nm=document.getElementById('lpName'),fill=document.getElementById('lpFill'),label=document.getElementById('lpLabel'),desc=document.getElementById('lpDesc'),price=document.getElementById('lpPrice'),photo=document.getElementById('lpPhotoImg');
+ var tabs=[].slice.call(document.querySelectorAll('#lpTabs .lp-tab'));
+ var sel=1;
+ function show(k){var t=T[k];truck.src=t.i;truck.alt=t.n;nm.innerHTML=t.n+(t.b?' <span class="bestval">'+t.b+'</span>':'');fill.style.width=t.f+'%';label.innerHTML=t.l;desc.innerHTML=t.d;price.textContent=t.p;photo.src=t.ph;photo.alt=t.n+' real load example';tabs.forEach(function(b,j){b.classList.toggle('on',j===k);});}
+ tabs.forEach(function(b,k){b.addEventListener('mouseenter',function(){show(k);});b.addEventListener('focus',function(){show(k);});b.addEventListener('click',function(){sel=k;show(k);});});
+ document.getElementById('lpTabs').addEventListener('mouseleave',function(){show(sel);});
+ show(sel);
+})();
+</script>
+
 <div style="text-align:center;margin-top:34px">
 <a class="btn" href="/book/" style="font-size:16px;padding:16px 38px">Book your appointment &rarr;</a>
 <p style="font-size:14.5px;color:#6a675f;margin:15px auto 0;max-width:40ch">No need to pick a size &mdash; just book a time. Our team comes out, sizes up your load, and gives you the price before any work starts.</p>
