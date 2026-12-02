@@ -561,8 +561,9 @@ function gtag_report_conversion(url) {
 .lp-tab.on .lp-tsub{color:var(--ink)}
 .lp-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--gold)}
 .popbadge{display:inline-block;background:var(--gold);color:var(--ink);font-family:'Archivo',sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.07em;padding:3px 9px;border-radius:5px;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
-.lp-flag{margin:0 0 15px}
-.lp-flag:empty{display:none}
+.lp-bar{overflow:hidden;max-height:0;opacity:0;background:var(--gold);color:var(--ink);text-align:center;font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.11em;font-size:12px;padding:0 14px;transition:max-height .22s ease,opacity .2s ease,padding .22s ease}
+.lp-bar.show{max-height:48px;opacity:1;padding:11px 14px;border-bottom:1px solid var(--line)}
+.lp-bar.best{background:var(--ink);color:var(--gold)}
 .lp-body{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:30px 36px 34px}
 .lp-stage{display:flex;align-items:center;justify-content:center;min-height:240px}
 .lp-truck{width:100%;max-width:460px;height:auto;object-fit:contain}
@@ -594,11 +595,11 @@ function gtag_report_conversion(url) {
 <button class="lp-tab" data-i="3" type="button">&frac34; Truck<span class="lp-tsub">$829</span></button>
 <button class="lp-tab" data-i="4" type="button">Full Truck<span class="lp-tsub">$949</span></button>
 </div>
+<div class="lp-bar show" id="lpBar">&#9733; Most common choice</div>
 <div class="lp-body">
 <div class="lp-stage"><img class="lp-truck" id="lpTruck" loading="lazy" src="/images/36a716_3983496f51214ad5aca86f0dc1dbd11b_1977c9.png" alt="Quarter truck load"></div>
 <div class="lp-info">
 <h3 class="lp-name" id="lpName">&frac14; truck load</h3>
-<div class="lp-flag" id="lpFlag"><span class="popbadge">&#9733; Most common</span></div>
 <div class="meter"><div class="meter-track"><div class="meter-fill" id="lpFill" style="width:25%"></div></div><span class="meter-label" id="lpLabel">&frac14; full</span></div>
 <p class="lp-desc" id="lpDesc">The equivalent of one large pickup truck load of junk.</p>
 <span class="lp-price" id="lpPrice">$399</span>
@@ -616,10 +617,10 @@ function gtag_report_conversion(url) {
   {n:'&frac34; truck load',f:75,l:'&frac34; full',p:'$829',d:'The equivalent of three large pickup truck loads of junk.',i:'/images/36a716_f21ccfb16d0a4c3380ea8929c5cde871_1977c9.png',ph:'/images/36a716_a15159ba0d254b3a89c22381c439da82_a552c7.jpg',b:''},
   {n:'Full truck load',f:100,l:'Full truck',p:'$949',d:'The equivalent of four large pickup truck loads of junk.',i:'/images/36a716_5470ad3c68ce4352aa97d0c5986aa0c4_1977c9.png',ph:'/images/36a716_83dd5b8733f44fc8a5eb8d72adb371c8_a552c7.jpg',b:'<span class="bestval">Best value</span>'}
  ];
- var truck=document.getElementById('lpTruck'),nm=document.getElementById('lpName'),flag=document.getElementById('lpFlag'),fill=document.getElementById('lpFill'),label=document.getElementById('lpLabel'),desc=document.getElementById('lpDesc'),price=document.getElementById('lpPrice'),photo=document.getElementById('lpPhotoImg');
+ var truck=document.getElementById('lpTruck'),nm=document.getElementById('lpName'),bar=document.getElementById('lpBar'),fill=document.getElementById('lpFill'),label=document.getElementById('lpLabel'),desc=document.getElementById('lpDesc'),price=document.getElementById('lpPrice'),photo=document.getElementById('lpPhotoImg');
  var tabs=[].slice.call(document.querySelectorAll('#lpTabs .lp-tab'));
  var sel=1;
- function show(k){var t=T[k];truck.src=t.i;truck.alt=t.n;nm.innerHTML=t.n;flag.innerHTML=t.b||'';fill.style.width=t.f+'%';label.innerHTML=t.l;desc.innerHTML=t.d;price.textContent=t.p;photo.src=t.ph;photo.alt=t.n+' real load example';tabs.forEach(function(b,j){b.classList.toggle('on',j===k);});}
+ function show(k){var t=T[k];truck.src=t.i;truck.alt=t.n;nm.innerHTML=t.n;if(k===1||k===2){bar.innerHTML='\u2605 Most common choice';bar.className='lp-bar show';}else if(k===4){bar.innerHTML='\u2605 Best value';bar.className='lp-bar best show';}else{bar.className='lp-bar';}fill.style.width=t.f+'%';label.innerHTML=t.l;desc.innerHTML=t.d;price.textContent=t.p;photo.src=t.ph;photo.alt=t.n+' real load example';tabs.forEach(function(b,j){b.classList.toggle('on',j===k);});}
  tabs.forEach(function(b,k){b.addEventListener('mouseenter',function(){show(k);});b.addEventListener('focus',function(){show(k);});b.addEventListener('click',function(){sel=k;show(k);});});
  document.getElementById('lpTabs').addEventListener('mouseleave',function(){show(sel);});
  show(sel);
