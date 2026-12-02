@@ -628,11 +628,9 @@ function gtag_report_conversion(url) {
  ];
  var truck=document.getElementById('lpTruck'),nm=document.getElementById('lpName'),bar=document.getElementById('lpBar'),fill=document.getElementById('lpFill'),label=document.getElementById('lpLabel'),desc=document.getElementById('lpDesc'),price=document.getElementById('lpPrice'),photo=document.getElementById('lpPhotoImg');
  var tabs=[].slice.call(document.querySelectorAll('#lpTabs .lp-tab'));
- var sel=0;
- function show(k){var t=T[k];truck.src=t.i;truck.alt=t.n;nm.innerHTML=t.n;if(k===1||k===2){bar.innerHTML='\u2605 Most customers find themselves here \u2605';bar.className='lp-bar show';}else if(k===4){bar.innerHTML='\u2605 Best value';bar.className='lp-bar best show';}else{bar.className='lp-bar';}fill.style.width=t.f+'%';label.innerHTML=t.l;desc.innerHTML=t.d;price.textContent=t.p;photo.src=t.ph;photo.alt=t.n+' real load example';tabs.forEach(function(b,j){b.classList.toggle('on',j===k);});}
- tabs.forEach(function(b,k){b.addEventListener('mouseenter',function(){show(k);});b.addEventListener('focus',function(){show(k);});b.addEventListener('click',function(){sel=k;show(k);});});
- document.getElementById('lpTabs').addEventListener('mouseleave',function(){show(sel);});
- show(sel);
+  function show(k){var t=T[k];truck.src=t.i;truck.alt=t.n;nm.innerHTML=t.n;if(k===1||k===2){bar.innerHTML='\u2605 Most customers find themselves here \u2605';bar.className='lp-bar show';}else if(k===4){bar.innerHTML='\u2605 Best value';bar.className='lp-bar best show';}else{bar.className='lp-bar';}fill.style.width=t.f+'%';label.innerHTML=t.l;desc.innerHTML=t.d;price.textContent=t.p;photo.src=t.ph;photo.alt=t.n+' real load example';tabs.forEach(function(b,j){b.classList.toggle('on',j===k);});}
+ tabs.forEach(function(b,k){b.addEventListener('mouseenter',function(){show(k);});b.addEventListener('focus',function(){show(k);});b.addEventListener('click',function(){show(k);});});
+ show(0);
 })();
 </script>
 
