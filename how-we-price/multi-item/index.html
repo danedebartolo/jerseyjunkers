@@ -604,16 +604,16 @@ function gtag_report_conversion(url) {
 <button class="lp-tab" data-i="3" type="button">&frac34; Truck<span class="lp-tsub">$829</span></button>
 <button class="lp-tab" data-i="4" type="button">Full Truck<span class="lp-tsub">$949</span></button>
 </div>
-<div class="lp-bar show" id="lpBar">&#9733; Most common choice</div>
+<div class="lp-bar" id="lpBar"></div>
 <div class="lp-body">
-<div class="lp-stage"><img class="lp-truck" id="lpTruck" loading="lazy" src="/images/36a716_3983496f51214ad5aca86f0dc1dbd11b_1977c9.png" alt="Quarter truck load"></div>
+<div class="lp-stage"><img class="lp-truck" id="lpTruck" loading="lazy" src="/images/36a716_072542fd6fa04ce9a8d2a5f6a6d3253f_1977c9.png" alt="Minimum load"></div>
 <div class="lp-info">
-<h3 class="lp-name" id="lpName">&frac14; truck load</h3>
-<div class="meter"><div class="meter-track"><div class="meter-fill" id="lpFill" style="width:25%"></div></div><span class="meter-label" id="lpLabel">&frac14; full</span></div>
-<p class="lp-desc" id="lpDesc">The equivalent of one large pickup truck load of junk.</p>
-<span class="lp-price" id="lpPrice">$399</span>
+<h3 class="lp-name" id="lpName">Minimum load</h3>
+<div class="meter"><div class="meter-track"><div class="meter-fill" id="lpFill" style="width:12%"></div></div><span class="meter-label" id="lpLabel">Our smallest</span></div>
+<p class="lp-desc" id="lpDesc">About half a large pickup truck load of junk &mdash; or a single item like a small sofa.</p>
+<span class="lp-price" id="lpPrice">$199</span>
 <div class="lp-pricesub">Labor, loading &amp; disposal included</div>
-<button class="lp-photo trow-photo" id="lpPhoto" type="button"><img id="lpPhotoImg" loading="lazy" src="/images/36a716_0854235a275c46649a80d7a5c10cad0a_a552c7.jpg" alt="Quarter load example"><span>See a real load &rarr;</span></button>
+<button class="lp-photo trow-photo" id="lpPhoto" type="button"><img id="lpPhotoImg" loading="lazy" src="/images/36a716_630d717992e749a8ba49c9ececf0a5c5_a552c7.jpg" alt="Minimum load example"><span>See a real load &rarr;</span></button>
 </div>
 </div>
 </div>
@@ -628,8 +628,8 @@ function gtag_report_conversion(url) {
  ];
  var truck=document.getElementById('lpTruck'),nm=document.getElementById('lpName'),bar=document.getElementById('lpBar'),fill=document.getElementById('lpFill'),label=document.getElementById('lpLabel'),desc=document.getElementById('lpDesc'),price=document.getElementById('lpPrice'),photo=document.getElementById('lpPhotoImg');
  var tabs=[].slice.call(document.querySelectorAll('#lpTabs .lp-tab'));
- var sel=1;
- function show(k){var t=T[k];truck.src=t.i;truck.alt=t.n;nm.innerHTML=t.n;if(k===1||k===2){bar.innerHTML='\u2605 Most common choice';bar.className='lp-bar show';}else if(k===4){bar.innerHTML='\u2605 Best value';bar.className='lp-bar best show';}else{bar.className='lp-bar';}fill.style.width=t.f+'%';label.innerHTML=t.l;desc.innerHTML=t.d;price.textContent=t.p;photo.src=t.ph;photo.alt=t.n+' real load example';tabs.forEach(function(b,j){b.classList.toggle('on',j===k);});}
+ var sel=0;
+ function show(k){var t=T[k];truck.src=t.i;truck.alt=t.n;nm.innerHTML=t.n;if(k===1||k===2){bar.innerHTML='\u2605 Most customers find themselves here \u2605';bar.className='lp-bar show';}else if(k===4){bar.innerHTML='\u2605 Best value';bar.className='lp-bar best show';}else{bar.className='lp-bar';}fill.style.width=t.f+'%';label.innerHTML=t.l;desc.innerHTML=t.d;price.textContent=t.p;photo.src=t.ph;photo.alt=t.n+' real load example';tabs.forEach(function(b,j){b.classList.toggle('on',j===k);});}
  tabs.forEach(function(b,k){b.addEventListener('mouseenter',function(){show(k);});b.addEventListener('focus',function(){show(k);});b.addEventListener('click',function(){sel=k;show(k);});});
  document.getElementById('lpTabs').addEventListener('mouseleave',function(){show(sel);});
  show(sel);
