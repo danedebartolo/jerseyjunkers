@@ -386,6 +386,10 @@ function gtag_report_conversion(url) {
 .lphead .brand{display:inline-block}
 .lphead .brand img{height:54px;width:auto;display:block}
 .lphead-cta{display:flex;align-items:center;gap:14px}
+.lphead-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.lphead-nav{display:flex;gap:22px;align-items:center}
+.lphead-nav a{font-size:13.5px;font-weight:600;color:#6a675f;text-decoration:none;transition:color .12s}
+.lphead-nav a:hover{color:var(--navy);text-decoration:underline}
 .lp-quote{display:inline-flex;align-items:center;background:var(--gold);color:var(--ink);font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:14.5px;padding:14px 24px;border-radius:999px;text-decoration:none;transition:transform .12s,box-shadow .12s;white-space:nowrap}
 .lp-quote:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(245,196,0,.42)}
 .lp-call{display:inline-flex;align-items:center;gap:11px;background:var(--navy);color:#fff;padding:10px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:filter .12s}
@@ -404,6 +408,9 @@ function gtag_report_conversion(url) {
 .lphead-in{flex-wrap:wrap;justify-content:center;gap:11px;padding-top:12px;padding-bottom:12px}
 .lphead .brand img{height:42px}
 .lphead-cta{flex:1 1 100%;justify-content:center;gap:9px;flex-wrap:wrap}
+.lphead-right{flex:1 1 100%;align-items:center;gap:9px}
+.lphead-nav{justify-content:center;flex-wrap:wrap;gap:10px 16px}
+.lphead-nav a{font-size:12.5px}
 .lp-quote{font-size:12.5px;padding:12px 17px}
 .lp-call{padding:9px 15px;gap:9px}
 .lp-call .hb-txt em{display:none}
@@ -417,10 +424,13 @@ function gtag_report_conversion(url) {
 </style>
 <div class="lphead"><div class="wrap lphead-in">
 <a class="brand" href="/"><img src="https://mcusercontent.com/b4304a0ed8543b85186708ba6/images/9c8653bb-c115-69cf-2e4a-fdfd37855ee8.png" alt="Jersey Junkers&reg; &mdash; New Jersey's Junk Removal Company"></a>
+<div class="lphead-right">
 <div class="lphead-cta">
 <a class="lp-quote" href="/request-a-quote/">Request a quote &rarr;</a>
 <a class="lp-call" id="lpCall" href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');"><svg class="hb-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.85 21 3 13.15 3 3.5a1 1 0 0 1 1-1H7.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.24 1.02l-2.21 2.2z"/></svg><span class="hb-txt"><em>We're here to help</em><b>888-533-5865</b></span></a>
 <a class="lp-closed" id="lpClosed" href="/request-a-quote/"><svg class="lpc-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73A8.15 8.15 0 0 1 9.08 5.49a8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36 10.14 10.14 0 1 0 22 14.05a1 1 0 0 0-.36-1.05z"/></svg><span class="lpc-txt"><em>We're closed right now</em><b id="lpcPhrase">Request a quote &mdash; we'll call you back</b></span></a>
+</div>
+<nav class="lphead-nav"><a href="#cleanouts">Types of cleanouts</a><a href="#comprehensive">About</a><a href="#addons">Add-on services</a></nav>
 </div>
 </div></div>
 <script>
@@ -435,18 +445,6 @@ function gtag_report_conversion(url) {
  update();setInterval(update,60000);
 })();
 </script>
-<style>
-.lpnav{background:var(--cloud);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
-.lpnav-in{display:flex;gap:30px;align-items:center;justify-content:center;padding:12px 28px;flex-wrap:wrap}
-.lpnav a{font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:13px;color:#4e4b43;text-decoration:none;transition:color .12s}
-.lpnav a:hover{color:var(--navy)}
-@media(max-width:600px){.lpnav-in{gap:14px 20px;padding:10px 14px}.lpnav a{font-size:11.5px}}
-</style>
-<nav class="lpnav"><div class="wrap lpnav-in">
-<a href="#cleanouts">Types of cleanouts</a>
-<a href="#comprehensive">About</a>
-<a href="#addons">Add-on services</a>
-</div></nav>
 <header class="hero photo" style="background-image:linear-gradient(rgba(18,18,16,.55),rgba(18,18,16,.72)),url('/images/36a716_22e6c3567c8e4d4ba09eb097dd84a320_a552c7.jpg')"><div class="wrap">
 <div class="hero-solo">
 <span class="eyebrow">Cleanouts &middot; New Jersey</span>
