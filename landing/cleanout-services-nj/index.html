@@ -466,11 +466,22 @@ function gtag_report_conversion(url) {
 .cr-rail{display:flex;gap:16px;overflow-x:auto;scroll-behavior:smooth;padding:2px 2px 14px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
 .cr-rail.dragging{cursor:grabbing;scroll-behavior:auto}
 .cr-rail::-webkit-scrollbar{display:none}
-.cr-card{flex:0 0 272px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;user-select:none}
+.cr-card{position:relative;flex:0 0 344px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;user-select:none;min-height:308px}
 .cr-img{height:168px;background-size:cover;background-position:center}
 .cr-body{padding:15px 17px 18px;display:flex;flex-direction:column;gap:7px}
 .cr-body h3{font-family:'Archivo',sans-serif;font-weight:900;font-size:18px;text-transform:uppercase;margin:0;line-height:1.08}
 .cr-body p{font-size:14.5px;color:#55524a;line-height:1.42;margin:0}
+.cr-more{margin-top:auto;padding-top:11px;font-family:'Archivo',sans-serif;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--navy)}
+.cr-reveal{position:absolute;inset:0;background:var(--ink);color:#fff;transform:translateY(101%);transition:transform .34s cubic-bezier(.4,0,.2,1);overflow:auto}
+.cr-card:hover .cr-reveal,.cr-card.open .cr-reveal{transform:translateY(0)}
+.cr-rev-in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:11px;min-height:100%}
+.cr-rev-in h4{font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;font-size:15.5px;margin:0;color:#fff;letter-spacing:.01em}
+.cr-rel{font-size:13.5px;font-style:italic;color:#ECEAE2;line-height:1.4;margin:0;border-left:3px solid var(--gold);padding-left:11px}
+.cr-lbl{display:block;font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;font-size:10.5px;letter-spacing:.08em;color:#9b978a;margin-bottom:5px}
+.cr-lbl.gold{color:var(--gold)}
+.cr-pain ul{margin:0;padding-left:16px}
+.cr-pain li{font-size:12.5px;color:#d8d5cc;line-height:1.5}
+.cr-dom p{font-size:13px;color:#fff;line-height:1.42;margin:0}
 .cr-block{flex:0 0 196px;border-radius:16px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-decoration:none;text-align:center;border:1px solid var(--ink);user-select:none}
 .cr-block b{font-family:'Archivo',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;color:var(--gold);line-height:1}
 .cr-block span{font-size:12.5px;text-transform:uppercase;letter-spacing:.09em;color:#cdc8ba}
@@ -480,16 +491,16 @@ function gtag_report_conversion(url) {
 .cr-arrow{position:absolute;top:calc(50% - 7px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:var(--gold);color:var(--ink);font-size:20px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--ink);z-index:3}
 .cr-left{left:-10px}.cr-right{right:-10px}
 .cr-arrow[hidden]{display:none}
-@media(max-width:820px){.cr-card{flex-basis:230px}.cr-img{height:150px}.cr-block{flex-basis:158px}.cr-arrow{width:40px;height:40px;font-size:17px;box-shadow:2px 2px 0 var(--ink)}.cr-left{left:-4px}.cr-right{right:-4px}}
+@media(max-width:820px){.cr-card{flex-basis:290px;min-height:296px}.cr-img{height:150px}.cr-block{flex-basis:158px}.cr-arrow{width:40px;height:40px;font-size:17px;box-shadow:2px 2px 0 var(--ink)}.cr-left{left:-4px}.cr-right{right:-4px}}
 </style>
 <section class="band"><div class="wrap">
 <div class="kicker" style="margin-bottom:20px">Popular cleanout requests</div>
 <div class="cr-wrap">
 <div class="cr-rail" id="crRail">
-<div class="cr-card"><div class="cr-img" style="background-image:url('/images/36a716_5f0375e904a84216864ceaf99c36689a_a552c7.png')"></div><div class="cr-body"><h3>Garage cleanouts</h3><p>Years of shelves, bins, and buried floor space &mdash; cleared in an afternoon.</p></div></div>
-<div class="cr-card"><div class="cr-img" style="background-image:url('/images/36a716_b19fb15eea804cfe85e7903cf50f6b97_a552c7.jpg')"></div><div class="cr-body"><h3>Basement cleanouts</h3><p>The stuff that migrated downstairs and never came back up. We'll carry it out.</p></div></div>
-<div class="cr-card"><div class="cr-img" style="background-image:url('/images/36a716_6284d57bedaa45bfb051c7ff253276c3_900x675.jpg')"></div><div class="cr-body"><h3>Moving &amp; downsizing</h3><p>Take what you love, leave the rest to us &mdash; the old place ends up broom-ready.</p></div></div>
-<div class="cr-card"><div class="cr-img" style="background-image:url('/images/36a716_d4955ed16c0e489bb99af9ea8d9ae754_a552c7.jpg')"></div><div class="cr-body"><h3>Whole-house cleanouts</h3><p>Every room, every floor &mdash; multiple trucks and crews when the job calls for it.</p></div></div>
+<div class="cr-card"><div class="cr-img" style="background-image:url('/images/36a716_5f0375e904a84216864ceaf99c36689a_a552c7.png')"></div><div class="cr-body"><h3>Garage cleanouts</h3><p>Years of shelves, bins, and buried floor space &mdash; cleared in an afternoon.</p><span class="cr-more">See how we handle it &rarr;</span></div><div class="cr-reveal"><div class="cr-rev-in"><h4>Garage cleanouts</h4><p class="cr-rel">“You've parked in the driveway all winter because the garage turned into the whole house's junk drawer.”</p><div class="cr-pain"><span class="cr-lbl">The usual headaches</span><ul><li>Heavy shelving, old paint &amp; chemicals</li><li>Years of &ldquo;I'll deal with it later&rdquo;</li><li>Nothing you own can haul it off</li></ul></div><div class="cr-dom"><span class="cr-lbl gold">How we dominate it</span><p>A two-person crew clears the whole bay in an afternoon &mdash; shelving and all. You get your garage, and your parking spot, back the same day.</p></div></div></div></div>
+<div class="cr-card"><div class="cr-img" style="background-image:url('/images/36a716_b19fb15eea804cfe85e7903cf50f6b97_a552c7.jpg')"></div><div class="cr-body"><h3>Basement cleanouts</h3><p>The stuff that migrated downstairs and never came back up. We'll carry it out.</p><span class="cr-more">See how we handle it &rarr;</span></div><div class="cr-reveal"><div class="cr-rev-in"><h4>Basement cleanouts</h4><p class="cr-rel">“Everything without a home ended up down there &mdash; and then it multiplied.”</p><div class="cr-pain"><span class="cr-lbl">The usual headaches</span><ul><li>Narrow stairs &amp; tight bulkhead turns</li><li>Heavy, waterlogged old furniture</li><li>Boxes nobody's touched in years</li></ul></div><div class="cr-dom"><span class="cr-lbl gold">How we dominate it</span><p>We haul every piece up and out &mdash; stairs, corners and bulkheads included &mdash; without dinging a wall. You get a clear, empty basement back.</p></div></div></div></div>
+<div class="cr-card"><div class="cr-img" style="background-image:url('/images/36a716_6284d57bedaa45bfb051c7ff253276c3_900x675.jpg')"></div><div class="cr-body"><h3>Moving &amp; downsizing</h3><p>Take what you love, leave the rest to us &mdash; the old place ends up broom-ready.</p><span class="cr-more">See how we handle it &rarr;</span></div><div class="cr-reveal"><div class="cr-rev-in"><h4>Moving &amp; downsizing</h4><p class="cr-rel">“You're taking what you love to the new place. The rest is just standing between you and the closing date.”</p><div class="cr-pain"><span class="cr-lbl">The usual headaches</span><ul><li>Movers won't touch the leftovers</li><li>A closing or hand-off date looming</li><li>Too much for a weekend donation run</li></ul></div><div class="cr-dom"><span class="cr-lbl gold">How we dominate it</span><p>We clear everything you leave behind and hand the place back broom-ready &mdash; on your timeline, before the final walkthrough.</p></div></div></div></div>
+<div class="cr-card"><div class="cr-img" style="background-image:url('/images/36a716_d4955ed16c0e489bb99af9ea8d9ae754_a552c7.jpg')"></div><div class="cr-body"><h3>Whole-house cleanouts</h3><p>Every room, every floor &mdash; multiple trucks and crews when the job calls for it.</p><span class="cr-more">See how we handle it &rarr;</span></div><div class="cr-reveal"><div class="cr-rev-in"><h4>Whole-house cleanouts</h4><p class="cr-rel">“An entire house, top to bottom, that has to be empty by a date &mdash; and you don't know where to start.”</p><div class="cr-pain"><span class="cr-lbl">The usual headaches</span><ul><li>Every room packed, every floor</li><li>Attic-to-basement, decades of stuff</li><li>One truck and one guy won't cut it</li></ul></div><div class="cr-dom"><span class="cr-lbl gold">How we dominate it</span><p>We bring multiple trucks and crews and scale to the job, not the other way around. Whole house emptied and swept, start to finish.</p></div></div></div></div>
 <a class="cr-block lnk" href="/our-services/estate-clean-outs/"><b>Estate</b><span>cleanouts &rarr;</span></a>
 <div class="cr-block"><b>Hoarding</b><span>cleanouts</span></div>
 <div class="cr-block"><b>Foreclosure</b><span>cleanouts</span></div>
@@ -692,5 +703,6 @@ document.querySelectorAll("[data-zip]").forEach(form => {
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target,10000,1800);io.unobserve(e.target);}});},{threshold:0.5});
   document.querySelectorAll('.countup-10k').forEach(function(el){io.observe(el);});
 })();
+(function(){if(!(window.matchMedia&&window.matchMedia('(hover:none)').matches))return;document.querySelectorAll('#crRail .cr-card').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('open');});});})();
 </script>
 </body></html>
