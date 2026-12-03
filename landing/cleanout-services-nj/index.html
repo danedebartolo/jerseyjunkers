@@ -380,7 +380,6 @@ function gtag_report_conversion(url) {
 <meta name="twitter:image" content="https://mcusercontent.com/b4304a0ed8543b85186708ba6/images/9c8653bb-c115-69cf-2e4a-fdfd37855ee8.png">
 </head>
 <body>
-<div class="promo">USE CODE <span class="pg">JUNKERS</span> TO SAVE <span class="pg">$20.00</span> ON YOUR SERVICE &middot; <a class="pterms" href="#" id="ptermsbtn">TERMS APPLY</a></div>
 <style>
 .lphead{background:#fff;border-bottom:1px solid var(--line)}
 .lphead-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:15px;padding-bottom:15px}
@@ -404,14 +403,15 @@ function gtag_report_conversion(url) {
 @media(max-width:720px){
 .lphead-in{flex-wrap:wrap;justify-content:center;gap:11px;padding-top:12px;padding-bottom:12px}
 .lphead .brand img{height:42px}
-.lphead-cta{flex:1 1 100%;justify-content:center;gap:9px}
+.lphead-cta{flex:1 1 100%;justify-content:center;gap:9px;flex-wrap:wrap}
 .lp-quote{font-size:12.5px;padding:12px 17px}
 .lp-call{padding:9px 15px;gap:9px}
 .lp-call .hb-txt em{display:none}
 .lp-call .hb-txt b{font-size:16px}
 .lp-call .hb-svg{width:18px;height:18px}
-.lp-closed{padding:8px 15px;gap:9px}
-.lpc-txt b{font-size:12.5px}
+.lp-closed{flex:1 1 100%;justify-content:center;white-space:normal;max-width:100%;padding:9px 14px;gap:9px}
+.lpc-txt{text-align:center}
+.lpc-txt b{font-size:13px}
 .lpc-moon{width:17px;height:17px}
 }
 </style>
@@ -438,8 +438,8 @@ function gtag_report_conversion(url) {
 <header class="hero photo" style="background-image:linear-gradient(rgba(18,18,16,.55),rgba(18,18,16,.72)),url('/images/36a716_22e6c3567c8e4d4ba09eb097dd84a320_a552c7.jpg')"><div class="wrap">
 <div class="hero-solo">
 <span class="eyebrow">Cleanouts &middot; New Jersey</span>
-<h1><b class="nw" style="font-weight:inherit">Whatever filled it,</b><br><b class="nw" style="font-weight:inherit">we'll <span>empty it.</span></b></h1>
-<p class="lead">Garages, basements, whole houses &mdash; our crews clear the space and haul it all away. Show us the space and we'll handle the rest &mdash; lifting, loading, hauling, and the sweep-up.</p>
+<h1><b class="nw" style="font-weight:inherit">Whoever filled it,</b><br><b class="nw" style="font-weight:inherit">we'll <span>empty it.</span></b></h1>
+<p class="lead">From one overstuffed closet to an entire estate &mdash; we lift it, load it, haul it, donate what we can, and more. Show us the space; we'll handle the rest.</p>
 <div class="hero-cta">
 <a class="btn" href="/request-a-quote/">Request a quote &rarr;</a>
 <a class="jr-call" href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');">Or call:&nbsp; <b>888-533-5865</b></a>
@@ -447,30 +447,57 @@ function gtag_report_conversion(url) {
 </div>
 </div></header>
 
-<section class="strip"><div class="wrap strip-in">
-<span><span class="tick">&#10003;</span>750+ Five-Star Reviews</span>
-<span><span class="tick">&#10003;</span>Licensed &amp; Insured</span>
-<span><span class="tick">&#10003;</span>Whole-Space Cleanouts</span>
-<span><span class="tick">&#10003;</span>Fast Turnaround Times</span>
-</div></section>
+<style>
+.impact{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.impact-in{display:flex;justify-content:space-around;gap:20px;padding:26px 28px;text-align:center;flex-wrap:wrap}
+.impact-in strong{display:block;font-family:'Archivo',sans-serif;font-weight:900;font-size:28px;color:var(--ink);line-height:1}
+.impact-in small{display:block;margin-top:5px;font-size:13px;color:#77746a;text-transform:uppercase;letter-spacing:.07em}
+.gog{font-weight:800}
+.gog .g1{color:#4285F4}.gog .g2{color:#EA4335}.gog .g3{color:#FBBC05}.gog .g4{color:#34A853}
+</style>
+<div class="impact"><div class="wrap impact-in">
+<div><strong><span class="countup-10k">10,000+</span></strong><small>Customers served</small></div>
+<div><strong>750+</strong><small>Five-star <span class="gog"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g1">g</span><span class="g4">l</span><span class="g2">e</span></span> reviews</small></div>
+<div><strong>Since 2012</strong><small>Hauling across New Jersey</small></div>
+</div></div>
 
+<style>
+.cr-wrap{position:relative}
+.cr-rail{display:flex;gap:16px;overflow-x:auto;scroll-behavior:smooth;padding:2px 2px 14px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.cr-rail.dragging{cursor:grabbing;scroll-behavior:auto}
+.cr-rail::-webkit-scrollbar{display:none}
+.cr-card{flex:0 0 272px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;user-select:none}
+.cr-img{height:168px;background-size:cover;background-position:center}
+.cr-body{padding:15px 17px 18px;display:flex;flex-direction:column;gap:7px}
+.cr-body h3{font-family:'Archivo',sans-serif;font-weight:900;font-size:18px;text-transform:uppercase;margin:0;line-height:1.08}
+.cr-body p{font-size:14.5px;color:#55524a;line-height:1.42;margin:0}
+.cr-block{flex:0 0 196px;border-radius:16px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-decoration:none;text-align:center;border:1px solid var(--ink);user-select:none}
+.cr-block b{font-family:'Archivo',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;color:var(--gold);line-height:1}
+.cr-block span{font-size:12.5px;text-transform:uppercase;letter-spacing:.09em;color:#cdc8ba}
+.cr-block.lnk{background:var(--navy);border-color:var(--navy)}
+.cr-block.lnk b{color:#fff}.cr-block.lnk span{color:#dbe8f5}
+.cr-block.lnk:hover{filter:brightness(1.07)}
+.cr-arrow{position:absolute;top:calc(50% - 7px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:var(--gold);color:var(--ink);font-size:20px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--ink);z-index:3}
+.cr-left{left:-10px}.cr-right{right:-10px}
+.cr-arrow[hidden]{display:none}
+@media(max-width:820px){.cr-card{flex-basis:230px}.cr-img{height:150px}.cr-block{flex-basis:158px}.cr-arrow{width:40px;height:40px;font-size:17px;box-shadow:2px 2px 0 var(--ink)}.cr-left{left:-4px}.cr-right{right:-4px}}
+</style>
 <section class="band"><div class="wrap">
-<div class="sec-head"><div class="kicker">Types of cleanouts</div>
-<h2>Every kind of full, handled</h2>
-<p style="max-width:820px">Garages, basements, moving days, whole homes &mdash; pick your project below and we'll clear it out. And if you'd rather not lift a finger, our <b>comprehensive cleanout service</b> handles everything: we empty the cabinets, bag and box it all, and leave the place broom-swept. <a href="#comprehensive" style="color:var(--navy);font-weight:800">See what's included &darr;</a></p></div>
-<div class="wwt-catgrid">
-<div class="wwt-cat"><div class="wwt-banner" style="background-image:linear-gradient(rgba(18,18,16,.38),rgba(18,18,16,.5)),url('/images/36a716_5f0375e904a84216864ceaf99c36689a_a552c7.png')"><h3>Garage cleanouts</h3></div><p class="ct-desc">Years of shelves, bins, and buried floor space &mdash; cleared in an afternoon.</p></div>
-<div class="wwt-cat"><div class="wwt-banner" style="background-image:linear-gradient(rgba(18,18,16,.38),rgba(18,18,16,.5)),url('/images/36a716_b19fb15eea804cfe85e7903cf50f6b97_a552c7.jpg')"><h3>Basement cleanouts</h3></div><p class="ct-desc">The stuff that migrated downstairs and never came back up. We'll carry it out.</p></div>
-<div class="wwt-cat"><div class="wwt-banner" style="background-image:linear-gradient(rgba(18,18,16,.38),rgba(18,18,16,.5)),url('/images/36a716_6284d57bedaa45bfb051c7ff253276c3_900x675.jpg')"><h3>Moving &amp; downsizing cleanouts</h3></div><p class="ct-desc">Take what you love, leave the rest to us &mdash; the old place ends up broom-ready.</p></div>
-<div class="wwt-cat"><div class="wwt-banner" style="background-image:linear-gradient(rgba(18,18,16,.38),rgba(18,18,16,.5)),url('/images/36a716_d4955ed16c0e489bb99af9ea8d9ae754_a552c7.jpg')"><h3>Whole-house cleanouts</h3></div><p class="ct-desc">Every room, every floor &mdash; multiple trucks and crews when the job calls for it.</p>
-<ul class="ticklist ct-ticks">
-<li><a href="/our-services/estate-clean-outs/" style="color:var(--navy);font-weight:800;text-decoration:none">Estate</a></li>
-<li>Hoarding</li>
-<li>Foreclosure</li>
-<li>Eviction</li>
-<li>Divorce</li>
-</ul></div>
-
+<div class="kicker" style="margin-bottom:20px">Popular cleanout requests</div>
+<div class="cr-wrap">
+<div class="cr-rail" id="crRail">
+<div class="cr-card"><div class="cr-img" style="background-image:url('/images/36a716_5f0375e904a84216864ceaf99c36689a_a552c7.png')"></div><div class="cr-body"><h3>Garage cleanouts</h3><p>Years of shelves, bins, and buried floor space &mdash; cleared in an afternoon.</p></div></div>
+<div class="cr-card"><div class="cr-img" style="background-image:url('/images/36a716_b19fb15eea804cfe85e7903cf50f6b97_a552c7.jpg')"></div><div class="cr-body"><h3>Basement cleanouts</h3><p>The stuff that migrated downstairs and never came back up. We'll carry it out.</p></div></div>
+<div class="cr-card"><div class="cr-img" style="background-image:url('/images/36a716_6284d57bedaa45bfb051c7ff253276c3_900x675.jpg')"></div><div class="cr-body"><h3>Moving &amp; downsizing</h3><p>Take what you love, leave the rest to us &mdash; the old place ends up broom-ready.</p></div></div>
+<div class="cr-card"><div class="cr-img" style="background-image:url('/images/36a716_d4955ed16c0e489bb99af9ea8d9ae754_a552c7.jpg')"></div><div class="cr-body"><h3>Whole-house cleanouts</h3><p>Every room, every floor &mdash; multiple trucks and crews when the job calls for it.</p></div></div>
+<a class="cr-block lnk" href="/our-services/estate-clean-outs/"><b>Estate</b><span>cleanouts &rarr;</span></a>
+<div class="cr-block"><b>Hoarding</b><span>cleanouts</span></div>
+<div class="cr-block"><b>Foreclosure</b><span>cleanouts</span></div>
+<div class="cr-block"><b>Eviction</b><span>cleanouts</span></div>
+<div class="cr-block"><b>Divorce</b><span>cleanouts</span></div>
+</div>
+<button class="cr-arrow cr-left" id="crL" type="button" aria-label="Scroll back" hidden>&larr;</button>
+<button class="cr-arrow cr-right" id="crR" type="button" aria-label="Scroll forward">&rarr;</button>
 </div>
 </div></section>
 
@@ -642,6 +669,28 @@ document.querySelectorAll("[data-zip]").forEach(form => {
   btn.addEventListener("click",e=>{e.preventDefault();m.classList.add("open");});
   m.addEventListener("click",()=>m.classList.remove("open"));
   document.addEventListener("keydown",e=>{if(e.key==="Escape")m.classList.remove("open");});
+})();
+</script>
+<script>
+(function(){
+  var rail=document.getElementById("crRail"); if(!rail)return;
+  var L=document.getElementById("crL"),R=document.getElementById("crR"),STEP=560;
+  L.onclick=function(){rail.scrollBy({left:-STEP,behavior:"smooth"})};
+  R.onclick=function(){rail.scrollBy({left:STEP,behavior:"smooth"})};
+  function arrows(){L.hidden=rail.scrollLeft<=4;R.hidden=rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-4;}
+  rail.addEventListener("scroll",arrows,{passive:true});window.addEventListener("resize",arrows);arrows();
+  var down=false,moved=0,sx=0,ss=0;
+  rail.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;down=true;moved=0;sx=e.clientX;ss=rail.scrollLeft;rail.classList.add("dragging");});
+  window.addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));rail.scrollLeft=ss-dx;});
+  window.addEventListener("pointerup",function(){down=false;rail.classList.remove("dragging");});
+  rail.addEventListener("click",function(e){if(moved>8){e.preventDefault();e.stopPropagation();}},true);
+})();
+(function(){
+  function countUp(el,target,duration){var start=0,step=target/Math.round(duration/16);
+    var fmt=function(n){return n>=1000?Math.round(n).toLocaleString('en-US'):Math.round(n);};
+    var raf=function(){start+=step;if(start>=target){el.textContent=target.toLocaleString('en-US')+'+';return;}el.textContent=fmt(start)+'+';requestAnimationFrame(raf);};requestAnimationFrame(raf);}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target,10000,1800);io.unobserve(e.target);}});},{threshold:0.5});
+  document.querySelectorAll('.countup-10k').forEach(function(el){io.observe(el);});
 })();
 </script>
 </body></html>
