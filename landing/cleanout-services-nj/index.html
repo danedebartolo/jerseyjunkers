@@ -395,6 +395,12 @@ function gtag_report_conversion(url) {
 .lp-call .hb-txt{display:flex;flex-direction:column;line-height:1.12}
 .lp-call .hb-txt em{font-style:normal;font-size:11px;font-weight:600;opacity:.85}
 .lp-call .hb-txt b{font-family:'Archivo',sans-serif;font-weight:800;font-size:19px;letter-spacing:.01em}
+.lp-closed{display:none;align-items:center;gap:11px;background:#EEF4FA;border:1px solid #CFE0F0;color:var(--navy);padding:9px 20px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:filter .12s}
+.lp-closed:hover{filter:brightness(.98)}
+.lpc-moon{width:19px;height:19px;flex:none}
+.lpc-txt{display:flex;flex-direction:column;line-height:1.14}
+.lpc-txt em{font-style:normal;font-size:11px;font-weight:600;opacity:.85}
+.lpc-txt b{font-family:'Archivo',sans-serif;font-weight:800;font-size:14px;letter-spacing:.01em}
 @media(max-width:720px){
 .lphead-in{flex-wrap:wrap;justify-content:center;gap:11px;padding-top:12px;padding-bottom:12px}
 .lphead .brand img{height:42px}
@@ -404,15 +410,31 @@ function gtag_report_conversion(url) {
 .lp-call .hb-txt em{display:none}
 .lp-call .hb-txt b{font-size:16px}
 .lp-call .hb-svg{width:18px;height:18px}
+.lp-closed{padding:8px 15px;gap:9px}
+.lpc-txt b{font-size:12.5px}
+.lpc-moon{width:17px;height:17px}
 }
 </style>
 <div class="lphead"><div class="wrap lphead-in">
 <a class="brand" href="/"><img src="https://mcusercontent.com/b4304a0ed8543b85186708ba6/images/9c8653bb-c115-69cf-2e4a-fdfd37855ee8.png" alt="Jersey Junkers&reg; &mdash; New Jersey's Junk Removal Company"></a>
 <div class="lphead-cta">
 <a class="lp-quote" href="/request-a-quote/">Request a quote &rarr;</a>
-<a class="lp-call" href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');"><svg class="hb-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.85 21 3 13.15 3 3.5a1 1 0 0 1 1-1H7.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.24 1.02l-2.21 2.2z"/></svg><span class="hb-txt"><em>We're here to help</em><b>888-533-5865</b></span></a>
+<a class="lp-call" id="lpCall" href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');"><svg class="hb-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.85 21 3 13.15 3 3.5a1 1 0 0 1 1-1H7.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.24 1.02l-2.21 2.2z"/></svg><span class="hb-txt"><em>We're here to help</em><b>888-533-5865</b></span></a>
+<a class="lp-closed" id="lpClosed" href="/request-a-quote/"><svg class="lpc-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73A8.15 8.15 0 0 1 9.08 5.49a8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36 10.14 10.14 0 1 0 22 14.05a1 1 0 0 0-.36-1.05z"/></svg><span class="lpc-txt"><em>We're closed right now</em><b id="lpcPhrase">Request a quote &mdash; we'll call you back</b></span></a>
 </div>
 </div></div>
+<script>
+(function(){
+ var callBtn=document.getElementById('lpCall'),closed=document.getElementById('lpClosed'),phrase=document.getElementById('lpcPhrase');
+ if(!callBtn||!closed)return;
+ var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ var ranges={0:null,1:[480,1140],2:[480,1140],3:[480,1140],4:[480,1140],5:[480,1140],6:[480,720]};
+ function et(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value;});var h=+o.hour;if(h===24)h=0;return {wd:days.indexOf(o.weekday),mins:h*60+(+o.minute)};}
+ function phraseFor(wd,mins){var t=ranges[wd];if(t&&mins<t[0])return "first thing this morning";var nm=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];for(var i=1;i<=7;i++){var d=(wd+i)%7;if(ranges[d])return i===1?"first thing in the morning":"when we open "+nm[d];}return "as soon as we open";}
+ function update(){var n=et(),r=ranges[n.wd],open=r&&n.mins>=r[0]&&n.mins<r[1];if(open){callBtn.style.display='inline-flex';closed.style.display='none';}else{callBtn.style.display='none';closed.style.display='inline-flex';phrase.innerHTML="We'll call you "+phraseFor(n.wd,n.mins);}}
+ update();setInterval(update,60000);
+})();
+</script>
 <header class="hero photo" style="background-image:linear-gradient(rgba(18,18,16,.55),rgba(18,18,16,.72)),url('/images/36a716_22e6c3567c8e4d4ba09eb097dd84a320_a552c7.jpg')"><div class="wrap">
 <div class="hero-solo">
 <span class="eyebrow">Cleanouts &middot; New Jersey</span>
