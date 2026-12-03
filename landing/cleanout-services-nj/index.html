@@ -659,7 +659,6 @@ function gtag_report_conversion(url) {
 <label>Email<input type="email" name="email" autocomplete="email" placeholder="you@email.com" required></label>
 <label>ZIP code<input type="text" name="zip" id="qzZip" inputmode="numeric" maxlength="5" pattern="\d{5}" placeholder="07716"></label>
 </div>
-<label>What needs clearing?<select name="service"><option>Estate cleanout</option><option>Moving &amp; downsizing</option><option>Garage</option><option>Basement</option><option>Hoarding</option><option>Apartment</option><option>Whole-home</option><option>Other</option></select></label>
 <label>Details<textarea name="details" rows="3" placeholder="Tell us roughly what you've got and where..." required></textarea></label>
 <button type="submit" class="btn qz-submit">Get my free quote</button>
 <div class="qz-status" aria-live="polite" style="font-size:13px;color:#8a8678;min-height:1em;text-align:center"></div>
@@ -671,7 +670,7 @@ function gtag_report_conversion(url) {
 (function(){
   try{ var q=new URLSearchParams(location.search); ["gclid","wbraid","gbraid"].forEach(function(k){ var v=q.get(k); if(v){ try{ sessionStorage.setItem("jj_"+k, v); }catch(_){ } } }); }catch(_){}
   var f=document.getElementById("qzForm"); if(!f) return;
-  var HOOK="/.netlify/functions/cleanout-hook";
+  var HOOK="/.netlify/functions/quote-hook";
   var phone=document.getElementById("qzPhone");
   if(phone){ phone.addEventListener("input",function(){ var d=phone.value.replace(/\D/g,"").slice(0,10); var out=d; if(d.length>6) out=d.slice(0,3)+"-"+d.slice(3,6)+"-"+d.slice(6); else if(d.length>3) out=d.slice(0,3)+"-"+d.slice(3); phone.value=out; phone.setCustomValidity(""); }); }
   var zip=document.getElementById("qzZip");
