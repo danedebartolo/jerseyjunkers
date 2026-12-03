@@ -384,7 +384,7 @@ function gtag_report_conversion(url) {
 .lphead{background:#fff;border-bottom:1px solid var(--line)}
 .lphead-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:15px;padding-bottom:15px}
 .lphead .brand{display:inline-block}
-.lphead .brand img{height:54px;width:auto;display:block}
+.lphead .brand img{height:72px;width:auto;display:block}
 .lphead-cta{display:flex;align-items:center;gap:14px}
 .lphead-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .lphead-nav{display:flex;gap:22px;align-items:center}
@@ -406,7 +406,7 @@ function gtag_report_conversion(url) {
 .lpc-txt b{font-family:'Archivo',sans-serif;font-weight:800;font-size:14px;letter-spacing:.01em}
 @media(max-width:720px){
 .lphead-in{flex-wrap:wrap;justify-content:center;gap:11px;padding-top:12px;padding-bottom:12px}
-.lphead .brand img{height:42px}
+.lphead .brand img{height:52px}
 .lphead-cta{flex:1 1 100%;justify-content:center;gap:9px;flex-wrap:wrap}
 .lphead-right{flex:1 1 100%;align-items:center;gap:9px}
 .lphead-nav{justify-content:center;flex-wrap:wrap;gap:10px 16px}
@@ -430,7 +430,7 @@ function gtag_report_conversion(url) {
 <a class="lp-call" id="lpCall" href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');"><svg class="hb-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.85 21 3 13.15 3 3.5a1 1 0 0 1 1-1H7.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.24 1.02l-2.21 2.2z"/></svg><span class="hb-txt"><em>We're here to help</em><b>888-533-5865</b></span></a>
 <a class="lp-closed" id="lpClosed" href="/request-a-quote/"><svg class="lpc-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73A8.15 8.15 0 0 1 9.08 5.49a8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36 10.14 10.14 0 1 0 22 14.05a1 1 0 0 0-.36-1.05z"/></svg><span class="lpc-txt"><em>We're closed right now</em><b id="lpcPhrase">Request a quote &mdash; we'll call you back</b></span></a>
 </div>
-<nav class="lphead-nav"><a href="#cleanouts">Types of cleanouts</a><a href="#comprehensive">About</a><a href="#addons">Add-on services</a></nav>
+<nav class="lphead-nav"><a href="#cleanouts">Cleanout types</a><a href="#addons">Optional add-ons</a><a href="#about">About Jersey Junkers&reg;</a></nav>
 </div>
 </div></div>
 <script>
@@ -537,27 +537,6 @@ function gtag_report_conversion(url) {
 </div>
 </div></section>
 
-<section><div class="wrap">
-<div class="sec-head"><div class="kicker">Ask about it</div>
-<h2 id="comprehensive" style="scroll-margin-top:90px">We offer comprehensive cleanout services</h2>
-<p style="max-width:740px">The <b>fully turnkey, hands-off option</b> for emptying a property: we empty the cabinets and closets, take things off the walls, bag and box it all, haul everything away, and leave the place <b>broom-swept.</b><br><br>A lot of the time, the people who need this <b>live out of state</b>, or simply don't have the time &mdash; or the need &mdash; to go through every little thing. <b>We get it done quick for those tight on time.</b></p></div>
-<div class="grid-cards finegrid">
-<div class="gcard">
-<h3>All-inclusive pricing includes</h3>
-<ul class="ticklist two-col"><li>2-hour arrival window</li><li>Trucks on site, ready to load items</li><li>Friendly, professional, uniformed team members</li><li>Emptying cabinets and closets</li><li>Removal of items from walls</li><li>Furniture disassembly</li><li>Bagging and boxing items for disposal</li><li>Labor to lift and load</li><li>Transportation to disposal and donation centers</li><li>Disposal fees</li><li>Before &amp; after photos</li>
-<li>Property broom-swept upon completion</li><li>No credit card fees</li></ul>
-</div>
-<div class="gcard" style="display:flex;flex-direction:column">
-<h3>Get your quote</h3>
-<p style="flex:1">Every comprehensive cleanout is a little different, so <b>each one gets its own quote</b> &mdash; set before the work begins, with everything on the left included. Tell us about the property and we'll take it from there. <b>Fast, simple, no obligation.</b></p>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
-<a class="btn" href="/request-a-quote/">Get a quote</a>
-<a class="jr-call" href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');">Or call:&nbsp; <b>888-533-5865</b></a>
-</div>
-</div>
-</div>
-</div>
-</div></section>
 <section class="band" id="addons" style="scroll-margin-top:60px"><div class="wrap">
 <div class="sec-head" style="margin-bottom:18px"><div class="kicker">Turnkey-ready</div>
 <h2>Optional add-on services</h2>
@@ -587,6 +566,23 @@ function gtag_report_conversion(url) {
 </div>
 </div>
 </section>
+<style>
+.atag{background:var(--cloud);color:var(--navy);font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;padding:7px 14px;border-radius:100px;border:1px solid var(--line)}
+</style>
+<section class="band" id="about" style="scroll-margin-top:60px"><div class="wrap">
+<div class="sec-head"><div class="kicker">About us</div>
+<h2>About Jersey Junkers&reg;</h2></div>
+<div class="about-grid">
+<div><img class="about-img" src="/images/36a716_185eab81816e4c4b8703be903bd49f00_a552c7.jpg" alt="The Jersey Junkers crew" loading="lazy"></div>
+<div>
+<p style="font-size:16.5px;line-height:1.62;margin:0 0 14px">Jersey Junkers started in Atlantic Highlands back in 2012. Our founder spent years with a national junk-removal chain and knew the whole thing could be done better &mdash; with customers, crews, and community put first.</p>
+<p style="font-size:16.5px;line-height:1.62;margin:0 0 20px">More than a decade later, we're still locally owned and run. The crew that pulls up to your door is <b>ours</b> &mdash; uniformed, insured, and trained to treat your home like it's their own. We lift it, load it, donate what we can, and leave the place swept.</p>
+<div style="display:flex;flex-wrap:wrap;gap:9px">
+<span class="atag">Since 2012</span><span class="atag">Locally owned &amp; run</span><span class="atag">750+ five-star reviews</span><span class="atag">Licensed &amp; insured</span><span class="atag">5 NJ counties</span>
+</div>
+</div>
+</div>
+</div></section>
 <section class="band" style="border-top:1px solid var(--line);padding:64px 0"><div class="wrap" style="text-align:center">
 <div class="kicker" style="display:inline-flex">Free custom quote</div>
 <h2 style="margin:14px 0 12px">Ready to get that space back?</h2>
