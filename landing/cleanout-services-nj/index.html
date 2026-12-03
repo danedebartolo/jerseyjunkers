@@ -390,6 +390,7 @@ function gtag_report_conversion(url) {
 .lphead-nav{display:flex;gap:22px;align-items:center}
 .lphead-nav a{font-size:13.5px;font-weight:600;color:#6a675f;text-decoration:none;transition:color .12s}
 .lphead-nav a:hover{color:var(--navy);text-decoration:underline}
+.lphead-nav .nav-short{display:none}
 .lp-quote{display:inline-flex;align-items:center;background:var(--gold);color:var(--ink);font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:14.5px;padding:14px 24px;border-radius:999px;text-decoration:none;transition:transform .12s,box-shadow .12s;white-space:nowrap}
 .lp-quote:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(245,196,0,.42)}
 .lp-call{display:inline-flex;align-items:center;gap:11px;background:var(--navy);color:#fff;padding:10px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:filter .12s}
@@ -421,6 +422,8 @@ function gtag_report_conversion(url) {
  .lpc-moon{width:17px;height:17px}
  .lphead-nav{order:4;flex:1 1 100%;justify-content:center;flex-wrap:wrap;gap:10px 16px}
  .lphead-nav a{font-size:12.5px}
+ .lphead-nav .nav-full{display:none}
+ .lphead-nav .nav-short{display:inline}
 }
 </style>
 <div class="lphead"><div class="wrap lphead-in">
@@ -431,7 +434,7 @@ function gtag_report_conversion(url) {
 <a class="lp-call" id="lpCall" href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');"><svg class="hb-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.85 21 3 13.15 3 3.5a1 1 0 0 1 1-1H7.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.24 1.02l-2.21 2.2z"/></svg><span class="hb-txt"><em>We're here to help</em><b>888-533-5865</b></span></a>
 <a class="lp-closed" id="lpClosed" href="#quote"><svg class="lpc-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73A8.15 8.15 0 0 1 9.08 5.49a8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36 10.14 10.14 0 1 0 22 14.05a1 1 0 0 0-.36-1.05z"/></svg><span class="lpc-txt"><em>We're closed right now</em><b id="lpcPhrase">Request a quote &mdash; we'll call you back</b></span></a>
 </div>
-<nav class="lphead-nav"><a href="#cleanouts">Cleanout types</a><a href="#whatwetake">What we take</a><a href="#addons">Optional add-ons</a><a href="#about">About Jersey Junkers&reg;</a></nav>
+<nav class="lphead-nav"><a href="#cleanouts"><span class="nav-full">Cleanouts we handle</span><span class="nav-short">Cleanout types</span></a><a href="#whatwetake">What we take</a><a href="#addons">Optional add-ons</a><a href="#about">About Jersey Junkers&reg;</a></nav>
 </div>
 </div></div>
 <script>
@@ -645,22 +648,49 @@ function gtag_report_conversion(url) {
 <p>Every cleanout is different &mdash; that's why we quote each job individually. Tell us what you've got and we'll come back fast with a clear, all-in price. No obligation.</p>
 <div class="qz-call">Prefer to talk? <a href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');">Call 888-533-5865</a></div>
 </div>
-<form class="qz-form" name="cleanout-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you/">
-<input type="hidden" name="form-name" value="cleanout-quote">
-<p class="qz-hp"><label>Leave blank: <input name="bot-field"></label></p>
+<form class="qz-form" id="qzForm">
+<div style="position:absolute;left:-9999px;top:-9999px;height:0;width:0;overflow:hidden" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="source" value="cleanout-services-nj">
 <div class="qz-row">
-<label>Name<input type="text" name="name" autocomplete="name" required></label>
-<label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+<label>Name<input type="text" name="name" autocomplete="name" placeholder="Your name" required></label>
+<label>Phone<input type="tel" name="phone" id="qzPhone" inputmode="numeric" maxlength="12" autocomplete="tel" placeholder="732-555-0123" required></label>
 </div>
-<label>Email <span style="font-weight:400;text-transform:none;letter-spacing:normal;color:#9b978a">(optional)</span><input type="email" name="email" autocomplete="email"></label>
+<div class="qz-row">
+<label>Email<input type="email" name="email" autocomplete="email" placeholder="you@email.com" required></label>
+<label>ZIP code<input type="text" name="zip" id="qzZip" inputmode="numeric" maxlength="5" pattern="\d{5}" placeholder="07716"></label>
+</div>
 <label>What needs clearing?<select name="service"><option>Estate cleanout</option><option>Moving &amp; downsizing</option><option>Garage</option><option>Basement</option><option>Hoarding</option><option>Apartment</option><option>Whole-home</option><option>Other</option></select></label>
-<label>Details<textarea name="details" rows="3" placeholder="Tell us roughly what you've got and where..."></textarea></label>
+<label>Details<textarea name="details" rows="3" placeholder="Tell us roughly what you've got and where..." required></textarea></label>
 <button type="submit" class="btn qz-submit">Get my free quote</button>
-<p class="qz-note">No obligation &middot; we'll reply fast with an all-in price.</p>
+<div class="qz-status" aria-live="polite" style="font-size:13px;color:#8a8678;min-height:1em;text-align:center"></div>
 </form>
 </div>
 </div></section>
 
+<script>
+(function(){
+  try{ var q=new URLSearchParams(location.search); ["gclid","wbraid","gbraid"].forEach(function(k){ var v=q.get(k); if(v){ try{ sessionStorage.setItem("jj_"+k, v); }catch(_){ } } }); }catch(_){}
+  var f=document.getElementById("qzForm"); if(!f) return;
+  var HOOK="/.netlify/functions/cleanout-hook";
+  var phone=document.getElementById("qzPhone");
+  if(phone){ phone.addEventListener("input",function(){ var d=phone.value.replace(/\D/g,"").slice(0,10); var out=d; if(d.length>6) out=d.slice(0,3)+"-"+d.slice(3,6)+"-"+d.slice(6); else if(d.length>3) out=d.slice(0,3)+"-"+d.slice(3); phone.value=out; phone.setCustomValidity(""); }); }
+  var zip=document.getElementById("qzZip");
+  if(zip){ zip.addEventListener("input",function(){ zip.value=zip.value.replace(/\D/g,"").slice(0,5); zip.setCustomValidity(""); }); }
+  f.addEventListener("submit", async function(e){
+    e.preventDefault();
+    if(phone){ var d=phone.value.replace(/\D/g,""); if(d.length!==10){ phone.setCustomValidity("Enter a 10-digit phone number"); phone.reportValidity(); return; } phone.setCustomValidity(""); }
+    var email=f.querySelector('input[name="email"]');
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())){ email.setCustomValidity("Enter a valid email address"); email.reportValidity(); return; } if(email) email.setCustomValidity("");
+    if(zip && zip.value && !/^\d{5}$/.test(zip.value)){ zip.setCustomValidity("ZIP code must be 5 digits"); zip.reportValidity(); return; } if(zip) zip.setCustomValidity("");
+    if(f.dataset.sending==="1") return; f.dataset.sending="1";
+    var btn=f.querySelector('[type="submit"]'); if(btn){ btn.disabled=true; btn.dataset.lbl=btn.textContent; btn.textContent="Sending\u2026"; }
+    var data=Object.fromEntries(new FormData(f).entries());
+    try{ ["gclid","wbraid","gbraid"].forEach(function(k){ var v=sessionStorage.getItem("jj_"+k); if(v) data[k]=v; }); }catch(_){}
+    try{ await fetch(HOOK,{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data), keepalive:true }); }catch(_){}
+    window.location.href="/thank-you/";
+  });
+})();
+</script>
 <footer class="site"><div class="wrap">
 <div class="cols">
 <div>
