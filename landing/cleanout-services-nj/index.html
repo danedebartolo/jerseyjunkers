@@ -424,12 +424,12 @@ function gtag_report_conversion(url) {
 }
 </style>
 <div class="lphead"><div class="wrap lphead-in">
-<a class="brand" href="/"><img src="https://mcusercontent.com/b4304a0ed8543b85186708ba6/images/9c8653bb-c115-69cf-2e4a-fdfd37855ee8.png" alt="Jersey Junkers&reg; &mdash; New Jersey's Junk Removal Company"></a>
+<span class="brand"><img src="https://mcusercontent.com/b4304a0ed8543b85186708ba6/images/9c8653bb-c115-69cf-2e4a-fdfd37855ee8.png" alt="Jersey Junkers&reg; &mdash; New Jersey's Junk Removal Company"></span>
 <div class="lphead-right">
 <div class="lphead-cta">
-<a class="lp-quote" href="/request-a-quote/">Request a quote</a>
+<a class="lp-quote" href="#quote">Request a quote</a>
 <a class="lp-call" id="lpCall" href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');"><svg class="hb-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.85 21 3 13.15 3 3.5a1 1 0 0 1 1-1H7.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.24 1.02l-2.21 2.2z"/></svg><span class="hb-txt"><em>We're here to help</em><b>888-533-5865</b></span></a>
-<a class="lp-closed" id="lpClosed" href="/request-a-quote/"><svg class="lpc-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73A8.15 8.15 0 0 1 9.08 5.49a8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36 10.14 10.14 0 1 0 22 14.05a1 1 0 0 0-.36-1.05z"/></svg><span class="lpc-txt"><em>We're closed right now</em><b id="lpcPhrase">Request a quote &mdash; we'll call you back</b></span></a>
+<a class="lp-closed" id="lpClosed" href="#quote"><svg class="lpc-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73A8.15 8.15 0 0 1 9.08 5.49a8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36 10.14 10.14 0 1 0 22 14.05a1 1 0 0 0-.36-1.05z"/></svg><span class="lpc-txt"><em>We're closed right now</em><b id="lpcPhrase">Request a quote &mdash; we'll call you back</b></span></a>
 </div>
 <nav class="lphead-nav"><a href="#cleanouts">Cleanout types</a><a href="#whatwetake">What we take</a><a href="#addons">Optional add-ons</a><a href="#about">About Jersey Junkers&reg;</a></nav>
 </div>
@@ -452,7 +452,7 @@ function gtag_report_conversion(url) {
 <h1><b class="nw" style="font-weight:inherit">Whoever filled it,</b><br><b class="nw" style="font-weight:inherit">we'll <span>empty it.</span></b></h1>
 <p class="lead">From one overstuffed closet to an entire estate &mdash; we lift it, load it, haul it, donate what we can, and more. Show us the space; we'll handle the rest.</p>
 <div class="hero-cta">
-<a class="btn" href="/request-a-quote/">Request a quote</a>
+<a class="btn" href="#quote">Request a quote</a>
 <a class="jr-call" href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');">Or call:&nbsp; <b>888-533-5865</b></a>
 </div>
 </div>
@@ -512,6 +512,7 @@ function gtag_report_conversion(url) {
 @media(max-width:860px){.cd-also-list{grid-template-columns:1fr}}
 .cd-review{border-left:3px solid var(--gold);padding:1px 0 1px 14px;margin:2px 0 2px}
 .cd-stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:5px}
+.cd-rev-fade{transition:opacity .3s ease}
 .cd-rev{font-size:14.5px;font-style:italic;color:var(--ink);line-height:1.45;margin:0 0 5px}
 .cd-rev-by{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#b4afa0}
 .cd-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:4px}
@@ -543,9 +544,9 @@ function gtag_report_conversion(url) {
 <div><span class="cd-lbl">What you're up against</span><ul class="cd-pains" id="cdPains"></ul></div>
 <div><span class="cd-lbl gold">Here's where we come in</span><p class="cd-close" id="cdClose"></p></div>
 <div class="cd-also" id="cdAlso" hidden><span class="cd-lbl gold" id="cdAlsoLbl"></span><ul class="cd-also-list" id="cdAlsoList"></ul></div>
-<div class="cd-review"><div class="cd-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="cd-rev" id="cdRev"></p><span class="cd-rev-by" id="cdRevBy"></span></div>
+<div class="cd-review"><div class="cd-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><div class="cd-rev-fade" id="cdRevFade"><p class="cd-rev" id="cdRev"></p><span class="cd-rev-by" id="cdRevBy"></span></div></div>
 <div class="cd-ctas">
-<a class="btn cd-cta" href="/request-a-quote/">Get my free quote</a>
+<a class="btn cd-cta" href="#quote">Get my free quote</a>
 <a class="cd-call" href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:15px;height:15px"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.85 21 3 13.15 3 3.5a1 1 0 0 1 1-1H7.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.24 1.02l-2.21 2.2z"/></svg>Call 888-533-5865</a>
 </div>
 </div>
@@ -559,7 +560,7 @@ function gtag_report_conversion(url) {
 .wt-img::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,12,15,.8),rgba(10,12,15,.12))}
 .wt-img h3{position:relative;margin:0;padding:12px 14px;color:#fff;font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;font-size:16px;line-height:1}
 .wt-img h3 span{border-bottom:3px solid var(--gold);padding-bottom:2px}
-.wt-ul{margin:0;padding:13px 15px 16px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.wt-ul{margin:0;padding:13px 16px 16px;list-style:none;display:flex;flex-direction:column;gap:6px}
 .wt-ul li{position:relative;padding-left:17px;font-size:13px;color:#55524a;line-height:1.35}
 .wt-ul li::before{content:"\2713";position:absolute;left:0;top:0;color:#C79A00;font-weight:800;font-size:11px}
 .wt-foot{margin:24px auto 0;max-width:62ch;font-size:15px;color:#55524a;line-height:1.55;text-align:center}
@@ -572,12 +573,11 @@ function gtag_report_conversion(url) {
 <div class="sec-head"><div class="kicker">What we take</div>
 <h2>If you can point at it, we can take it</h2></div>
 <div class="wt-grid">
-<div class="wt-card"><div class="wt-img" style="background-image:url('/images/36a716_f7283187276447f888b834507c05af00_a552c7.jpeg')"><h3><span>Household junk</span></h3></div><ul class="wt-ul"><li>Old electronics</li><li>Kids' toys</li><li>Cardboard &amp; recycling</li><li>Bags of trash</li><li>Rugs</li><li>Garage junk</li></ul></div>
-<div class="wt-card"><div class="wt-img" style="background-image:url('/images/36a716_3775b9ce5b204e919b98da3fb429e851_a552c7.jpg')"><h3><span>Furniture</span></h3></div><ul class="wt-ul"><li>Sofas &amp; chairs</li><li>Dressers &amp; desks</li><li>Cabinets &amp; bookcases</li><li>Dining tables</li><li>China cabinets</li><li>Entertainment units</li></ul></div>
-<div class="wt-card"><div class="wt-img" style="background-image:url('/images/36a716_bb3164325bb5494e8ccd7ad44ac1f139_a552c7.jpg')"><h3><span>Mattresses</span></h3></div><ul class="wt-ul"><li>King &amp; queen mattresses</li><li>Pillow-top beds</li><li>Sleep-number beds</li><li>Foam mattresses</li><li>Stained mattresses</li><li>Box springs</li></ul></div>
-<div class="wt-card"><div class="wt-img" style="background-image:url('/images/36a716_4d970d4fe6534cc0bb572c434c7e1456_a552c7.jpg')"><h3><span>Appliances</span></h3></div><ul class="wt-ul"><li>Fridges &amp; freezers</li><li>Dishwashers</li><li>Washers &amp; dryers</li><li>Ovens &amp; stoves</li><li>Garbage compactors</li></ul></div>
+<div class="wt-card"><div class="wt-img" style="background-image:url('/images/36a716_f7283187276447f888b834507c05af00_a552c7.jpeg')"><h3><span>Household junk</span></h3></div><ul class="wt-ul"><li>Old electronics</li><li>Kids' toys</li><li>TVs &amp; monitors</li><li>Cardboard &amp; recycling</li><li>Bags of trash</li><li>Rugs &amp; carpet</li><li>Exercise equipment</li><li>Garage junk</li></ul></div>
+<div class="wt-card"><div class="wt-img" style="background-image:url('/images/36a716_3775b9ce5b204e919b98da3fb429e851_a552c7.jpg')"><h3><span>Furniture</span></h3></div><ul class="wt-ul"><li>Sofas &amp; chairs</li><li>Sectionals &amp; recliners</li><li>Dressers &amp; desks</li><li>Cabinets &amp; bookcases</li><li>Dining &amp; coffee tables</li><li>China cabinets</li><li>Entertainment units</li><li>Office furniture</li></ul></div>
+<div class="wt-card"><div class="wt-img" style="background-image:url('/images/36a716_bb3164325bb5494e8ccd7ad44ac1f139_a552c7.jpg')"><h3><span>Mattresses</span></h3></div><ul class="wt-ul"><li>King &amp; queen mattresses</li><li>Pillow-top beds</li><li>Sleep-number beds</li><li>Foam mattresses</li><li>Stained mattresses</li><li>Box springs</li><li>Bunk beds &amp; frames</li><li>Headboards</li></ul></div>
+<div class="wt-card"><div class="wt-img" style="background-image:url('/images/36a716_4d970d4fe6534cc0bb572c434c7e1456_a552c7.jpg')"><h3><span>Appliances</span></h3></div><ul class="wt-ul"><li>Fridges &amp; freezers</li><li>Washers &amp; dryers</li><li>Dishwashers</li><li>Ovens &amp; stoves</li><li>Microwaves</li><li>Water heaters</li><li>A/C units</li><li>Garbage compactors</li></ul></div>
 </div>
-<p class="wt-foot"><b>Plus commercial &amp; office junk, construction debris, hot tubs and exercise equipment &mdash; just about anything that isn't hazardous.</b><br><span class="wt-cant">We can't take: paint, chemicals, asbestos, propane tanks or other hazmat.</span></p>
 </div></section>
 <style>
 .ao-band{background:var(--cloud);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -620,13 +620,44 @@ function gtag_report_conversion(url) {
 </div>
 </div>
 </div></section>
-<section class="band" style="border-top:1px solid var(--line);padding:64px 0"><div class="wrap" style="text-align:center">
-<div class="kicker" style="display:inline-flex">Free custom quote</div>
-<h2 style="margin:14px 0 12px">Ready to get that space back?</h2>
-<p style="max-width:640px;margin:0 auto 26px">Every cleanout is different &mdash; that's why we quote each job individually. Send a few photos and the details, and we'll come back fast with a clear, all-in price. No visit needed, no obligation.</p>
-<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-<a class="btn" href="/request-a-quote/">Request a free quote &rarr;</a>
-<a class="btn btn-outline" href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');">Or call 888-533-5865</a>
+<style>
+#quote{border-top:1px solid var(--line);padding:56px 0}
+.qz-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:42px;align-items:start}
+.qz-left h2{font-family:'Archivo',sans-serif;font-weight:900;font-stretch:105%;text-transform:uppercase;font-size:clamp(26px,3vw,38px);line-height:1.06;margin:12px 0 12px}
+.qz-left p{font-size:16px;color:#55524a;line-height:1.55;margin:0 0 16px;max-width:42ch}
+.qz-call{font-size:15px;color:#55524a}
+.qz-call a{color:var(--navy);font-weight:800;text-decoration:none;border-bottom:2px solid var(--gold)}
+.qz-form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 3px 16px rgba(0,0,0,.06)}
+.qz-form label{display:flex;flex-direction:column;gap:5px;font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#6a675f}
+.qz-form input,.qz-form select,.qz-form textarea{font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;font-weight:400;text-transform:none;letter-spacing:normal;color:var(--ink);padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:#fff;width:100%}
+.qz-form input:focus,.qz-form select:focus,.qz-form textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.qz-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qz-submit{width:100%;justify-content:center;text-align:center;margin-top:4px;cursor:pointer;border:0}
+.qz-note{font-size:12.5px;color:#8a8678;margin:0;text-align:center;text-transform:none;letter-spacing:normal;font-weight:400}
+.qz-hp{display:none}
+@media(max-width:760px){.qz-grid{grid-template-columns:1fr;gap:24px}.qz-row{grid-template-columns:1fr}}
+</style>
+<section class="band" id="quote" style="scroll-margin-top:58px"><div class="wrap">
+<div class="qz-grid">
+<div class="qz-left">
+<div class="kicker">Free custom quote</div>
+<h2>Ready to get that space back?</h2>
+<p>Every cleanout is different &mdash; that's why we quote each job individually. Tell us what you've got and we'll come back fast with a clear, all-in price. No obligation.</p>
+<div class="qz-call">Prefer to talk? <a href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');">Call 888-533-5865</a></div>
+</div>
+<form class="qz-form" name="cleanout-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you/">
+<input type="hidden" name="form-name" value="cleanout-quote">
+<p class="qz-hp"><label>Leave blank: <input name="bot-field"></label></p>
+<div class="qz-row">
+<label>Name<input type="text" name="name" autocomplete="name" required></label>
+<label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+</div>
+<label>Email <span style="font-weight:400;text-transform:none;letter-spacing:normal;color:#9b978a">(optional)</span><input type="email" name="email" autocomplete="email"></label>
+<label>What needs clearing?<select name="service"><option>Estate cleanout</option><option>Moving &amp; downsizing</option><option>Garage</option><option>Basement</option><option>Hoarding</option><option>Apartment</option><option>Whole-home</option><option>Other</option></select></label>
+<label>Details<textarea name="details" rows="3" placeholder="Tell us roughly what you've got and where..."></textarea></label>
+<button type="submit" class="btn qz-submit">Get my free quote</button>
+<p class="qz-note">No obligation &middot; we'll reply fast with an all-in price.</p>
+</form>
 </div>
 </div></section>
 
@@ -754,40 +785,42 @@ document.querySelectorAll("[data-zip]").forEach(form => {
   window.addEventListener("pointerup",function(){down=false;rail.classList.remove("dragging");});
   rail.addEventListener("click",function(e){if(moved>8){e.preventDefault();e.stopPropagation();}},true);
   var SV=[
-   {t:'Estate cleanouts',review:"They handled my mom's whole house with so much respect \u2014 cleared every room, set aside the keepsakes we wanted, and left it spotless.",by:"Placeholder review",img:'/images/36a716_164284a9cc39415daa304b16a27860dc_a552c7.jpg',
+   {t:'Estate cleanouts',reviews:[{t:"Cannot say enough about my experience with them. Showed up on time for the estimate and early for the cleanout, and completed the whole-house estate cleanout in just under 4 hours. Professional and courteous the entire time.",by:"Daniel R. \u00b7 Freehold, NJ"},{t:"Jersey Junkers is incredible! They helped us clean out a 3-bedroom home and garage as we prepared to sell a home for an estate. Communicative, prompt, efficient, kind and invaluable to our process!",by:"Caitlyn T. \u00b7 Middletown, NJ"}],img:'/images/36a716_164284a9cc39415daa304b16a27860dc_a552c7.jpg',
     hook:"A parent's home and a lifetime of belongings \u2014 and a family that already has plenty to deal with.",
     pains:["Decades of furniture, keepsakes and clutter","Often handled from out of state","A realtor's deadline to get it listed"],
     close:"We clear the whole home with care \u2014 setting aside what the family wants to keep, donating what we can, and handing the property back empty and broom-swept. Not local? We'll work from photos and coordinate straight with your realtor."},
-   {t:'Moving & downsizing',review:"Closing was in three days and we still had a houseful. They cleared the leftovers and had it broom-ready for the walkthrough.",by:"Placeholder review",img:'/images/36a716_6284d57bedaa45bfb051c7ff253276c3_900x675.jpg',
+   {t:'Moving & downsizing',reviews:[{t:"I had a large home clean-out and 6 crew members came with 3 trucks. It was a ton of work and they were all so positive, helpful, kind and careful. I'd recommend them to everyone needing help.",by:"Dana T. \u00b7 Toms River, NJ"}],img:'/images/36a716_6284d57bedaa45bfb051c7ff253276c3_900x675.jpg',
     hook:"You're taking what you love to the new place. Everything else is just standing between you and the closing date.",
     pains:["Movers won't touch what you're leaving behind","A closing or hand-off date closing in","Far too much for a weekend donation run"],
     close:"Point at what stays and what goes \u2014 we take it from there. We clear the rest, donate what we can, and hand the old place back broom-ready, right on schedule. One less thing to juggle during the worst week to be juggling things."},
-   {t:'Garage cleanouts',review:"A decade of garage clutter, gone in an afternoon. I can finally pull the car back in.",by:"Placeholder review",img:'/images/36a716_5f0375e904a84216864ceaf99c36689a_a552c7.png',
+   {t:'Garage cleanouts',reviews:[{t:"Dane and Chris did a thorough job cleaning out my parents' garage with the goal of parking a car in it once again. Mission accomplished.",by:"Jean P. \u00b7 Red Bank, NJ"},{t:"Professional and friendly. We had a lot of assorted stuff to remove from our garage and they did it much more quickly than I expected.",by:"Michael S. \u00b7 Point Pleasant, NJ"},{t:"Excellent service, easy to book. Very nice guys cleaned out our garage and basement with quite a bit of lifting involved. We were thrilled with the job they did.",by:"Laura Bond \u00b7 Barnegat, NJ"}],img:'/images/36a716_5f0375e904a84216864ceaf99c36689a_a552c7.png',
     hook:"You've been parking in the driveway all winter because the garage quietly became the whole house's junk drawer.",
     pains:["Heavy shelving, old paint and chemicals","Years of \u201cI'll get to it someday\u201d","Nothing you own is big enough to haul it off"],
     close:"Here's the easy part: one call, and a friendly two-person crew shows up, clears the entire bay \u2014 shelving and all \u2014 and sweeps it out. You're parking inside again by the end of the day, and you never lift a thing."},
-   {t:'Basement cleanouts',review:"They carried everything up our tight basement stairs without a single mark on the walls. Unreal crew.",by:"Placeholder review",img:'/images/36a716_b19fb15eea804cfe85e7903cf50f6b97_a552c7.jpg',
+   {t:'Basement cleanouts',reviews:[{t:"Great job by Dominick & Chris. They cleaned out my basement in record time. I highly recommend this company.",by:"Louanne B. \u00b7 Rumson, NJ"},{t:"Outstanding!!! Incredibly nice, professional and hardworking. I was amazed how quickly they emptied my basement despite a tricky turn and a lot of snow \u2014 and they packed the truck to maximize every bit of space.",by:"Joanne B. \u00b7 Atlantic Highlands, NJ"},{t:"Dane and his team were amazing! We had 40 years of stuff in a basement on a family farm. What would have taken us months was done in an hour. I couldn't be more impressed!",by:"Laura T. \u00b7 Holmdel, NJ"},{t:"These guys were amazing! They cleared 30 years of stuff from the basement, went up and down rickety stairs countless times, and even dealt with a smelly, flooded floor. Quick and so nice.",by:"Debbi R. \u00b7 Freehold, NJ"}],img:'/images/36a716_b19fb15eea804cfe85e7903cf50f6b97_a552c7.jpg',
     hook:"Everything that didn't have a home ended up down there. Then it had kids.",
     pains:["Narrow stairs and tight bulkhead turns","Heavy, musty, waterlogged furniture","Boxes you haven't opened in a decade"],
     close:"You really don't want to wrestle any of that back up the stairs \u2014 and you don't have to. We handle every piece, every corner, every turn, without scuffing a wall, and leave you a clean, open basement you'll actually want to use."},
-   {t:'Hoarding cleanouts',review:"Patient, discreet, and never once made us feel judged. The house is finally livable again.",by:"Placeholder review",img:'https://mcusercontent.com/b4304a0ed8543b85186708ba6/images/897bd4ad-cd2e-6cbc-d182-608f2f0b2a93.jpeg',
+   {t:'Hoarding cleanouts',reviews:[{t:"I needed a relative's hoard removed from my basement and the guys were kind, courteous and super hard-working. Next time I need a junk haul I'll be calling Jersey Junkers again.",by:"Emily H. \u00b7 Middlesex, NJ"}],img:'https://mcusercontent.com/b4304a0ed8543b85186708ba6/images/897bd4ad-cd2e-6cbc-d182-608f2f0b2a93.jpeg',
     hook:"It built up over years, it's overwhelming to face \u2014 and it deserves to be handled without an ounce of judgment.",
     pains:["Rooms packed floor-to-ceiling","A sensitive, often emotional situation","No idea what's salvageable underneath"],
     close:"We show up discreet, patient and judgment-free. We sort, clear and haul it all out at a pace that works for you, and leave behind a safe, open, livable home. Whatever's behind that door, we've seen it \u2014 and we can handle it."},
-   {t:'Apartment cleanouts',review:"Strict building, tiny elevator, hard deadline \u2014 they handled the COI and had the unit empty right on time.",by:"Placeholder review",img:'https://mcusercontent.com/b4304a0ed8543b85186708ba6/_compresseds/962604e5-3e33-9a94-aaf3-6fc981a502ee.jpg',
+   {t:'Apartment cleanouts',reviews:[{t:"I used Jersey Junkers to remove assisted-living apartment furniture from a second-floor unit. Two great guys accomplished the move efficiently. Would recommend and use them again.",by:"Jean G. \u00b7 Shrewsbury, NJ"},{t:"Jersey Junkers to the rescue! They made what should have been a difficult process into an easy transition. My father had passed and I needed to clean out his apartment. On time and very efficient!",by:"Alice R. \u00b7 Asbury Park, NJ"},{t:"My tenant left me with an apartment full of furniture and junk. They scheduled me the very next day \u2014 3 guys, 2 trucks, filled 1.5 trucks hauling bulk stuff. Fast and very professional.",by:"Weimeng W. \u00b7 Long Branch, NJ"},{t:"I highly recommend Jersey Junkers \u2014 Chris and Christian were great. We cleaned out my Mom's apartment after she passed away. They quote the price upfront and it was spot on.",by:"Linda S. \u00b7 Ocean Township, NJ"}],img:'https://mcusercontent.com/b4304a0ed8543b85186708ba6/_compresseds/962604e5-3e33-9a94-aaf3-6fc981a502ee.jpg',
     hook:"A unit that has to be empty and spotless \u2014 with a building, an elevator and a super all watching the clock.",
     pains:["Narrow halls, stairs or one small elevator","Strict move-out windows and COI requirements","Nowhere out front to drop a dumpster"],
     close:"We handle the building's rules so you don't have to \u2014 certificates of insurance, elevator reservations, loading zones and all. We clear the unit top to bottom and leave it rent-ready for whoever's next."},
-   {t:'Whole-home cleanouts',review:"A full four-bedroom emptied top to bottom in a single day. Multiple trucks, zero stress.",by:"Placeholder review",img:'/images/36a716_d4955ed16c0e489bb99af9ea8d9ae754_a552c7.jpg',
+   {t:'Whole-home cleanouts',reviews:[{t:"My mother passed away and both times the teams from Jersey Junkers were respectful and professional. They helped me clean out her whole home, and if they weren't sure whether something was staying or going, they asked without hesitation. I'll use them again.",by:"Maribeth T. \u00b7 Toms River, NJ"}],img:'/images/36a716_d4955ed16c0e489bb99af9ea8d9ae754_a552c7.jpg',
     hook:"An entire house, top to bottom, that has to be empty by a date \u2014 and you have no idea where to begin.",
     pains:["Every room packed, every floor","Attic-to-basement, decades of it","One truck and one guy simply isn't happening"],
     close:"This is exactly what we're built for. We roll up with as many trucks and crews as the job needs, work it room by room, and hand you back an empty, swept house \u2014 on time, no matter how full it started.",
     also:{label:"We handle the tricky ones, too",items:["Foreclosure & bank-owned cleanouts","Eviction & tenant leftovers","Divorce or separation splits","A deceased loved one's home","Pre-renovation gut-outs","Fire, flood & storm debris"]}}
   ];
-  var media=document.getElementById('cdMedia'),ttl=document.getElementById('cdTitle'),hook=document.getElementById('cdHook'),pains=document.getElementById('cdPains'),close=document.getElementById('cdClose'),also=document.getElementById('cdAlso'),alsoLbl=document.getElementById('cdAlsoLbl'),alsoList=document.getElementById('cdAlsoList'),rev=document.getElementById('cdRev'),revBy=document.getElementById('cdRevBy');
+  var media=document.getElementById('cdMedia'),ttl=document.getElementById('cdTitle'),hook=document.getElementById('cdHook'),pains=document.getElementById('cdPains'),close=document.getElementById('cdClose'),also=document.getElementById('cdAlso'),alsoLbl=document.getElementById('cdAlsoLbl'),alsoList=document.getElementById('cdAlsoList'),rev=document.getElementById('cdRev'),revBy=document.getElementById('cdRevBy'),revFade=document.getElementById('cdRevFade');
+  var revTimer=null,revList=[],revPos=0;
+  function paintReview(){var r=revList[revPos];rev.textContent="\u201c"+r.t+"\u201d";revBy.textContent=r.by;}
   var cards=[].slice.call(rail.querySelectorAll('.cr-card'));
   var touch=window.matchMedia&&window.matchMedia('(hover:none)').matches;
-  function render(i){var v=SV[i];media.style.backgroundImage="url('"+v.img+"')";ttl.textContent=v.t;hook.textContent="\u201c"+v.hook+"\u201d";pains.innerHTML=v.pains.map(function(p){return '<li>'+p+'</li>';}).join('');close.textContent=v.close;rev.textContent="\u201c"+v.review+"\u201d";revBy.textContent=v.by;if(v.also){alsoLbl.textContent=v.also.label;alsoList.innerHTML=v.also.items.map(function(x){return '<li>'+x+'</li>';}).join('');also.hidden=false;}else{also.hidden=true;}cards.forEach(function(c,j){c.classList.toggle('sel',j===i);});}
+  function render(i){var v=SV[i];media.style.backgroundImage="url('"+v.img+"')";ttl.textContent=v.t;hook.textContent="\u201c"+v.hook+"\u201d";pains.innerHTML=v.pains.map(function(p){return '<li>'+p+'</li>';}).join('');close.textContent=v.close;if(revTimer){clearInterval(revTimer);revTimer=null;}revList=v.reviews;revPos=0;if(revFade)revFade.style.opacity=1;paintReview();if(revList.length>1){revTimer=setInterval(function(){revFade.style.opacity=0;setTimeout(function(){revPos=(revPos+1)%revList.length;paintReview();revFade.style.opacity=1;},300);},5500);}if(v.also){alsoLbl.textContent=v.also.label;alsoList.innerHTML=v.also.items.map(function(x){return '<li>'+x+'</li>';}).join('');also.hidden=false;}else{also.hidden=true;}cards.forEach(function(c,j){c.classList.toggle('sel',j===i);});}
   cards.forEach(function(c,i){
     c.addEventListener('mouseenter',function(){if(!touch)render(i);});
     c.addEventListener('focus',function(){render(i);});
