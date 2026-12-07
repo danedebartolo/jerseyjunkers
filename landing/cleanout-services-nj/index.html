@@ -335,6 +335,8 @@ footer.site .cols{grid-template-columns:1fr 1fr}}
 .strip{padding:0}
 .hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:26px}
 .hero-cta .jr-call{color:#fff}
+.jr-closed{align-self:center;color:#e9e7e1;font-weight:600;font-size:15px}
+@media (max-width:820px){.jr-closed{align-self:auto;text-align:center}}
 @media (max-width:600px){.hero-cta{flex-direction:column;align-items:stretch}.hero-cta .btn{text-align:center}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:480px){
@@ -439,13 +441,13 @@ function gtag_report_conversion(url) {
 </div></div>
 <script>
 (function(){
- var callBtn=document.getElementById('lpCall'),closed=document.getElementById('lpClosed'),phrase=document.getElementById('lpcPhrase');
+ var callBtn=document.getElementById('lpCall'),closed=document.getElementById('lpClosed'),phrase=document.getElementById('lpcPhrase'),heroCall=document.getElementById('heroCall'),heroClosed=document.getElementById('heroClosed');
  if(!callBtn||!closed)return;
  var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
  var ranges={0:null,1:[480,1140],2:[480,1140],3:[480,1140],4:[480,1140],5:[480,1140],6:[480,720]};
  function et(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value;});var h=+o.hour;if(h===24)h=0;return {wd:days.indexOf(o.weekday),mins:h*60+(+o.minute)};}
  function phraseFor(wd,mins){var t=ranges[wd];if(t&&mins<t[0])return "first thing this morning";var nm=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];for(var i=1;i<=7;i++){var d=(wd+i)%7;if(ranges[d])return i===1?"first thing in the morning":"when we open "+nm[d];}return "as soon as we open";}
- function update(){var n=et(),r=ranges[n.wd],open=r&&n.mins>=r[0]&&n.mins<r[1];if(open){callBtn.style.display='inline-flex';closed.style.display='none';}else{callBtn.style.display='none';closed.style.display='none';}}
+ function update(){var n=et(),r=ranges[n.wd],open=r&&n.mins>=r[0]&&n.mins<r[1];if(open){callBtn.style.display='inline-flex';closed.style.display='none';if(heroCall)heroCall.style.display='';if(heroClosed)heroClosed.style.display='none';}else{var ph=phraseFor(n.wd,n.mins);callBtn.style.display='none';closed.style.display='inline-flex';phrase.innerHTML="We'll call you "+ph;if(heroCall)heroCall.style.display='none';if(heroClosed){heroClosed.style.display='';heroClosed.innerHTML="Closed now &mdash; we'll call you "+ph;}}}
  update();setInterval(update,60000);
 })();
 </script>
@@ -456,7 +458,8 @@ function gtag_report_conversion(url) {
 <p class="lead">From one overstuffed closet to an entire estate &mdash; we lift it, load it, haul it, donate what we can, and more. Show us the space; we'll handle the rest.</p>
 <div class="hero-cta">
 <a class="btn" href="#quote">Request a quote</a>
-<a class="jr-call" href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');">Or call:&nbsp; <b>888-533-5865</b></a>
+<a class="jr-call" id="heroCall" href="tel:8885335865" onclick="return gtag_report_conversion('tel:8885335865');">Or call:&nbsp; <b>888-533-5865</b></a>
+<span class="jr-closed" id="heroClosed" style="display:none">Closed now &mdash; we'll call you first thing</span>
 </div>
 </div>
 </div></header>
