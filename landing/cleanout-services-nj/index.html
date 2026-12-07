@@ -445,7 +445,7 @@ function gtag_report_conversion(url) {
  var ranges={0:null,1:[480,1140],2:[480,1140],3:[480,1140],4:[480,1140],5:[480,1140],6:[480,720]};
  function et(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value;});var h=+o.hour;if(h===24)h=0;return {wd:days.indexOf(o.weekday),mins:h*60+(+o.minute)};}
  function phraseFor(wd,mins){var t=ranges[wd];if(t&&mins<t[0])return "first thing this morning";var nm=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];for(var i=1;i<=7;i++){var d=(wd+i)%7;if(ranges[d])return i===1?"first thing in the morning":"when we open "+nm[d];}return "as soon as we open";}
- function update(){var n=et(),r=ranges[n.wd],open=r&&n.mins>=r[0]&&n.mins<r[1];if(open){callBtn.style.display='inline-flex';closed.style.display='none';}else{callBtn.style.display='none';closed.style.display='inline-flex';phrase.innerHTML="We'll call you "+phraseFor(n.wd,n.mins);}}
+ function update(){var n=et(),r=ranges[n.wd],open=r&&n.mins>=r[0]&&n.mins<r[1];if(open){callBtn.style.display='inline-flex';closed.style.display='none';}else{callBtn.style.display='none';closed.style.display='none';}}
  update();setInterval(update,60000);
 })();
 </script>
