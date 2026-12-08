@@ -663,7 +663,7 @@ function gtag_report_conversion(url) {
 </div>
 <div class="qz-row">
 <label>Email<input type="email" name="email" autocomplete="email" placeholder="you@email.com" required></label>
-<label>ZIP code<input type="text" name="zip" id="qzZip" inputmode="numeric" maxlength="5" pattern="\d{5}" placeholder="07716"></label>
+<label>ZIP code<input type="text" name="zip" id="qzZip" inputmode="numeric" maxlength="5" pattern="\d{5}" placeholder="07716" required></label>
 </div>
 <label>Details<textarea name="details" rows="3" placeholder="How can we help? Tell us what's going on..." required></textarea></label>
 <button type="submit" class="btn qz-submit">Get my free quote</button>
@@ -677,6 +677,7 @@ function gtag_report_conversion(url) {
   try{ var q=new URLSearchParams(location.search); ["gclid","wbraid","gbraid"].forEach(function(k){ var v=q.get(k); if(v){ try{ sessionStorage.setItem("jj_"+k, v); }catch(_){ } } }); }catch(_){}
   var f=document.getElementById("qzForm"); if(!f) return;
   var HOOK="/.netlify/functions/quote-hook";
+  var JJ_SVC=new Set(["07001","07008","07059","07064","07067","07069","07077","07080","07095","07701","07702","07703","07704","07709","07710","07711","07712","07715","07716","07717","07718","07719","07720","07721","07722","07723","07724","07726","07727","07728","07730","07731","07732","07733","07734","07735","07737","07738","07739","07740","07746","07747","07748","07750","07751","07752","07753","07754","07755","07756","07757","07758","07760","07762","07764","07799","07920","07921","07924","07931","07934","07938","07939","07977","07978","08005","08008","08050","08087","08092","08501","08502","08504","08510","08512","08514","08520","08525","08527","08528","08533","08534","08535","08536","08540","08541","08542","08543","08544","08550","08553","08558","08560","08561","08601","08602","08603","08604","08605","08606","08607","08608","08609","08610","08611","08618","08619","08620","08628","08629","08638","08648","08690","08691","08701","08721","08722","08723","08724","08730","08731","08732","08733","08734","08735","08736","08738","08739","08740","08741","08742","08750","08751","08752","08753","08754","08755","08756","08757","08758","08759","08805","08807","08810","08812","08816","08817","08818","08820","08821","08823","08824","08828","08830","08831","08832","08835","08836","08837","08840","08844","08846","08850","08852","08853","08854","08855","08857","08859","08861","08862","08863","08869","08871","08872","08873","08875","08876","08879","08880","08882","08884","08890","08899","08901","08902","08903","08904","08905","08906","08922","08933","08988","08989"]);
   var phone=document.getElementById("qzPhone");
   if(phone){ phone.addEventListener("input",function(){ var d=phone.value.replace(/\D/g,"").slice(0,10); var out=d; if(d.length>6) out=d.slice(0,3)+"-"+d.slice(3,6)+"-"+d.slice(6); else if(d.length>3) out=d.slice(0,3)+"-"+d.slice(3); phone.value=out; phone.setCustomValidity(""); }); }
   var zip=document.getElementById("qzZip");
@@ -691,8 +692,10 @@ function gtag_report_conversion(url) {
     var btn=f.querySelector('[type="submit"]'); if(btn){ btn.disabled=true; btn.dataset.lbl=btn.textContent; btn.textContent="Sending\u2026"; }
     var data=Object.fromEntries(new FormData(f).entries());
     try{ ["gclid","wbraid","gbraid"].forEach(function(k){ var v=sessionStorage.getItem("jj_"+k); if(v) data[k]=v; }); }catch(_){}
+    var inArea=JJ_SVC.has(String(data.zip||"").trim());
+    if(!inArea){ data.details="[OUT OF AREA - ZIP "+(data.zip||"none")+"] "+(data.details||""); data.out_of_area="yes"; }
     try{ await fetch(HOOK,{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data), keepalive:true }); }catch(_){}
-    window.location.href="/thank-you/";
+    window.location.href= inArea ? "/thank-you/" : "/request-received/";
   });
 })();
 </script>
