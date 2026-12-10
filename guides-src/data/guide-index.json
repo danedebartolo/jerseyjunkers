@@ -1,0 +1,386 @@
+[
+ {
+  "slug": "pricing-methodology",
+  "title": "Our pricing methodology",
+  "category": "about",
+  "status": "review"
+ },
+ {
+  "slug": "editorial-standards",
+  "title": "Editorial standards",
+  "category": "about",
+  "status": "review"
+ },
+ {
+  "slug": "junk-removal-cost",
+  "title": "How Much Does Junk Removal Cost in New Jersey?",
+  "category": "pricing",
+  "status": "review"
+ },
+ {
+  "slug": "how-junk-removal-pricing-works",
+  "title": "How Junk Removal Pricing Works",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "furniture-removal-cost",
+  "title": "Furniture Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "couch-removal-cost",
+  "title": "How Much Does Couch Removal Cost?",
+  "category": "pricing",
+  "status": "review"
+ },
+ {
+  "slug": "mattress-removal-cost",
+  "title": "Mattress Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "appliance-removal-cost",
+  "title": "Appliance Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "refrigerator-removal-cost",
+  "title": "Refrigerator Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "exercise-equipment-removal-cost",
+  "title": "Exercise Equipment Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "cleanout-cost",
+  "title": "Garage, Basement & Whole-House Cleanout Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "storage-unit-cleanout-cost",
+  "title": "Storage Unit Cleanout Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "hot-tub-removal-cost",
+  "title": "Hot Tub Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "above-ground-pool-removal-cost",
+  "title": "Above-Ground Pool Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "shed-removal-cost",
+  "title": "Shed Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "deck-removal-cost",
+  "title": "Deck Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "swing-set-removal-cost",
+  "title": "Swing Set Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "trampoline-removal-cost",
+  "title": "Trampoline Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "basketball-hoop-removal-cost",
+  "title": "Basketball Hoop Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "pool-table-removal-cost",
+  "title": "Pool Table Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "piano-removal-cost",
+  "title": "Piano Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "construction-debris-removal-cost",
+  "title": "Construction Debris Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "estate-cleanout-cost",
+  "title": "Estate Cleanout Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "hoarding-cleanout-cost",
+  "title": "Hoarding Cleanout Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "commercial-junk-removal-cost",
+  "title": "Commercial Junk Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "carpet-removal-cost",
+  "title": "Carpet Removal Cost",
+  "category": "pricing",
+  "status": "planned"
+ },
+ {
+  "slug": "how-to-get-rid-of-old-furniture",
+  "title": "How to Get Rid of Old Furniture in New Jersey",
+  "category": "disposal",
+  "status": "planned"
+ },
+ {
+  "slug": "how-to-get-rid-of-a-couch",
+  "title": "How to Get Rid of a Couch",
+  "category": "disposal",
+  "status": "planned"
+ },
+ {
+  "slug": "how-to-dispose-of-a-mattress",
+  "title": "How to Dispose of a Mattress in New Jersey",
+  "category": "disposal",
+  "status": "planned"
+ },
+ {
+  "slug": "how-to-dispose-of-old-appliances",
+  "title": "How to Dispose of Old Appliances",
+  "category": "disposal",
+  "status": "planned"
+ },
+ {
+  "slug": "how-to-dispose-of-electronics",
+  "title": "How to Dispose of TVs and Electronics in New Jersey",
+  "category": "disposal",
+  "status": "planned"
+ },
+ {
+  "slug": "household-hazardous-waste-new-jersey",
+  "title": "Household Hazardous Waste in New Jersey",
+  "category": "disposal",
+  "status": "planned"
+ },
+ {
+  "slug": "where-to-donate-furniture",
+  "title": "Where to Donate Furniture",
+  "category": "disposal",
+  "status": "planned"
+ },
+ {
+  "slug": "how-to-dispose-of-tires",
+  "title": "How to Dispose of Tires in New Jersey",
+  "category": "disposal",
+  "status": "planned"
+ },
+ {
+  "slug": "junk-removal-vs-dumpster-rental",
+  "title": "Junk Removal vs. Dumpster Rental",
+  "category": "comparison",
+  "status": "planned"
+ },
+ {
+  "slug": "junk-removal-vs-bulk-trash-pickup",
+  "title": "Junk Removal vs. Town Bulk Trash Pickup",
+  "category": "comparison",
+  "status": "planned"
+ },
+ {
+  "slug": "full-service-vs-curbside-junk-removal",
+  "title": "Full-Service vs. Curbside Junk Removal",
+  "category": "comparison",
+  "status": "planned"
+ },
+ {
+  "slug": "hiring-junk-removal-vs-diy",
+  "title": "Hiring Junk Removal vs. Doing It Yourself",
+  "category": "comparison",
+  "status": "planned"
+ },
+ {
+  "slug": "donation-pickup-vs-junk-removal",
+  "title": "Donation Pickup vs. Junk Removal",
+  "category": "comparison",
+  "status": "planned"
+ },
+ {
+  "slug": "local-vs-national-junk-removal",
+  "title": "Local vs. National Junk Removal Companies",
+  "category": "comparison",
+  "status": "planned"
+ },
+ {
+  "slug": "how-junk-removal-works",
+  "title": "How Junk Removal Works",
+  "category": "education",
+  "status": "planned"
+ },
+ {
+  "slug": "how-to-choose-a-junk-removal-company",
+  "title": "How to Choose a Junk Removal Company",
+  "category": "education",
+  "status": "planned"
+ },
+ {
+  "slug": "compare-junk-removal-estimates",
+  "title": "How to Compare Junk Removal Estimates",
+  "category": "education",
+  "status": "planned"
+ },
+ {
+  "slug": "how-to-prepare-for-junk-removal",
+  "title": "How to Prepare for Junk Removal",
+  "category": "education",
+  "status": "planned"
+ },
+ {
+  "slug": "where-does-junk-go",
+  "title": "Where Does Junk Go After Pickup?",
+  "category": "education",
+  "status": "planned"
+ },
+ {
+  "slug": "tipping-junk-removal-crews",
+  "title": "Should You Tip Junk Removal Crews?",
+  "category": "education",
+  "status": "planned"
+ },
+ {
+  "slug": "free-junk-removal",
+  "title": "Free Junk Removal: What It Really Costs",
+  "category": "education",
+  "status": "planned"
+ },
+ {
+  "slug": "cleaning-out-a-house-after-a-death",
+  "title": "Cleaning Out a House After a Death",
+  "category": "situational",
+  "status": "planned"
+ },
+ {
+  "slug": "rental-property-cleanout",
+  "title": "Rental Property Cleanouts for NJ Landlords",
+  "category": "situational",
+  "status": "planned"
+ },
+ {
+  "slug": "preparing-a-house-for-sale",
+  "title": "Clearing Out a House Before You Sell",
+  "category": "situational",
+  "status": "planned"
+ },
+ {
+  "slug": "decluttering-before-a-move",
+  "title": "Decluttering Before a Move",
+  "category": "situational",
+  "status": "planned"
+ },
+ {
+  "slug": "downsizing-and-senior-moves",
+  "title": "Downsizing and Senior Moves",
+  "category": "situational",
+  "status": "planned"
+ },
+ {
+  "slug": "garage-cleanout-guide",
+  "title": "How to Clean Out a Garage",
+  "category": "situational",
+  "status": "planned"
+ },
+ {
+  "slug": "basement-cleanout-guide",
+  "title": "How to Clean Out a Basement",
+  "category": "situational",
+  "status": "planned"
+ },
+ {
+  "slug": "attic-cleanout-guide",
+  "title": "How to Clean Out an Attic",
+  "category": "situational",
+  "status": "planned"
+ },
+ {
+  "slug": "renovation-debris-planning",
+  "title": "Planning Debris Removal for a Renovation",
+  "category": "situational",
+  "status": "planned"
+ },
+ {
+  "slug": "bulk-trash-for-property-managers",
+  "title": "Bulk Trash for Property Managers",
+  "category": "situational",
+  "status": "planned"
+ },
+ {
+  "slug": "commercial-property-cleanout",
+  "title": "Commercial Property Cleanouts",
+  "category": "situational",
+  "status": "planned"
+ },
+ {
+  "slug": "new-jersey",
+  "title": "New Jersey Junk Disposal Guide",
+  "category": "regional",
+  "status": "planned"
+ },
+ {
+  "slug": "new-jersey/monmouth-county",
+  "title": "Monmouth County Junk Disposal Guide",
+  "category": "regional",
+  "status": "planned"
+ },
+ {
+  "slug": "new-jersey/ocean-county",
+  "title": "Ocean County Junk Disposal Guide",
+  "category": "regional",
+  "status": "planned"
+ },
+ {
+  "slug": "new-jersey/middlesex-county",
+  "title": "Middlesex County Junk Disposal Guide",
+  "category": "regional",
+  "status": "planned"
+ },
+ {
+  "slug": "new-jersey/mercer-county",
+  "title": "Mercer County Junk Disposal Guide",
+  "category": "regional",
+  "status": "planned"
+ },
+ {
+  "slug": "new-jersey/somerset-county",
+  "title": "Somerset County Junk Disposal Guide",
+  "category": "regional",
+  "status": "planned"
+ }
+]

@@ -1,0 +1,42 @@
+{
+  "_source": "https://www.jerseyjunkers.com/how-we-price/ and /how-we-price/multi-item/",
+  "_verified": "2026-12-10",
+  "_note": "Single source of truth for every Jersey Junkers price shown in /guides/. Change a number here and rebuild; every guide updates. Must match the live pricing pages and the booking system.",
+  "currency": "USD",
+  "sales_tax_rate": 0.06625,
+  "single_item": {
+    "small": {"label": "Small single item", "price": 99},
+    "large": {"label": "Large single item", "price_from": 199, "examples": ["sofa", "mattress", "appliance", "treadmill", "TV"]}
+  },
+  "volume_tiers": [
+    {"key": "minimum", "label": "Minimum load", "price": 199, "note": "About half a large pickup-truck load"},
+    {"key": "quarter", "label": "1/4 truck", "price": 399},
+    {"key": "half", "label": "1/2 truck", "price": 669},
+    {"key": "three_quarter", "label": "3/4 truck", "price": 829},
+    {"key": "full", "label": "Full truck", "price": 949}
+  ],
+  "volume_steps": [199, 299, 399, 479, 549, 599, 669, 750, 789, 829, 879, 929, 949],
+  "surcharges": [
+    {"key": "tv_monitor", "label": "TV or computer monitor", "amount": 25, "unit": "each"},
+    {"key": "tire", "label": "Tire", "amount": 10, "unit": "each"},
+    {"key": "tire_rim", "label": "Tire on a rim", "amount": 20, "unit": "each"},
+    {"key": "mattress_mercer", "label": "Mattress or box spring picked up in Mercer County", "amount": 50, "unit": "each"},
+    {"key": "elevator", "label": "Elevator required (not storage units)", "percent": 15}
+  ],
+  "may_cost_extra": [
+    "Building materials such as lumber, drywall, tile, concrete, brick, pavers and sand, depending on quantity",
+    "Complex disassembly, such as some exercise equipment and custom-built items",
+    "Very heavy items that need 3 to 4 movers, such as pianos",
+    "Hoarding situations or heavy loose debris (tell us ahead of time)"
+  ],
+  "included": [
+    "A two-person crew",
+    "Stairs, including basements and second floors",
+    "Standard furniture disassembly",
+    "Loading, transport, and standard disposal and donation fees",
+    "Sweep-up of the area we cleared",
+    "No fuel surcharge and no credit card fee",
+    "A 2-hour arrival window"
+  ],
+  "quote_only": ["Above-ground pool removal", "Billiard table removal", "Construction debris", "Deck removal", "Estate cleanouts", "Hot tub removal", "Shed removal", "Swing set removal", "Trampoline removal"]
+}
