@@ -1,0 +1,102 @@
+/* Jersey Junkers® guides. Layered on top of the site's own inline CSS (copied into every guide page from
+   what-we-take/index.html at build time), so it reuses the site tokens: --ink --gold --navy --paper --cloud
+   --line --green --maxw, Archivo for headings and Instrument Sans for body text.
+   Everything is namespaced .jjg / .jjg-* so it can't collide with existing site classes. */
+.jjg{--jjg-muted:#55524a;--jjg-dark:#1E3A6E;--jjg-radius:16px;--jjg-measure:46rem}
+.jjg section{padding:0}
+.jjg p,.jjg ul,.jjg ol,.jjg dl,.jjg table,.jjg details{margin:0 0 1rem}
+.jjg ul,.jjg ol{padding-left:1.35rem}
+.jjg li{margin:.35rem 0}
+.jjg a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+.jjg a:hover{color:var(--dark,#1E3A6E)}
+.jjg :focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.jjg h1{font-weight:900;font-stretch:105%;text-transform:uppercase;font-size:clamp(32px,4.6vw,52px);line-height:1.02;margin:6px 0 14px;max-width:22ch}
+.jjg h2{font-weight:800;font-size:clamp(24px,2.6vw,30px);line-height:1.15;text-transform:none;margin:2.6rem 0 .9rem;scroll-margin-top:72px}
+.jjg h3{font-weight:800;font-size:20px;line-height:1.2;margin:1.8rem 0 .5rem;scroll-margin-top:72px}
+.jjg-draft-banner{background:#FFF4CC;border-bottom:1px solid #E8C900;padding:10px 20px;font-size:14.5px;text-align:center}
+.jjg-breadcrumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px;padding:0;margin:26px 0 0;font-size:14px;color:var(--jjg-muted)}
+.jjg-breadcrumbs li{margin:0}
+.jjg-breadcrumbs li+li::before{content:"›";margin:0 8px;color:#9A968A}
+.jjg-breadcrumbs a{color:var(--jjg-muted)}
+.jjg-guide-header{padding:22px 0 8px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.jjg-kicker{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.jjg-kicker::before{content:"";width:26px;height:3px;background:var(--gold)}
+.jjg .jjg-kicker a{color:var(--navy);text-decoration:none}
+.jjg-byline{color:var(--jjg-muted);font-size:15px}
+.jjg-guide-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-bottom:40px}
+@media(min-width:1000px){.jjg-guide-layout{grid-template-columns:240px minmax(0,1fr)}.jjg-guide-aside{position:sticky;top:76px;align-self:start}}
+.jjg-guide-body{min-width:0;max-width:var(--jjg-measure);font-size:17px;line-height:1.7}
+.jjg-toc{background:#fff;border:1px solid var(--line);border-radius:var(--jjg-radius);padding:18px 20px;font-size:14.5px;line-height:1.45}
+.jjg-toc-title{font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:13px;margin-bottom:10px!important}
+.jjg-toc ol{margin:0;padding-left:1.1rem}
+.jjg .jjg-toc a{color:var(--ink);text-decoration:none}
+.jjg .jjg-toc a:hover{color:var(--navy);text-decoration:underline}
+.jjg .jjg-quick-answer{background:#fff;border:2px solid var(--ink);border-radius:var(--jjg-radius);box-shadow:8px 8px 0 var(--gold);padding:22px 26px;margin:0 0 30px}
+.jjg .jjg-qa-title{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin:0 0 8px}
+.jjg-quick-answer p{margin:.5rem 0 0}
+.jjg .jjg-takeaways{background:var(--cloud);border-radius:var(--jjg-radius);padding:20px 26px}
+.jjg .jjg-takeaways h2{font-size:18px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.jjg-table-wrap{overflow-x:auto;margin:16px 0 22px;background:#fff;border:1px solid var(--line);border-radius:var(--jjg-radius)}
+.jjg table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45;margin:0}
+.jjg caption{text-align:left;font-weight:700;padding:14px 18px;border-bottom:1px solid var(--line)}
+.jjg th,.jjg td{padding:11px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.jjg thead th{background:var(--cloud);color:var(--ink);font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.jjg tbody tr:last-child td{border-bottom:0}
+.jjg-price-table td:nth-child(2){font-family:'Archivo',sans-serif;font-weight:900;font-size:17px}
+.jjg-source-tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#E8EEF6;color:#1E3A6E;vertical-align:middle;white-space:nowrap;letter-spacing:.02em}
+.jjg-tag-published{background:#FFF1B3;color:#4a3b00}.jjg-tag-jobs{background:#DDF1E6;color:#1d5a39}.jjg-tag-illustrative{background:#EEE7FB;color:#3d2a6b}
+.jjg .jjg-label-illustrative{background:#F6F2FD;border-radius:12px;padding:10px 14px;font-size:15px}
+.jjg-callout{border-radius:var(--jjg-radius);padding:18px 22px;margin:24px 0;background:var(--cloud);border-left:5px solid var(--navy)}
+.jjg .jjg-callout-title{font-weight:800;margin:0 0 4px}
+.jjg-callout p{margin:4px 0}
+.jjg .jjg-checklist{list-style:none;padding:0}
+.jjg-checklist li{padding-left:28px;position:relative}
+.jjg-checklist li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+.jjg dl dt{font-weight:800;margin-top:14px}.jjg dl dd{margin:4px 0 0}
+.jjg-btn{display:inline-flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.05em;padding:13px 22px;border-radius:999px;border:2px solid currentColor;text-decoration:none!important;color:var(--ink)!important;background:transparent;line-height:1.1}
+.jjg-btn-primary{background:var(--gold);border-color:var(--gold)}
+.jjg-btn-link{border-color:transparent;text-decoration:underline!important;text-transform:none;letter-spacing:0;font-family:inherit}
+.jjg-cta-card{background:var(--jjg-dark);color:#fff;border-radius:22px;padding:28px 30px;margin:44px 0}
+.jjg .jjg-cta-title{font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;font-size:24px;line-height:1.1;margin-bottom:8px}
+.jjg-cta-card p{color:#E5ECF7}
+.jjg-cta-card .jjg-btn{color:#fff!important}
+.jjg-cta-card .jjg-btn-primary{color:var(--ink)!important}
+.jjg-cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.jjg-faq details{border-bottom:1px solid var(--line);padding:16px 0;margin:0}
+.jjg-faq summary{font-weight:800;font-size:18px;cursor:pointer}
+.jjg-faq details p{margin:8px 0 0;color:#3d3b36}
+.jjg .jjg-card-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.jjg-card-list li{margin:0}
+.jjg .jjg-card{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:var(--jjg-radius);padding:20px 22px;color:var(--ink);text-decoration:none;font-family:'Archivo',sans-serif;font-weight:800;font-size:18px;line-height:1.2;transition:transform .15s ease,box-shadow .15s ease}
+.jjg .jjg-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(26,26,26,.08);color:var(--ink)}
+.jjg-card-kicker{display:block;font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:8px}
+.jjg-card-desc{display:block;font-family:'Instrument Sans',sans-serif;font-weight:400;color:var(--jjg-muted);font-size:15px;line-height:1.5;margin-top:8px}
+.jjg .jjg-card-service{background:var(--cloud)}
+.jjg-card-list-featured .jjg-card{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--gold)}
+.jjg-badge{display:inline-block;margin-left:8px;font-family:'Instrument Sans',sans-serif;font-size:11px;font-weight:700;background:#FFF4CC;padding:2px 7px;border-radius:6px;vertical-align:middle;text-transform:uppercase;letter-spacing:.06em}
+.jjg-sources ol{font-size:14.5px;color:var(--jjg-muted)}
+.jjg .jjg-method-note{font-size:14.5px;color:var(--jjg-muted);border-top:1px solid var(--line);padding-top:16px;margin-top:32px}
+.jjg-pending-link{border-bottom:1px dashed #9A968A}
+.jjg-hub-hero{padding:22px 0 8px}
+.jjg .jjg-lede{font-size:19px;color:#4a4a44;max-width:54ch}
+.jjg-hub-search{margin:24px 0 14px;max-width:560px}
+.jjg-hub-search label{display:block;font-weight:700;margin-bottom:8px}
+.jjg-hub-search input{width:100%;font:inherit;padding:14px 22px;border:2px solid var(--ink);border-radius:999px;background:#fff;box-shadow:6px 6px 0 var(--gold)}
+.jjg-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.jjg-chip{font:inherit;font-size:15px;font-weight:600;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:8px 18px;cursor:pointer;color:var(--ink)}
+.jjg-chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.jjg .jjg-results-count{color:var(--jjg-muted);font-size:15px;min-height:1.5em;margin:10px 0 0}
+.jjg-hub-section,.jjg-hub-featured{padding:10px 0 18px!important}
+.jjg-hub-section>p{color:var(--jjg-muted)}
+.jjg [hidden]{display:none!important}
+.jjg-sticky-cta{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line);z-index:40}
+.jjg-sticky-cta .jjg-btn{flex:1}
+@media(min-width:821px){.jjg-sticky-cta{display:none}}
+@media(max-width:820px){body.jjg-has-sticky{padding-bottom:76px}.jjg-guide-header{margin-bottom:18px}.jjg .jjg-quick-answer{box-shadow:5px 5px 0 var(--gold);padding:18px 20px}}
+@media print{.goldnav,.topbar,.promo,.jjg-sticky-cta,.jjg-cta-card,.jjg-guide-aside,.jjg-chips,.jjg-hub-search{display:none}}
+.jjg-toc summary{cursor:pointer;list-style:none}
+.jjg-toc summary::-webkit-details-marker{display:none}
+.jjg-toc summary::after{content:" +";color:var(--navy)}
+.jjg-toc[open] summary::after{content:" –"}
+@media(min-width:1000px){.jjg-toc summary{pointer-events:none}.jjg-toc summary::after{content:""}}
+.jjg-toc:not([open]) .jjg-toc-title{margin-bottom:0!important}
