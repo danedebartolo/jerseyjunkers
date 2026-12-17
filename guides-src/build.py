@@ -257,6 +257,33 @@ def cta_block(g):
   </div>
 </aside>"""
 
+def request_form(slug="hub"):
+    """'Request a guide' form. Posts to /api/guide-request (netlify/functions/guide-request.mjs).
+    Email is optional and used only for one 'it's published' message."""
+    return f"""<section class="jjg-request" id="request-guide" aria-labelledby="h-request">
+<h2 id="h-request">Don't see your question? Request a guide</h2>
+<p>Tell us what you'd like explained. We read every request and use them to decide what to write next.</p>
+<form class="jjg-request-form" data-page="{esc(slug)}" action="/api/guide-request" method="post" novalidate>
+  <input type="hidden" name="page" value="{esc(slug)}">
+  <label for="rq-topic">What should we write about?</label>
+  <input id="rq-topic" name="topic" type="text" maxlength="200" required placeholder="e.g. How to get rid of an old piano in Ocean County">
+  <label for="rq-details">Anything else we should know? <span class="jjg-optional">(optional)</span></label>
+  <textarea id="rq-details" name="details" maxlength="1000" rows="3"></textarea>
+  <div class="jjg-request-notify">
+    <input id="rq-notify" name="notify" type="checkbox">
+    <label for="rq-notify">Email me when this guide is published</label>
+  </div>
+  <div class="jjg-request-email">
+    <label for="rq-email">Your email</label>
+    <input id="rq-email" name="email" type="email" maxlength="200" autocomplete="email">
+    <p class="jjg-request-consent">We'll use your email only to send one message when this guide is published. We won't add you to a mailing list, and we delete your email after that message is sent, or after 12 months if we don't write the guide. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+  </div>
+  <div class="jjg-hp" aria-hidden="true"><label for="rq-website">Leave this empty</label><input id="rq-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <button class="jjg-btn jjg-btn-primary" type="submit">Send request</button>
+  <p class="jjg-request-status" role="status" aria-live="polite"></p>
+</form>
+</section>"""
+
 def fmt_date(d):
     if not d:
         return None
@@ -358,6 +385,7 @@ def render_guide(g):
     {cta_block(g) if g['category'] != 'about' else ''}
     {faq_html}
     {rel_html}
+    {request_form(slug) if g['category'] != 'about' else ''}
     {src_html}
     {method_note}
   </article>
@@ -416,6 +444,8 @@ def render_hub():
 </header>
 {'<section class="jjg-hub-featured" aria-labelledby="h-featured"><h2 id="h-featured">Start here</h2><ul class="jjg-card-list jjg-card-list-featured">' + ''.join(card(g) for g in featured) + '</ul></section>' if featured else ''}
 <div class="jjg-hub-sections">{sections}</div>
+<p class="jjg-no-results" hidden>No guide matches that yet. <a href="#request-guide">Request one</a> and we may write it.</p>
+{request_form()}
 <aside class="jjg-cta-card"><p class="jjg-cta-title">Ready to clear it out?</p><p>See our upfront prices or pick a two-hour arrival window online.</p>
 <div class="jjg-cta-actions"><a class="jjg-btn jjg-btn-primary" href="{COMPANY['links']['book']}" data-jj-event="book_click">Book your pickup</a><a class="jjg-btn" href="{COMPANY['links']['pricing']}" data-jj-event="pricing_click">View upfront pricing</a></div></aside>
 </div>

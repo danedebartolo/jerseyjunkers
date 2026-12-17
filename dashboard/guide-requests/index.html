@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Guide requests · Jersey Junkers</title>
+<style>
+body{margin:0;background:#F7F5EF;font-family:system-ui,-apple-system,sans-serif;color:#121210}
+header{background:#121210;color:#fff;padding:18px 24px;border-bottom:4px solid #F5C400;display:flex;justify-content:space-between;align-items:center}
+header a{color:#F5C400}
+main{max-width:1000px;margin:0 auto;padding:24px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+select,input,button{font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid #bbb}
+button{background:#121210;color:#fff;border:0;cursor:pointer}button.sec{background:#fff;color:#121210;border:1px solid #bbb}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #eee;vertical-align:top;font-size:14.5px}
+th{background:#f0ede4;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.muted{color:#666;font-size:13px}.pill{display:inline-block;padding:2px 8px;border-radius:99px;background:#eee;font-size:12px}
+.pill.new{background:#FFF3B0}.pill.planned{background:#D7E8F7}.pill.published{background:#D6F0DC}.pill.declined{background:#F3D9D5}
+#msg{margin:10px 0;font-weight:600}
+.publish{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px;margin:16px 0}
+</style></head><body>
+<header><strong>Guide requests</strong><a href="/dashboard/">← Dashboard</a></header>
+<main>
+<p class="muted">Topics visitors asked for on /guides/. Emails are hidden here and used once, to tell the requester when their guide is live. Unsent emails are deleted after 12 months.</p>
+<div class="tools">
+  <label>Show <select id="filter"><option value="open">New + planned</option><option value="all">All</option><option value="new">New</option><option value="planned">Planned</option><option value="published">Published</option><option value="declined">Declined</option></select></label>
+  <button class="sec" id="reload" type="button">Refresh</button>
+</div>
+<div class="publish">
+  <strong>Mark selected as published and notify</strong>
+  <p class="muted">Tick the requests the new guide answers, paste its live URL, and send. Each requester who asked gets one email, then their email is deleted.</p>
+  <input id="url" type="url" placeholder="https://www.jerseyjunkers.com/guides/piano-removal-cost/" style="width:min(520px,100%)">
+  <button id="publish" type="button">Send “it's published” emails</button>
+</div>
+<div id="msg" role="status"></div>
+<table><thead><tr><th></th><th>Topic</th><th>From page</th><th>Email?</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<script>
+(function(){
+  var rows=document.getElementById("rows"),msg=document.getElementById("msg"),filter=document.getElementById("filter"),data=[];
+  function say(t){msg.textContent=t;}
+  function el(tag,txt){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e;}
+  function api(body){return fetch("/api/guide-requests",{method:body?"POST":"GET",headers:{"content-type":"application/json"},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j;});});}
+  function render(){
+    rows.textContent="";var f=filter.value;
+    var list=data.filter(function(r){return f==="all"||(f==="open"?(r.status==="new"||r.status==="planned"):r.status===f);});
+    if(!list.length){var tr=el("tr");var td=el("td","No requests here yet.");td.colSpan=7;tr.append(td);rows.append(tr);return;}
+    list.forEach(function(r){
+      var tr=el("tr");
+      var cb=el("input");cb.type="checkbox";cb.value=r.id;cb.disabled=r.status==="published";var c0=el("td");c0.append(cb);
+      var c1=el("td");c1.append(el("strong",r.topic));if(r.details){c1.append(el("div",r.details));}
+      if(r.published_url){var dv=el("div"),a=el("a",r.published_url);a.href=r.published_url;a.className="muted";dv.append(a);c1.append(dv);}
+      var c2=el("td",r.page);c2.className="muted";
+      var c3=el("td",r.email?r.email:(r.notified_at?"Sent "+r.notified_at.slice(0,10):(r.email_expired?"Expired":"—")));c3.className="muted";
+      var c4=el("td",r.created.slice(0,10));c4.className="muted";
+      var c5=el("td");var p=el("span",r.status);p.className="pill "+r.status;c5.append(p);
+      var c6=el("td");
+      if(r.status!=="published"){
+        var s=el("select");["new","planned","declined"].forEach(function(v){var o=el("option",v);o.value=v;if(v===r.status)o.selected=true;s.append(o);});
+        s.onchange=function(){api({action:"status",id:r.id,status:s.value}).then(load).catch(function(e){say(e.message);});};c6.append(s);
+      }
+      var d=el("button","Delete");d.className="sec";d.type="button";d.style.marginLeft="6px";
+      d.onclick=function(){if(confirm("Delete this request?"))api({action:"delete",id:r.id}).then(load).catch(function(e){say(e.message);});};c6.append(d);
+      tr.append(c0,c1,c2,c3,c4,c5,c6);rows.append(tr);
+    });
+  }
+  function load(){return api().then(function(j){data=j.requests;render();}).catch(function(e){say(e.message==="unauthorized"?"Admin login required: log out and sign in with the admin password.":e.message);});}
+  document.getElementById("publish").onclick=function(){
+    var ids=[].map.call(rows.querySelectorAll("input[type=checkbox]:checked"),function(c){return c.value;});
+    var url=document.getElementById("url").value.trim();
+    if(!ids.length){say("Tick at least one request.");return;}
+    if(!confirm("Mark "+ids.length+" request(s) published and email everyone who asked?"))return;
+    api({action:"published",ids:ids,url:url}).then(function(j){say("Done. Emails sent: "+j.sent+(j.failed?(", failed: "+j.failed+" (try again)"):""));load();}).catch(function(e){say(e.message);});
+  };
+  filter.onchange=render;document.getElementById("reload").onclick=load;load();
+})();
+</script>
+</body></html>

@@ -24,6 +24,10 @@
     var filtering = q || active !== "all";
     if (featured) featured.hidden = !!filtering;
     if (count) count.textContent = filtering ? shown + (shown === 1 ? " guide" : " guides") + " found" : "";
+    var none = document.querySelector(".jjg-no-results");
+    if (none) none.hidden = !(filtering && shown === 0);
+    var topic = document.getElementById("rq-topic");
+    if (topic && q && shown === 0 && !topic.dataset.touched) topic.value = input.value.trim();
   }
   if (input) {
     input.addEventListener("input", apply);
@@ -49,6 +53,40 @@
       guide_slug: main ? main.dataset.guide : "hub",
       guide_category: main ? main.dataset.guideCategory : "hub",
       link_url: a.getAttribute("href")
+    });
+  });
+
+  // Request a guide: posts JSON to /api/guide-request. Works only with JS; the form is optional.
+  document.querySelectorAll(".jjg-request-form").forEach(function (f) {
+    var notify = f.querySelector("#rq-notify"), box = f.querySelector(".jjg-request-email");
+    var email = f.querySelector("#rq-email"), topic = f.querySelector("#rq-topic");
+    var status = f.querySelector(".jjg-request-status"), btn = f.querySelector("button[type=submit]");
+    box.hidden = !notify.checked;
+    var sent = new URLSearchParams(location.search).get("request");
+    if (sent === "sent") { status.textContent = "Thanks! We've got your request."; status.className = "jjg-request-status is-ok"; }
+    if (sent === "error") { status.textContent = "Sorry, that didn't go through. Please check the form and try again."; status.className = "jjg-request-status is-error"; }
+    topic.addEventListener("input", function () { topic.dataset.touched = "1"; });
+    notify.addEventListener("change", function () { box.hidden = !notify.checked; if (notify.checked) email.focus(); });
+    function say(msg, ok) { status.textContent = msg; status.className = "jjg-request-status " + (ok ? "is-ok" : "is-error"); }
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var t = topic.value.trim();
+      if (t.length < 3) { say("Please describe the topic in a few words.", false); topic.focus(); return; }
+      var em = notify.checked ? email.value.trim() : "";
+      if (notify.checked && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { say("Please enter a valid email, or uncheck the email box.", false); email.focus(); return; }
+      btn.disabled = true; say("Sending…", true);
+      fetch("/api/guide-request", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ topic: t, details: f.querySelector("#rq-details").value.trim(), notify: notify.checked, email: em,
+          website: f.querySelector("#rq-website").value, page: f.dataset.page })
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        f.reset(); box.hidden = true; delete topic.dataset.touched;
+        say(em ? "Thanks! We'll email you if we publish this guide." : "Thanks! We've got your request.", true);
+        if (typeof window.gtag === "function") window.gtag("event", "guide_request_submit", { guide_slug: f.dataset.page, notify: !!em });
+      }).catch(function () {
+        say("Sorry, that didn't go through. Please try again, or call 888-533-5865.", false);
+      }).then(function () { btn.disabled = false; });
     });
   });
 })();

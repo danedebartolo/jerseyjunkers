@@ -100,3 +100,20 @@
 .jjg-toc[open] summary::after{content:" –"}
 @media(min-width:1000px){.jjg-toc summary{pointer-events:none}.jjg-toc summary::after{content:""}}
 .jjg-toc:not([open]) .jjg-toc-title{margin-bottom:0!important}
+/* Request a guide */
+.jjg .jjg-request{background:#fff;border:1px solid var(--line);border-radius:var(--jjg-radius);padding:22px 26px;margin:34px 0}
+.jjg .jjg-request h2{margin-top:0}
+.jjg-request-form{display:grid;gap:8px;max-width:36rem}
+.jjg-request-form label{font-weight:600;font-size:15px;margin-top:6px}
+.jjg-request-form input[type=text],.jjg-request-form input[type=email],.jjg-request-form textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff}
+.jjg-request-notify{display:flex;gap:10px;align-items:center;margin-top:6px}
+.jjg-request-notify input{width:20px;height:20px;margin:0}
+.jjg-request-notify label{margin:0;font-weight:500}
+.jjg-optional{font-weight:400;color:var(--jjg-muted)}
+.jjg-request-consent{font-size:14px;color:var(--jjg-muted);margin:4px 0 0;line-height:1.5}
+.jjg-request-form button{justify-self:start;margin-top:10px}
+.jjg-request-status{font-size:15px;margin:4px 0 0}
+.jjg-request-status.is-error{color:#a32a1a}
+.jjg-request-status.is-ok{color:#1d6b35;font-weight:600}
+.jjg-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.jjg-no-results{font-size:16px;margin:10px 0 24px}
