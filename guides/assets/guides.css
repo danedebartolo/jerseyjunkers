@@ -162,3 +162,13 @@
 .jjg .jjg-figure{margin:0 0 30px}
 .jjg-figure img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;border-radius:var(--jjg-radius);background:var(--cloud)}
 .jjg-figure figcaption{font-size:14px;color:var(--jjg-muted);margin-top:8px}
+/* Item picker hub (v3) */
+.jjg .jjg-picker{list-style:none;padding:0;margin:22px 0 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.jjg-picker li{margin:0}
+.jjg .jjg-pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;min-height:118px;box-sizing:border-box;background:#fff;border:2px solid var(--ink);border-radius:var(--jjg-radius);padding:16px 10px;color:var(--ink);text-decoration:none;font-family:'Archivo',sans-serif;font-weight:800;font-size:17px;line-height:1.25;text-align:center;transition:box-shadow .12s,transform .12s}
+.jjg .jjg-pick:hover,.jjg .jjg-pick:focus-visible{box-shadow:5px 5px 0 var(--gold);transform:translate(-2px,-2px);color:var(--ink)}
+.jjg-pick-ico{font-size:34px;line-height:1}
+.jjg .jjg-all{margin-top:44px;padding-top:26px!important;border-top:2px solid var(--ink)}
+.jjg-all>h2{margin:0 0 4px}
+.jjg .jjg-jump{font-size:15px;color:var(--jjg-muted);margin:8px 0 0}
+@media(max-width:640px){.jjg .jjg-picker{grid-template-columns:1fr 1fr;gap:10px}.jjg .jjg-pick{min-height:104px;font-size:16px}}

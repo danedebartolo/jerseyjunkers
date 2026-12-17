@@ -508,6 +508,15 @@ def render_hub():
                "description": desc, "hasPart": [{"@type": "Article", "headline": g["title"], "url": SITE + url_for(g["slug"])} for g in listed if g["status"] == "published"]}
     any_published = any(g["status"] == "published" for g in GUIDES.values())
     robots = "index, follow" if any_published else "noindex, nofollow"
+    PICKER = [("🛋️", "Couch", "couch-removal-cost"), ("🛏️", "Mattress", "mattress-removal-cost"),
+              ("🧊", "Fridge or appliance", "appliance-removal-cost"), ("🪑", "Other furniture", "furniture-removal-cost"),
+              ("📺", "TV or electronics", "how-to-dispose-of-electronics"), ("🏋️", "Exercise equipment", "exercise-equipment-removal-cost"),
+              ("🛁", "Hot tub", "hot-tub-removal-cost"), ("🏊", "Pool", "above-ground-pool-removal-cost"),
+              ("🏚️", "Shed or deck", "shed-removal-cost"), ("🛝", "Swing set or trampoline", "swing-set-removal-cost"),
+              ("🏠", "A whole room or house", "cleanout-cost"), ("🔨", "Renovation debris", "construction-debris-removal-cost")]
+    picker = "".join(f'<li><a class="jjg-pick" href="{url_for(s)}" data-jj-event="picker_click"><span class="jjg-pick-ico" aria-hidden="true">{i}</span>{esc(l)}</a></li>'
+                     for i, l, s in PICKER if s in GUIDES and GUIDES[s]["status"] in LISTED)
+    jump = " · ".join(f'<a href="#{c["key"]}">{esc(c["label"])}</a>' for c in browse)
     popular = "".join(f'<li><a href="{url_for(g["slug"])}">{esc(short(g))}</a></li>' for g in featured)
     page = head(title, desc, SITE + "/guides/", robots, og_type="website", extra=jsonld(coll_ld) + jsonld(crumbs_ld))
     page += f"""<main id="main" class="jjg-hub">
@@ -515,17 +524,19 @@ def render_hub():
 <div class="wrap jjg">
 {crumbs_html}
 <header class="jjg-hub-hero">
-  <h1>Junk removal guides</h1>
-  <p class="jjg-lede">Straight answers on what junk removal costs and how to get rid of almost anything in New Jersey.</p>
-  <form class="jjg-hub-search" role="search" action="/guides/" onsubmit="return false">
-    <label for="guide-search" class="jjg-sr">Search the guides</label>
-    <input id="guide-search" type="search" placeholder="Search: couch, hot tub, estate…" autocomplete="off">
-  </form>
-  <p class="jjg-results-count" aria-live="polite"></p>
-  {('<div class="jjg-popular"><span>Popular:</span><ul>' + popular + '</ul></div>') if popular else ''}
+  <h1>What do you need to get rid of?</h1>
+  <p class="jjg-lede">Pick it to see what it costs and every way to get rid of it in New Jersey.</p>
 </header>
+<nav class="jjg-picker-wrap" aria-label="Choose an item"><ul class="jjg-picker">{picker}</ul></nav>
+<section class="jjg-all" aria-labelledby="h-all">
+<h2 id="h-all">Not listed? Search all {len(listed)} guides</h2>
+<form class="jjg-hub-search" role="search" action="/guides/" onsubmit="return false">
+  <label for="guide-search" class="jjg-sr">Search the guides</label>
+  <input id="guide-search" type="search" placeholder="Search: piano, tires, estate, dumpster…" autocomplete="off">
+</form>
+<p class="jjg-results-count" aria-live="polite"></p>
 <p class="jjg-no-results" hidden>No guide matches that yet. <a href="#request-guide" data-open-request>Request one</a> and we may write it.</p>
-<nav class="jjg-tiles-wrap" aria-label="Guide topics"><ul class="jjg-tiles">{tiles}</ul></nav>
+<nav class="jjg-tiles-wrap" aria-label="Guide topics"><p class="jjg-jump">Or browse by topic: {jump}</p></nav>
 <div class="jjg-hub-sections">{sections}</div>
 {request_form()}
 <p class="jjg-hub-about">About these guides: <a href="{url_for('editorial-standards')}">how we write them</a> and <a href="{url_for('pricing-methodology')}">where our prices come from</a>.</p>
