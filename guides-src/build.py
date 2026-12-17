@@ -260,8 +260,8 @@ def cta_block(g):
 def request_form(slug="hub"):
     """'Request a guide' form. Posts to /api/guide-request (netlify/functions/guide-request.mjs).
     Email is optional and used only for one 'it's published' message."""
-    return f"""<section class="jjg-request" id="request-guide" aria-labelledby="h-request">
-<h2 id="h-request">Don't see your question? Request a guide</h2>
+    return f"""<details class="jjg-request" id="request-guide">
+<summary><span class="jjg-request-q">Can't find what you need?</span> <span class="jjg-request-cta">Request a guide</span></summary>
 <p>Tell us what you'd like explained. We read every request and use them to decide what to write next.</p>
 <form class="jjg-request-form" data-page="{esc(slug)}" action="/api/guide-request" method="post" novalidate>
   <input type="hidden" name="page" value="{esc(slug)}">
@@ -282,7 +282,7 @@ def request_form(slug="hub"):
   <button class="jjg-btn jjg-btn-primary" type="submit">Send request</button>
   <p class="jjg-request-status" role="status" aria-live="polite"></p>
 </form>
-</section>"""
+</details>"""
 
 def fmt_date(d):
     if not d:
@@ -315,7 +315,7 @@ def render_guide(g):
         "headline": g["title"], "description": g["description"],
         "mainEntityOfPage": canonical,
         "author": {"@type": author["type"], "name": author["name"], "url": SITE + author["url"]},
-        "publisher": {"@type": "Organization", "name": "Jersey Junkers®", "url": SITE, "logo": {"@type": "ImageObject", "url": SITE + COMPANY["logo"]}},
+        "publisher": {"@type": "Organization", "name": "Jersey Junkers®", "url": SITE, "logo": {"@type": "ImageObject", "url": COMPANY["logo"]}},
     }
     if g.get("published"):
         article_ld["datePublished"] = g["published"]
@@ -350,20 +350,23 @@ def render_guide(g):
             f'<details><summary>{esc(f["q"])}</summary><p>{f["a"]}</p></details>' for f in faq) + "</section>"
     src_html = ""
     if g.get("sources"):
-        src_html = '<section class="jjg-sources" aria-labelledby="sources"><h2 id="sources">Sources</h2><ol>' + "".join(
-            f'<li><a href="{esc(s["url"])}" rel="noopener">{esc(s["label"])}</a>, accessed {fmt_date(s["accessed"])}</li>' for s in g["sources"]) + "</ol></section>"
+        src_html = '<details class="jjg-sources"><summary>Sources and how we check facts</summary><ol>' + "".join(
+            f'<li><a href="{esc(s["url"])}" rel="noopener">{esc(s["label"])}</a>, accessed {fmt_date(s["accessed"])}</li>' for s in g["sources"]) + "</ol>{METHOD_NOTE}</details>"
 
     related = [r for r in g.get("related", []) if r in GUIDES and GUIDES[r]["status"] in LISTED]
     missing = [r for r in g.get("related", []) if r not in related]
     if missing:
         warnings.append(f"{slug}: related guides not yet built: {', '.join(missing)}")
     rel_html = ""
-    if related or g.get("service_links"):
-        rel_html = '<section class="jjg-related" aria-labelledby="related"><h2 id="related">Related guides and services</h2><ul class="jjg-card-list">'
-        rel_html += "".join(f'<li><a class="jjg-card" href="{url_for(r)}"><span class="jjg-card-kicker">{esc(CAT_BY_KEY[GUIDES[r]["category"]]["label"])}</span>{esc(GUIDES[r]["title"])}</a></li>' for r in related)
-        rel_html += "".join(f'<li><a class="jjg-card jjg-card-service" href="{s["href"]}" data-jj-event="guide_to_service"><span class="jjg-card-kicker">Service</span>{esc(s["label"])}</a></li>' for s in g.get("service_links", []))
-        rel_html += "</ul></section>"
+    if related:
+        rel_html = '<section class="jjg-related" aria-labelledby="related"><h2 id="related">Keep reading</h2><ul class="jjg-link-list">'
+        rel_html += "".join(f'<li><a href="{url_for(r)}">{esc(GUIDES[r]["title"])}</a></li>' for r in related[:3])
+        rel_html += "</ul>"
+        if g["category"] != "about":
+            rel_html += '<p class="jjg-request-link">Have a question we haven\'t answered? <a href="/guides/#request-guide">Request a guide</a>.</p>'
+        rel_html += "</section>"
 
+    src_html = src_html.replace("{METHOD_NOTE}", fix_internal_links('<p class="jjg-method-note">Prices labeled “Jersey Junkers® price” come from our live pricing. Read our <a href="/guides/pricing-methodology/">pricing methodology</a> and <a href="/guides/editorial-standards/">editorial standards</a>.</p>', slug))
     method_note = fix_internal_links('<p class="jjg-method-note">Prices labeled “Jersey Junkers® price” come from our live pricing. Read our <a href="/guides/pricing-methodology/">pricing methodology</a> and <a href="/guides/editorial-standards/">editorial standards</a>.</p>', slug)
     page = head(g.get("seo_title") or g["title"], g["description"], canonical, robots,
                 extra=jsonld(article_ld) + jsonld(crumbs_ld))
@@ -380,14 +383,11 @@ def render_guide(g):
   <aside class="jjg-guide-aside">{toc(body)}</aside>
   <article class="jjg-guide-body">
     {qa}
-    {kt}
     {body}
     {cta_block(g) if g['category'] != 'about' else ''}
     {faq_html}
     {rel_html}
-    {request_form(slug) if g['category'] != 'about' else ''}
     {src_html}
-    {method_note}
   </article>
 </div>
 </div>
@@ -401,53 +401,79 @@ def render_guide(g):
     out.write_text(page)
 
 # ---------------------------------------------------------------- hub
+PRICING_GROUPS = [
+    ("Start here", ["junk-removal-cost", "how-junk-removal-pricing-works"]),
+    ("Furniture & household items", ["furniture-removal-cost", "couch-removal-cost", "mattress-removal-cost", "appliance-removal-cost",
+        "refrigerator-removal-cost", "exercise-equipment-removal-cost", "piano-removal-cost", "pool-table-removal-cost", "carpet-removal-cost"]),
+    ("Outdoor & take-downs", ["hot-tub-removal-cost", "above-ground-pool-removal-cost", "shed-removal-cost", "deck-removal-cost",
+        "swing-set-removal-cost", "trampoline-removal-cost", "basketball-hoop-removal-cost", "construction-debris-removal-cost"]),
+    ("Cleanouts", ["cleanout-cost", "storage-unit-cleanout-cost", "estate-cleanout-cost", "hoarding-cleanout-cost", "commercial-junk-removal-cost"]),
+]
+
 def render_hub():
     listed = [g for g in GUIDES.values() if g["status"] in LISTED]
-    def card(g):
-        cat = CAT_BY_KEY[g["category"]]
-        status = "" if g["status"] == "published" else '<span class="jjg-badge">Draft</span>'
-        return (f'<li class="jjg-hub-item" data-category="{g["category"]}" data-title="{esc(g["title"].lower())} {esc(g["description"].lower())}">'
-                f'<a class="jjg-card" href="{url_for(g["slug"])}"><span class="jjg-card-kicker">{esc(cat["label"])}</span>'
-                f'{esc(g["title"])}{status}<span class="jjg-card-desc">{esc(g["description"])}</span></a></li>')
+    def short(g):
+        m = re.match(r"How Much Does (?:an? )?(.+?) Cost(?: in New Jersey)?\?$", g["title"])
+        return (m.group(1) + " Cost") if m else g["title"]
+    def item(g):
+        return (f'<li class="jjg-hub-item" data-title="{esc(g["title"].lower())} {esc(g["description"].lower())}">'
+                f'<a href="{url_for(g["slug"])}">{esc(short(g))}</a></li>')
+    def lst(items):
+        return '<ul class="jjg-hub-list">' + "".join(item(g) for g in items) + "</ul>"
     featured = sorted((g for g in listed if g.get("featured")), key=lambda g: g["featured"])
+    browse = [c for c in CATEGORIES if c["key"] != "about" and any(g["category"] == c["key"] for g in listed)]
+    tiles = "".join(
+        f'<li><a class="jjg-tile" href="#{c["key"]}"><span class="jjg-tile-title">{esc(c["label"])}</span>'
+        f'<span class="jjg-tile-desc">{esc(c["blurb"])}</span>'
+        f'<span class="jjg-tile-count">{sum(1 for g in listed if g["category"] == c["key"])} guides</span></a></li>' for c in browse)
     sections = ""
-    for c in CATEGORIES:
+    for c in browse:
         items = [g for g in listed if g["category"] == c["key"]]
-        if not items:
-            continue
-        sections += (f'<section class="jjg-hub-section" id="{c["key"]}" aria-labelledby="h-{c["key"]}"><h2 id="h-{c["key"]}">{esc(c["label"])}</h2>'
-                     f'<p>{esc(c["blurb"])}</p><ul class="jjg-card-list">' + "".join(card(g) for g in items) + "</ul></section>")
-    chips = '<button type="button" class="jjg-chip" aria-pressed="true" data-filter="all">All</button>' + "".join(
-        f'<button type="button" class="jjg-chip" aria-pressed="false" data-filter="{c["key"]}">{esc(c["label"])}</button>'
-        for c in CATEGORIES if any(g["category"] == c["key"] for g in listed))
+        if c["key"] == "pricing":
+            used = set()
+            inner = ""
+            for label, slugs in PRICING_GROUPS:
+                grp = [GUIDES[s] for s in slugs if s in GUIDES and GUIDES[s] in items]
+                used.update(g["slug"] for g in grp)
+                if grp:
+                    inner += f'<div class="jjg-hub-group"><h3>{esc(label)}</h3>{lst(grp)}</div>'
+            rest = [g for g in items if g["slug"] not in used]
+            if rest:
+                inner += f'<div class="jjg-hub-group"><h3>More</h3>{lst(rest)}</div>'
+            body_html = f'<div class="jjg-hub-groups">{inner}</div>'
+        else:
+            body_html = lst(items)
+        sections += (f'<section class="jjg-hub-section" id="{c["key"]}" aria-labelledby="h-{c["key"]}">'
+                     f'<h2 id="h-{c["key"]}">{esc(c["label"])}</h2>{body_html}'
+                     f'<p class="jjg-back-top"><a href="#guide-search">Back to top</a></p></section>')
     crumbs_html, crumbs_ld = breadcrumbs([("Home", "/"), ("Guides", None)])
-    title = "Junk Removal Guides for New Jersey: Costs, Disposal & How-Tos | Jersey Junkers®"
+    title = "Junk Removal Guides: Costs, Disposal & How-Tos | Jersey Junkers®"
     desc = "Real junk removal prices, New Jersey disposal rules, and plain-English how-tos from a Central NJ junk removal company operating since 2012."
     coll_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Jersey Junkers® Guides", "url": SITE + "/guides/",
                "description": desc, "hasPart": [{"@type": "Article", "headline": g["title"], "url": SITE + url_for(g["slug"])} for g in listed if g["status"] == "published"]}
     any_published = any(g["status"] == "published" for g in GUIDES.values())
     robots = "index, follow" if any_published else "noindex, nofollow"
+    popular = "".join(f'<li><a href="{url_for(g["slug"])}">{esc(short(g))}</a></li>' for g in featured)
     page = head(title, desc, SITE + "/guides/", robots, og_type="website", extra=jsonld(coll_ld) + jsonld(crumbs_ld))
     page += f"""<main id="main" class="jjg-hub">
 {'' if any_published else '<div class="jjg-draft-banner" role="status"><strong>Draft for review.</strong> The hub stays noindex until the first guide is approved.</div>'}
 <div class="wrap jjg">
 {crumbs_html}
 <header class="jjg-hub-hero">
-  <h1>Junk removal guides for New Jersey</h1>
-  <p class="jjg-lede">Straight answers on what junk removal costs, how to get rid of almost anything in New Jersey, and when you don't need to hire anyone. Written from the experience of clearing Central Jersey homes and businesses since {COMPANY['founded']}.</p>
+  <h1>Junk removal guides</h1>
+  <p class="jjg-lede">Straight answers on what junk removal costs and how to get rid of almost anything in New Jersey.</p>
   <form class="jjg-hub-search" role="search" action="/guides/" onsubmit="return false">
-    <label for="guide-search">Search the guides</label>
-    <input id="guide-search" type="search" placeholder="Try “couch”, “hot tub”, or “estate”" autocomplete="off">
+    <label for="guide-search" class="jjg-sr">Search the guides</label>
+    <input id="guide-search" type="search" placeholder="Search: couch, hot tub, estate…" autocomplete="off">
   </form>
-  <div class="jjg-chips" role="group" aria-label="Filter by category">{chips}</div>
   <p class="jjg-results-count" aria-live="polite"></p>
+  {('<div class="jjg-popular"><span>Popular:</span><ul>' + popular + '</ul></div>') if popular else ''}
 </header>
-{'<section class="jjg-hub-featured" aria-labelledby="h-featured"><h2 id="h-featured">Start here</h2><ul class="jjg-card-list jjg-card-list-featured">' + ''.join(card(g) for g in featured) + '</ul></section>' if featured else ''}
+<p class="jjg-no-results" hidden>No guide matches that yet. <a href="#request-guide" data-open-request>Request one</a> and we may write it.</p>
+<nav class="jjg-tiles-wrap" aria-label="Guide topics"><ul class="jjg-tiles">{tiles}</ul></nav>
 <div class="jjg-hub-sections">{sections}</div>
-<p class="jjg-no-results" hidden>No guide matches that yet. <a href="#request-guide">Request one</a> and we may write it.</p>
 {request_form()}
-<aside class="jjg-cta-card"><p class="jjg-cta-title">Ready to clear it out?</p><p>See our upfront prices or pick a two-hour arrival window online.</p>
-<div class="jjg-cta-actions"><a class="jjg-btn jjg-btn-primary" href="{COMPANY['links']['book']}" data-jj-event="book_click">Book your pickup</a><a class="jjg-btn" href="{COMPANY['links']['pricing']}" data-jj-event="pricing_click">View upfront pricing</a></div></aside>
+<p class="jjg-hub-about">About these guides: <a href="{url_for('editorial-standards')}">how we write them</a> and <a href="{url_for('pricing-methodology')}">where our prices come from</a>.</p>
 </div>
 </main>
 """

@@ -4,28 +4,26 @@
   var toc = document.querySelector(".jjg-toc");
   if (toc && window.matchMedia("(max-width:999px)").matches) toc.open = false;
 
-  // Hub search + category filter
+  // Hub search
   var input = document.getElementById("guide-search");
-  var chips = document.querySelectorAll(".jjg-chip[data-filter]");
   var items = document.querySelectorAll(".jjg-hub-sections .jjg-hub-item");
   var count = document.querySelector(".jjg-results-count");
-  var featured = document.querySelector(".jjg-hub-featured");
-  var active = "all";
+  var hideWhenSearching = document.querySelectorAll(".jjg-tiles-wrap, .jjg-popular, .jjg-back-top");
+  var request = document.getElementById("request-guide");
   function apply() {
     var q = (input && input.value || "").trim().toLowerCase();
     var shown = 0;
     items.forEach(function (li) {
-      var ok = (active === "all" || li.dataset.category === active) && (!q || li.dataset.title.indexOf(q) !== -1);
+      var ok = !q || li.dataset.title.indexOf(q) !== -1;
       li.hidden = !ok; if (ok) shown++;
     });
-    document.querySelectorAll(".jjg-hub-section").forEach(function (s) {
+    document.querySelectorAll(".jjg-hub-group, .jjg-hub-section").forEach(function (s) {
       s.hidden = !s.querySelector(".jjg-hub-item:not([hidden])");
     });
-    var filtering = q || active !== "all";
-    if (featured) featured.hidden = !!filtering;
-    if (count) count.textContent = filtering ? shown + (shown === 1 ? " guide" : " guides") + " found" : "";
+    hideWhenSearching.forEach(function (el) { el.hidden = !!q; });
+    if (count) count.textContent = q ? shown + (shown === 1 ? " guide" : " guides") + " found" : "";
     var none = document.querySelector(".jjg-no-results");
-    if (none) none.hidden = !(filtering && shown === 0);
+    if (none) none.hidden = !(q && shown === 0);
     var topic = document.getElementById("rq-topic");
     if (topic && q && shown === 0 && !topic.dataset.touched) topic.value = input.value.trim();
   }
@@ -34,14 +32,11 @@
     var p = new URLSearchParams(location.search).get("q");
     if (p) input.value = p;
   }
-  chips.forEach(function (c) {
-    c.addEventListener("click", function () {
-      active = c.dataset.filter;
-      chips.forEach(function (o) { o.setAttribute("aria-pressed", String(o === c)); });
-      apply();
-    });
-  });
   if (items.length) apply();
+  function openRequest() { if (request) { request.open = true; } }
+  if (location.hash === "#request-guide" || new URLSearchParams(location.search).get("request")) openRequest();
+  window.addEventListener("hashchange", function () { if (location.hash === "#request-guide") openRequest(); });
+  document.querySelectorAll("[data-open-request]").forEach(function (a) { a.addEventListener("click", openRequest); });
 
   // Analytics: uses the site's existing gtag (GA4 G-HERW72JPRR). Adds no new tags.
   // Phone links keep the site's own gtag_report_conversion onclick for the Ads call conversion.

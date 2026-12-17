@@ -101,8 +101,6 @@
 @media(min-width:1000px){.jjg-toc summary{pointer-events:none}.jjg-toc summary::after{content:""}}
 .jjg-toc:not([open]) .jjg-toc-title{margin-bottom:0!important}
 /* Request a guide */
-.jjg .jjg-request{background:#fff;border:1px solid var(--line);border-radius:var(--jjg-radius);padding:22px 26px;margin:34px 0}
-.jjg .jjg-request h2{margin-top:0}
 .jjg-request-form{display:grid;gap:8px;max-width:36rem}
 .jjg-request-form label{font-weight:600;font-size:15px;margin-top:6px}
 .jjg-request-form input[type=text],.jjg-request-form input[type=email],.jjg-request-form textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff}
@@ -117,3 +115,46 @@
 .jjg-request-status.is-ok{color:#1d6b35;font-weight:600}
 .jjg-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .jjg-no-results{font-size:16px;margin:10px 0 24px}
+/* Simplified hub (v2) */
+.jjg-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.jjg-hub-hero h1{margin-bottom:6px}
+.jjg-hub-search{margin:20px 0 6px}
+.jjg-popular{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:15px;margin:4px 0 0}
+.jjg-popular span{font-weight:700;color:var(--jjg-muted)}
+.jjg-popular ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;margin:0}
+.jjg-popular li{margin:0}
+.jjg .jjg-tiles{list-style:none;padding:0;margin:26px 0 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.jjg-tiles li{margin:0}
+.jjg .jjg-tile{display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box;background:#fff;border:2px solid var(--ink);border-radius:var(--jjg-radius);padding:16px 18px;color:var(--ink);text-decoration:none}
+.jjg .jjg-tile:hover{box-shadow:5px 5px 0 var(--gold);color:var(--ink)}
+.jjg-tile-title{font-family:'Archivo',sans-serif;font-weight:800;font-size:19px}
+.jjg-tile-desc{font-size:15px;color:var(--jjg-muted);line-height:1.45}
+.jjg-tile-count{font-size:13px;font-weight:700;color:var(--navy);margin-top:auto;padding-top:6px}
+.jjg .jjg-hub-section{padding:22px 0 6px!important;border-top:1px solid var(--line);margin-top:18px;scroll-margin-top:90px}
+.jjg-hub-section h2{margin:0 0 10px}
+.jjg .jjg-hub-list{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:40px}
+.jjg-hub-list li{break-inside:avoid;margin:0;padding:7px 0;border-bottom:1px solid #ECE9E0;font-size:16.5px}
+.jjg .jjg-hub-list a{color:var(--ink);text-decoration:none;font-weight:600}
+.jjg .jjg-hub-list a:hover{color:var(--navy);text-decoration:underline}
+.jjg-hub-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 32px}
+.jjg-hub-groups .jjg-hub-list{columns:1}
+.jjg-hub-group h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--jjg-muted);margin:12px 0 4px}
+.jjg .jjg-back-top{font-size:14px;margin:12px 0 0}
+.jjg .jjg-hub-about{font-size:14.5px;color:var(--jjg-muted);margin:10px 0 40px}
+/* Request a guide: collapsed by default */
+.jjg .jjg-request{background:#fff;border:1px solid var(--line);border-radius:var(--jjg-radius);padding:16px 22px;margin:30px 0 20px}
+.jjg-request summary{cursor:pointer;font-size:17px;list-style:none}
+.jjg-request summary::-webkit-details-marker{display:none}
+.jjg-request-q{font-weight:700}
+.jjg-request-cta{color:var(--navy);text-decoration:underline;font-weight:600}
+.jjg-request[open] summary{margin-bottom:10px}
+/* Guide page (v2) */
+.jjg .jjg-link-list{list-style:none;padding:0;margin:0}
+.jjg-link-list li{padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+.jjg .jjg-link-list a{font-weight:700;color:var(--ink);text-decoration:none}
+.jjg .jjg-link-list a:hover{color:var(--navy);text-decoration:underline}
+.jjg .jjg-request-link{font-size:15.5px;color:var(--jjg-muted);margin-top:14px}
+.jjg details.jjg-sources{margin:30px 0 10px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
+.jjg-sources summary{cursor:pointer;font-weight:700;color:var(--jjg-muted)}
+.jjg details.jjg-sources .jjg-method-note{border:0;margin:8px 0 0;padding:0}
+@media(max-width:640px){.jjg .jjg-tiles{grid-template-columns:1fr 1fr;gap:8px}.jjg .jjg-tile{padding:12px}.jjg-tile-desc{display:none}.jjg-tile-title{font-size:16px}}
