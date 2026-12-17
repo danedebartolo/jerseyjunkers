@@ -41,6 +41,48 @@ AUTHORS = load("authors.json")
 PLANNED = {g["slug"]: g for g in load("guide-index.json")}
 SOURCES = load("sources.json")
 SITE = COMPANY["site"]
+IMAGES = load("images.json")
+IMG_WIDTHS = (720, 1200)
+IMAGE_ALT = {}
+
+def build_image(key):
+    """Resize a site photo into /guides/img/<key>-<w>.(webp|jpg). Returns (w, h) of the 1200 version."""
+    info = IMAGES[key]
+    out_dir = DIST / "guides" / "img"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    src = SITE_REPO / info["src"].lstrip("/")
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        raise SystemExit("Guide photos need Pillow: pip install pillow")
+    if not src.exists():
+        raise SystemExit(f"image {key}: source not found at {src}")
+    im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+    dims = []
+    for w in IMG_WIDTHS:
+        r = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+        jpg, webp = out_dir / f"{key}-{w}.jpg", out_dir / f"{key}-{w}.webp"
+        if w != IMG_WIDTHS[-1] and im.width <= w:
+            dims.append(r.size)  # small photo: only the largest file is written
+            continue
+        if not jpg.exists():
+            r.save(jpg, "JPEG", quality=80, optimize=True, progressive=True)
+        if not webp.exists():
+            r.save(webp, "WEBP", quality=78, method=6)
+        dims.append(r.size)
+    return dims
+
+def figure(key):
+    info = IMAGES[key]
+    (w1, _), (w, h) = build_image(key)
+    base = f"/guides/img/{key}"
+    def ss(ext):
+        return f"{base}-1200.{ext} {w}w" if w1 == w else f"{base}-720.{ext} {w1}w, {base}-1200.{ext} {w}w"
+    return (f'<figure class="jjg-figure"><picture>'
+            f'<source type="image/webp" srcset="{ss("webp")}" sizes="(max-width: 760px) 100vw, 736px">'
+            f'<img src="{base}-1200.jpg" srcset="{ss("jpg")}" sizes="(max-width: 760px) 100vw, 736px" '
+            f'width="{w}" height="{h}" alt="{esc(info["alt"])}" loading="lazy" decoding="async"></picture>'
+            f'<figcaption>{esc(info["caption"])}</figcaption></figure>')
 TAX = PRICING["sales_tax_rate"]
 warnings = []
 
@@ -199,7 +241,8 @@ def tel_attrs():
     t = COMPANY["phone_tel"].lstrip("+1")
     return f'href="tel:{t}" onclick="return gtag_report_conversion(\'tel:{t}\');"'
 
-def head(title, desc, canonical, robots, og_type="article", extra=""):
+def head(title, desc, canonical, robots, og_type="article", extra="", image=None):
+    og_img = image or COMPANY["og_image"]
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -213,11 +256,11 @@ def head(title, desc, canonical, robots, og_type="article", extra=""):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{COMPANY['og_image']}">
+<meta property="og:image" content="{og_img}">{'<meta property="og:image:alt" content="' + esc(IMAGE_ALT.get(og_img, "")) + '">' if og_img in IMAGE_ALT else ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{COMPANY['og_image']}">
+<meta name="twitter:image" content="{og_img}">
 <link rel="stylesheet" href="/guides/assets/guides.css">
 <script src="/guides/assets/guides.js" defer></script>
 {extra}
@@ -317,6 +360,17 @@ def render_guide(g):
         "author": {"@type": author["type"], "name": author["name"], "url": SITE + author["url"]},
         "publisher": {"@type": "Organization", "name": "Jersey Junkers®", "url": SITE, "logo": {"@type": "ImageObject", "url": COMPANY["logo"]}},
     }
+    fig_html, og_image = "", None
+    if g.get("image"):
+        if g["image"] not in IMAGES:
+            raise SystemExit(f"{slug}: unknown image {g['image']}")
+        fig_html = figure(g["image"])
+        og_image = f"{SITE}/guides/img/{g['image']}-1200.jpg"
+        IMAGE_ALT[og_image] = IMAGES[g["image"]]["alt"]
+        article_ld["image"] = og_image
+    else:
+        article_ld["image"] = COMPANY["og_image"]
+        warnings.append(f"{slug}: no photo yet")
     if g.get("published"):
         article_ld["datePublished"] = g["published"]
     if g.get("updated") or g.get("published"):
@@ -368,7 +422,7 @@ def render_guide(g):
 
     src_html = src_html.replace("{METHOD_NOTE}", fix_internal_links('<p class="jjg-method-note">Prices labeled “Jersey Junkers® price” come from our live pricing. Read our <a href="/guides/pricing-methodology/">pricing methodology</a> and <a href="/guides/editorial-standards/">editorial standards</a>.</p>', slug))
     method_note = fix_internal_links('<p class="jjg-method-note">Prices labeled “Jersey Junkers® price” come from our live pricing. Read our <a href="/guides/pricing-methodology/">pricing methodology</a> and <a href="/guides/editorial-standards/">editorial standards</a>.</p>', slug)
-    page = head(g.get("seo_title") or g["title"], g["description"], canonical, robots,
+    page = head(g.get("seo_title") or g["title"], g["description"], canonical, robots, image=og_image,
                 extra=jsonld(article_ld) + jsonld(crumbs_ld))
     page += f"""<main id="main" class="jjg-guide" data-guide="{esc(slug)}" data-guide-category="{g['category']}">
 {draft_banner}
@@ -383,6 +437,7 @@ def render_guide(g):
   <aside class="jjg-guide-aside">{toc(body)}</aside>
   <article class="jjg-guide-body">
     {qa}
+    {fig_html}
     {body}
     {cta_block(g) if g['category'] != 'about' else ''}
     {faq_html}
