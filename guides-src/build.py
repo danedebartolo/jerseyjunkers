@@ -39,6 +39,7 @@ CATEGORIES = load("categories.json")
 CAT_BY_KEY = {c["key"]: c for c in CATEGORIES}
 AUTHORS = load("authors.json")
 PLANNED = {g["slug"]: g for g in load("guide-index.json")}
+SOURCES = load("sources.json")
 SITE = COMPANY["site"]
 TAX = PRICING["sales_tax_rate"]
 warnings = []
@@ -119,6 +120,10 @@ def parse(path):
         raise ValueError(f"{path.name}: missing <!--meta {{...}} --> block")
     meta = json.loads(m.group(1))
     meta["slug"] = path.stem.replace("__", "/")
+    meta["sources"] = [SOURCES[x] if isinstance(x, str) else x for x in meta.get("sources", [])]
+    meta.setdefault("takeaways", []); meta.setdefault("faq", []); meta.setdefault("related", []); meta.setdefault("service_links", [])
+    meta.setdefault("author", "jj-team"); meta.setdefault("reviewer", None); meta.setdefault("status", "review")
+    meta.setdefault("published", None); meta.setdefault("updated", None); meta.setdefault("review_by", "2027-12-01")
     meta["body_src"] = raw[m.end():]
     return meta
 

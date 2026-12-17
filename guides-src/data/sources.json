@@ -1,0 +1,177 @@
+{
+ "jj-pricing": {
+  "label": "Jersey Junkers® pricing",
+  "url": "https://www.jerseyjunkers.com/how-we-price/",
+  "accessed": "2026-12-10"
+ },
+ "jj-multi": {
+  "label": "Jersey Junkers® multi-item pricing",
+  "url": "https://www.jerseyjunkers.com/how-we-price/multi-item/",
+  "accessed": "2026-12-10"
+ },
+ "jj-faq": {
+  "label": "Jersey Junkers® FAQ",
+  "url": "https://www.jerseyjunkers.com/faq/",
+  "accessed": "2026-12-10"
+ },
+ "jj-wwt": {
+  "label": "Jersey Junkers® what we take",
+  "url": "https://www.jerseyjunkers.com/what-we-take/",
+  "accessed": "2026-12-10"
+ },
+ "jj-hottub": {
+  "label": "Jersey Junkers® hot tub removal",
+  "url": "https://www.jerseyjunkers.com/our-services/hot-tub-removal/",
+  "accessed": "2026-12-10"
+ },
+ "jj-pool": {
+  "label": "Jersey Junkers® above-ground pool removal cost",
+  "url": "https://www.jerseyjunkers.com/above-ground-pool-removal-cost-nj/",
+  "accessed": "2026-12-10"
+ },
+ "jj-shed": {
+  "label": "Jersey Junkers® shed removal",
+  "url": "https://www.jerseyjunkers.com/our-services/shed-removal/",
+  "accessed": "2026-12-17"
+ },
+ "jj-deck": {
+  "label": "Jersey Junkers® deck removal",
+  "url": "https://www.jerseyjunkers.com/our-services/deck-removal/",
+  "accessed": "2026-12-17"
+ },
+ "jj-swing": {
+  "label": "Jersey Junkers® swing set removal",
+  "url": "https://www.jerseyjunkers.com/our-services/swing-set-removal/",
+  "accessed": "2026-12-17"
+ },
+ "jj-tramp": {
+  "label": "Jersey Junkers® trampoline removal",
+  "url": "https://www.jerseyjunkers.com/our-services/trampoline-removal/",
+  "accessed": "2026-12-17"
+ },
+ "jj-hoop": {
+  "label": "Jersey Junkers® basketball hoop removal",
+  "url": "https://www.jerseyjunkers.com/our-services/basketball-hoop-removal/",
+  "accessed": "2026-12-17"
+ },
+ "jj-billiard": {
+  "label": "Jersey Junkers® billiard table removal",
+  "url": "https://www.jerseyjunkers.com/our-services/billiard-table-removal/",
+  "accessed": "2026-12-17"
+ },
+ "jj-estate": {
+  "label": "Jersey Junkers® estate cleanouts",
+  "url": "https://www.jerseyjunkers.com/our-services/estate-clean-outs/",
+  "accessed": "2026-12-17"
+ },
+ "jj-hoarding": {
+  "label": "Jersey Junkers® hoarding cleanup",
+  "url": "https://www.jerseyjunkers.com/our-services/hoarding-cleanup/",
+  "accessed": "2026-12-17"
+ },
+ "jj-construction": {
+  "label": "Jersey Junkers® construction waste removal",
+  "url": "https://www.jerseyjunkers.com/our-services/construction-waste-removal/",
+  "accessed": "2026-12-17"
+ },
+ "jj-storage": {
+  "label": "Jersey Junkers® storage unit cleanouts",
+  "url": "https://www.jerseyjunkers.com/our-services/storage-unit-junk-removal/",
+  "accessed": "2026-12-17"
+ },
+ "jj-appliance": {
+  "label": "Jersey Junkers® appliance removal",
+  "url": "https://www.jerseyjunkers.com/our-services/appliance-removal/",
+  "accessed": "2026-12-17"
+ },
+ "jj-commercial": {
+  "label": "Jersey Junkers® commercial services",
+  "url": "https://www.jerseyjunkers.com/commercial/",
+  "accessed": "2026-12-17"
+ },
+ "jj-about": {
+  "label": "About Jersey Junkers®",
+  "url": "https://www.jerseyjunkers.com/about-jersey-junkers/",
+  "accessed": "2026-12-10"
+ },
+ "monmouth-fees": {
+  "label": "Monmouth County Reclamation Center fee schedule",
+  "url": "https://www.visitmonmouth.com/page.aspx?Id=4312",
+  "accessed": "2026-12-10"
+ },
+ "monmouth-hhw": {
+  "label": "Monmouth County household hazardous waste facility",
+  "url": "https://www.visitmonmouth.com/page.aspx?ID=4371",
+  "accessed": "2026-12-17"
+ },
+ "ocean-sw": {
+  "label": "Ocean County Department of Solid Waste Management",
+  "url": "https://www.co.ocean.nj.us/solidwaste/",
+  "accessed": "2026-12-17"
+ },
+ "ocean-hhw": {
+  "label": "Ocean County household hazardous waste program",
+  "url": "https://co.ocean.nj.us/SolidWaste/frmHHWP.aspx",
+  "accessed": "2026-12-17"
+ },
+ "middlesex-disposal": {
+  "label": "Middlesex County solid waste disposal information",
+  "url": "https://www.middlesexcountynj.gov/government/departments/department-of-public-safety-and-health/office-of-health-services/solid-waste-management-program/disposal-information",
+  "accessed": "2026-12-17"
+ },
+ "mercer-sw": {
+  "label": "Mercer County solid waste program",
+  "url": "https://mercercounty.org/departments/human-services/division-of-public-health-/ceha/solid-waste-program",
+  "accessed": "2026-12-17"
+ },
+ "somerset-ewaste": {
+  "label": "Somerset County electronics recycling",
+  "url": "https://www.somersetcountynj.gov/government/public-works/recycling/electronics-waste",
+  "accessed": "2026-12-17"
+ },
+ "nj-ewaste": {
+  "label": "NJDEP E-Waste frequently asked questions",
+  "url": "https://www.nj.gov/dep/dshw/ewaste/ewastefaqs.pdf",
+  "accessed": "2026-12-10"
+ },
+ "nj-a901": {
+  "label": "NJDEP A-901 licensing instructions",
+  "url": "https://www.nj.gov/dep/dshw/a901/a901_ins.pdf",
+  "accessed": "2026-12-10"
+ },
+ "nj-mattress-bill": {
+  "label": "NJ Senate Bill S2359, Mattress Stewardship Act (first reprint)",
+  "url": "https://pub.njleg.gov/bills/2026/S2500/2359_R1.HTM",
+  "accessed": "2026-12-10"
+ },
+ "nj-abandoned": {
+  "label": "NJ DCA: Disposition of remaining personal property (N.J.S.A. 2A:18-72 et seq.)",
+  "url": "https://www.nj.gov/dca/codes/publications/pdf_lti/dis_remning_pers_proprty.pdf",
+  "accessed": "2026-12-17"
+ },
+ "epa-608": {
+  "label": "U.S. EPA: Appliance disposal under Section 608",
+  "url": "https://www.epa.gov/section608/appliance-disposal",
+  "accessed": "2026-12-10"
+ },
+ "gotjunk-pricing": {
+  "label": "1-800-GOT-JUNK? pricing guide (national figures)",
+  "url": "https://www.1800gotjunk.com/us_en/blog/pricing",
+  "accessed": "2026-12-10"
+ },
+ "thumbtack-couch": {
+  "label": "Thumbtack couch removal cost guide (national figures)",
+  "url": "https://www.thumbtack.com/p/couch-removal-cost",
+  "accessed": "2026-12-10"
+ },
+ "homeguide-hottub": {
+  "label": "HomeGuide hot tub removal cost (national figures)",
+  "url": "https://homeguide.com/costs/hot-tub-removal-cost",
+  "accessed": "2026-12-10"
+ },
+ "jj-commercial-bulk": {
+  "label": "Jersey Junkers® commercial bulk pickup program",
+  "url": "https://www.jerseyjunkers.com/commercial-bulk-pickup/",
+  "accessed": "2026-12-17"
+ }
+}
