@@ -417,7 +417,7 @@ def render_guide(g):
         rel_html += "".join(f'<li><a href="{url_for(r)}">{esc(GUIDES[r]["title"])}</a></li>' for r in related[:3])
         rel_html += "</ul>"
         if g["category"] != "about":
-            rel_html += '<p class="jjg-request-link">Have a question we haven\'t answered? <a href="/guides/#request-guide">Request a guide</a>.</p>'
+            rel_html += '<p class="jjg-request-link">Have a question we haven\'t answered? <a href="/guides/all/#request-guide">Request a guide</a>.</p>'
         rel_html += "</section>"
 
     src_html = src_html.replace("{METHOD_NOTE}", fix_internal_links('<p class="jjg-method-note">Prices labeled “Jersey Junkers® price” come from our live pricing. Read our <a href="/guides/pricing-methodology/">pricing methodology</a> and <a href="/guides/editorial-standards/">editorial standards</a>.</p>', slug))
@@ -518,9 +518,19 @@ def render_hub():
                      for i, l, s in PICKER if s in GUIDES and GUIDES[s]["status"] in LISTED)
     jump = " · ".join(f'<a href="#{c["key"]}">{esc(c["label"])}</a>' for c in browse)
     popular = "".join(f'<li><a href="{url_for(g["slug"])}">{esc(short(g))}</a></li>' for g in featured)
+    banner = '' if any_published else '<div class="jjg-draft-banner" role="status"><strong>Draft for review.</strong> The hub stays noindex until the first guide is approved.</div>'
+    search_box = f"""<form class="jjg-hub-search" role="search" action="/guides/" onsubmit="return false">
+  <label for="guide-search" class="jjg-sr">Search our guides</label>
+  <input id="guide-search" type="search" placeholder="Search: piano, tires, estate, dumpster…" autocomplete="off">
+</form>
+<p class="jjg-results-count" aria-live="polite"></p>
+<p class="jjg-no-results" hidden>No guide matches that yet. <a href="{url_for('all')}#request-guide">Request one</a> and we may write it.</p>"""
+    flat = '<div class="jjg-hub-sections jjg-search-results" hidden><ul class="jjg-hub-list">' + "".join(item(g) for g in sorted(listed, key=lambda g: short(g))) + "</ul></div>"
+
+    # Hub: picker, search, link to the full index
     page = head(title, desc, SITE + "/guides/", robots, og_type="website", extra=jsonld(coll_ld) + jsonld(crumbs_ld))
     page += f"""<main id="main" class="jjg-hub">
-{'' if any_published else '<div class="jjg-draft-banner" role="status"><strong>Draft for review.</strong> The hub stays noindex until the first guide is approved.</div>'}
+{banner}
 <div class="wrap jjg">
 {crumbs_html}
 <header class="jjg-hub-hero">
@@ -528,24 +538,56 @@ def render_hub():
   <p class="jjg-lede">Pick it to see what it costs and every way to get rid of it in New Jersey.</p>
 </header>
 <nav class="jjg-picker-wrap" aria-label="Choose an item"><ul class="jjg-picker">{picker}</ul></nav>
-<section class="jjg-all" aria-labelledby="h-all">
-<h2 id="h-all">Not listed? Search all {len(listed)} guides</h2>
-<form class="jjg-hub-search" role="search" action="/guides/" onsubmit="return false">
-  <label for="guide-search" class="jjg-sr">Search the guides</label>
-  <input id="guide-search" type="search" placeholder="Search: piano, tires, estate, dumpster…" autocomplete="off">
-</form>
-<p class="jjg-results-count" aria-live="polite"></p>
-<p class="jjg-no-results" hidden>No guide matches that yet. <a href="#request-guide" data-open-request>Request one</a> and we may write it.</p>
-<nav class="jjg-tiles-wrap" aria-label="Guide topics"><p class="jjg-jump">Or browse by topic: {jump}</p></nav>
-<div class="jjg-hub-sections">{sections}</div>
-{request_form()}
-<p class="jjg-hub-about">About these guides: <a href="{url_for('editorial-standards')}">how we write them</a> and <a href="{url_for('pricing-methodology')}">where our prices come from</a>.</p>
+<section class="jjg-hub-search-block" aria-labelledby="h-search">
+<h2 id="h-search">Or search our guides</h2>
+{search_box}
+{flat}
+<p class="jjg-see-all"><a href="{url_for('all')}">See all our guides →</a></p>
+</section>
 </div>
 </main>
 """
     page += footer()
     (DIST / "guides").mkdir(parents=True, exist_ok=True)
     (DIST / "guides" / "index.html").write_text(page)
+
+    # Full index: every guide by topic, with a short description
+    def ditem(g):
+        return (f'<li class="jjg-hub-item" data-title="{esc(g["title"].lower())} {esc(g["description"].lower())}">'
+                f'<a href="{url_for(g["slug"])}">{esc(g["title"])}</a><span class="jjg-item-desc">{esc(g["description"])}</span></li>')
+    all_sections = ""
+    for c in browse:
+        items = [g for g in listed if g["category"] == c["key"]]
+        if c["key"] == "pricing":
+            order = [s for _, slugs in PRICING_GROUPS for s in slugs]
+            items.sort(key=lambda g: order.index(g["slug"]) if g["slug"] in order else 999)
+        all_sections += (f'<section class="jjg-hub-section" id="{c["key"]}" aria-labelledby="h-{c["key"]}">'
+                         f'<h2 id="h-{c["key"]}">{esc(c["label"])}</h2><p class="jjg-cat-blurb">{esc(c["blurb"])}</p>'
+                         f'<ul class="jjg-desc-list">' + "".join(ditem(g) for g in items) + '</ul>'
+                         f'<p class="jjg-back-top"><a href="#main">Back to top</a></p></section>')
+    a_crumbs, a_crumbs_ld = breadcrumbs([("Home", "/"), ("Guides", "/guides/"), ("All guides", None)])
+    a_title = "All Junk Removal Guides by Topic | Jersey Junkers®"
+    a_desc = f"Every Jersey Junkers® guide in one place: {len(listed)} guides on junk removal prices, New Jersey disposal rules, comparisons, and cleanouts."
+    page = head(a_title, a_desc, SITE + url_for("all"), robots, og_type="website", extra=jsonld(a_crumbs_ld))
+    page += f"""<main id="main" class="jjg-hub jjg-all-page">
+{banner}
+<div class="wrap jjg">
+{a_crumbs}
+<header class="jjg-hub-hero">
+  <h1>All our guides</h1>
+  <p class="jjg-lede">{len(listed)} guides on what junk removal costs, how to get rid of things in New Jersey, and how to plan a cleanout.</p>
+  {search_box}
+  <p class="jjg-jump">Jump to: {jump}</p>
+</header>
+<div class="jjg-hub-sections">{all_sections}</div>
+{request_form()}
+<p class="jjg-hub-about">About these guides: <a href="{url_for('editorial-standards')}">how we write them</a> and <a href="{url_for('pricing-methodology')}">where our prices come from</a>.</p>
+</div>
+</main>
+"""
+    page += footer()
+    (DIST / "guides" / "all").mkdir(parents=True, exist_ok=True)
+    (DIST / "guides" / "all" / "index.html").write_text(page)
 
 # ---------------------------------------------------------------- sitemap
 def render_sitemap():
@@ -554,6 +596,7 @@ def render_sitemap():
     if pub:
         last = max((g.get("updated") or g.get("published") or "") for g in pub)
         urls.append(("/guides/", last))
+        urls.append(("/guides/all/", last))
     urls += [(url_for(g["slug"]), g.get("updated") or g.get("published")) for g in pub]
     body = "".join(f"<url><loc>{SITE}{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for u, d in urls)
     (DIST / "guides" / "sitemap-guides.xml").write_text(

@@ -8,7 +8,7 @@
   var input = document.getElementById("guide-search");
   var items = document.querySelectorAll(".jjg-hub-sections .jjg-hub-item");
   var count = document.querySelector(".jjg-results-count");
-  var hideWhenSearching = document.querySelectorAll(".jjg-tiles-wrap, .jjg-popular, .jjg-back-top");
+  var hideWhenSearching = document.querySelectorAll(".jjg-jump, .jjg-back-top, .jjg-see-all");
   var request = document.getElementById("request-guide");
   function apply() {
     var q = (input && input.value || "").trim().toLowerCase();
@@ -17,6 +17,8 @@
       var ok = !q || li.dataset.title.indexOf(q) !== -1;
       li.hidden = !ok; if (ok) shown++;
     });
+    var results = document.querySelector(".jjg-search-results");
+    if (results) results.hidden = !q;
     document.querySelectorAll(".jjg-hub-group, .jjg-hub-section").forEach(function (s) {
       s.hidden = !s.querySelector(".jjg-hub-item:not([hidden])");
     });
