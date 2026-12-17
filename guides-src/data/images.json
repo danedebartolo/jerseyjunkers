@@ -118,5 +118,65 @@
   "src": "/images/36a716_419b386f420a4ddc82fb829437d158e5_a552c7.jpg",
   "alt": "The bed of a junk removal truck filled with flattened cardboard",
   "caption": "A load of cardboard."
+ },
+ "couch-carry": {
+  "src": "/images/36a716_c7ba5985c3e8457d88095ef8d83397e6_a552c7_169a9.jpg",
+  "alt": "Two crew members carrying a brown sofa out the front door of a house",
+  "caption": "A couch carried out by the crew."
+ },
+ "estate-living-room": {
+  "src": "/images/36a716_3eb265e23b6b49c8ad7567903bfad497_a552c7.jpg",
+  "alt": "Crew members clearing furniture and boxes from a living room during an estate cleanout",
+  "caption": "An estate cleanout in progress."
+ },
+ "estate-sorting": {
+  "src": "/images/36a716_164284a9cc39415daa304b16a27860dc_a552c7.jpg",
+  "alt": "Crew member sorting boxes in a dining room during an estate cleanout",
+  "caption": "Sorting belongings room by room."
+ },
+ "bedroom-furniture": {
+  "src": "/images/36a716_dff666d1ea684a9c8e2cdcfbd2c6a382_a552c7_7281c.jpg",
+  "alt": "A bedroom with an old bed, dressers, and boxes ready to be cleared",
+  "caption": "A bedroom before it's cleared."
+ },
+ "furniture-staged": {
+  "src": "/images/36a716_1042aaa530a94b019ab255cdcfec5ef5_a552c7_b4f27.jpg",
+  "alt": "Mattresses, armchairs, dressers, and tables gathered in a room for removal, with a crew member nearby",
+  "caption": "Furniture gathered for removal."
+ },
+ "armchair-carry": {
+  "src": "/images/36a716_2d4e9b76951f4dffadf0831350b46e9e_a552c7.jpg",
+  "alt": "Two crew members carrying an armchair to a truck",
+  "caption": "An armchair on its way to the truck."
+ },
+ "whole-home-trucks": {
+  "src": "/images/36a716_22e6c3567c8e4d4ba09eb097dd84a320_a552c7.jpg",
+  "alt": "Two Jersey Junkers® trucks parked in front of a house",
+  "caption": "Bigger cleanouts may need more than one truck."
+ },
+ "dresser-carry": {
+  "src": "/images/36a716_a215bcb744064cc29d8709fd3224b036_a552c7.jpg",
+  "alt": "Two crew members carrying a wooden dresser across a lawn toward a truck",
+  "caption": "A dresser carried out to the truck."
+ },
+ "crew-at-door": {
+  "src": "/images/36a716_af528aa6f5ae4184b52eba9c5cb0239f_a552c7.jpg",
+  "alt": "Two uniformed crew members arriving at a customer's front door",
+  "caption": "The crew arriving for a scheduled pickup."
+ },
+ "crew-greeting": {
+  "src": "/images/36a716_9000410e0d4240268bdb7fd229b7965e_a552c7.jpg",
+  "alt": "Two crew members waving to a customer at her front door",
+  "caption": "Crews call ahead and arrive within the booked window."
+ },
+ "loaded-truck": {
+  "src": "/images/36a716_3e45e222296b40f682e684e5b8bd753d_a552c7.jpg",
+  "alt": "Crew members loading furniture and household items onto a junk removal truck",
+  "caption": "A multi-item load going into the truck."
+ },
+ "basketball-hoop": {
+  "src": "/images/36a716_b4161982a8e0874108aa39ee7eb8cb03.jpg",
+  "alt": "A basketball hoop at the edge of a driveway next to a junk removal truck",
+  "caption": "An in-ground basketball hoop before removal."
  }
 }
