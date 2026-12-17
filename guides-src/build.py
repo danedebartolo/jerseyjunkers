@@ -508,14 +508,15 @@ def render_hub():
                "description": desc, "hasPart": [{"@type": "Article", "headline": g["title"], "url": SITE + url_for(g["slug"])} for g in listed if g["status"] == "published"]}
     any_published = any(g["status"] == "published" for g in GUIDES.values())
     robots = "index, follow" if any_published else "noindex, nofollow"
-    PICKER = [("🛋️", "Couch", "couch-removal-cost"), ("🛏️", "Mattress", "mattress-removal-cost"),
-              ("🧊", "Fridge or appliance", "appliance-removal-cost"), ("🪑", "Other furniture", "furniture-removal-cost"),
-              ("📺", "TV or electronics", "how-to-dispose-of-electronics"), ("🏋️", "Exercise equipment", "exercise-equipment-removal-cost"),
-              ("🛁", "Hot tub", "hot-tub-removal-cost"), ("🏊", "Pool", "above-ground-pool-removal-cost"),
-              ("🏚️", "Shed or deck", "shed-removal-cost"), ("🛝", "Swing set or trampoline", "swing-set-removal-cost"),
-              ("🏠", "A whole room or house", "cleanout-cost"), ("🔨", "Renovation debris", "construction-debris-removal-cost")]
-    picker = "".join(f'<li><a class="jjg-pick" href="{url_for(s)}" data-jj-event="picker_click"><span class="jjg-pick-ico" aria-hidden="true">{i}</span>{esc(l)}</a></li>'
-                     for i, l, s in PICKER if s in GUIDES and GUIDES[s]["status"] in LISTED)
+    PICKER = [("🛋️", "Couch", "couch-removal-cost", "From {{price:single_item.large.price_from}}"), ("🛏️", "Mattress", "mattress-removal-cost", "From {{price:single_item.large.price_from}}"),
+              ("🧊", "Fridge or appliance", "appliance-removal-cost", "From {{price:single_item.large.price_from}}"), ("🪑", "Other furniture", "furniture-removal-cost", "From {{price:single_item.small.price}}"),
+              ("📺", "TV or electronics", "how-to-dispose-of-electronics", "Free options + pickup"), ("🏋️", "Exercise equipment", "exercise-equipment-removal-cost", "From {{price:single_item.large.price_from}}"),
+              ("🛁", "Hot tub", "hot-tub-removal-cost", "Quoted from photos"), ("🏊", "Pool", "above-ground-pool-removal-cost", "Quoted from photos"),
+              ("🏚️", "Shed or deck", "shed-removal-cost", "Quoted from photos"), ("🛝", "Swing set or trampoline", "swing-set-removal-cost", "Quoted from photos"),
+              ("🏠", "A whole room or house", "cleanout-cost", "From {{tier:minimum}}"), ("🔨", "Renovation debris", "construction-debris-removal-cost", "Quoted per job")]
+    picker = "".join(f'<li><a class="jjg-pick" href="{url_for(s)}" data-jj-event="picker_click"><span class="jjg-pick-ico" aria-hidden="true">{i}</span>{esc(l)}<span class="jjg-pick-price">{render_tokens(pr)}</span></a></li>'
+                     for i, l, s, pr in PICKER if s in GUIDES and GUIDES[s]["status"] in LISTED)
+    tax_txt = render_tokens("{{tax_rate}}")
     jump = " · ".join(f'<a href="#{c["key"]}">{esc(c["label"])}</a>' for c in browse)
     popular = "".join(f'<li><a href="{url_for(g["slug"])}">{esc(short(g))}</a></li>' for g in featured)
     banner = '' if any_published else '<div class="jjg-draft-banner" role="status"><strong>Draft for review.</strong> The hub stays noindex until the first guide is approved.</div>'
@@ -535,9 +536,11 @@ def render_hub():
 {crumbs_html}
 <header class="jjg-hub-hero">
   <h1>What do you need to get rid of?</h1>
-  <p class="jjg-lede">Pick it to see what it costs and every way to get rid of it in New Jersey.</p>
+  <p class="jjg-hub-sub">And how much it usually costs in New Jersey.</p>
+  <p class="jjg-lede">Tap an item for our upfront price, plus every way to get rid of it, including the free ones.</p>
 </header>
 <nav class="jjg-picker-wrap" aria-label="Choose an item"><ul class="jjg-picker">{picker}</ul></nav>
+<p class="jjg-price-note">Prices are Jersey Junkers® published prices before {tax_txt} NJ sales tax, not statewide averages. Each guide compares other options too.</p>
 <section class="jjg-hub-search-block" aria-labelledby="h-search">
 <h2 id="h-search">Or search our guides</h2>
 {search_box}

@@ -184,3 +184,6 @@
 .jjg .jjg-desc-list a{font-weight:700;color:var(--ink);text-decoration:none;font-size:16.5px}
 .jjg .jjg-desc-list a:hover{color:var(--navy);text-decoration:underline}
 .jjg-item-desc{display:block;font-size:14.5px;color:var(--jjg-muted);line-height:1.45;margin-top:3px}
+.jjg .jjg-hub-sub{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,28px);margin:-2px 0 10px;color:var(--navy)}
+.jjg-pick-price{display:block;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:13.5px;color:var(--navy);margin-top:-2px}
+.jjg .jjg-price-note{font-size:13.5px;color:var(--jjg-muted);margin:4px 0 0}
