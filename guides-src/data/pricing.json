@@ -27,27 +27,31 @@
       "key": "minimum",
       "label": "Minimum load",
       "price": 199,
-      "note": "About half a large pickup-truck load"
+      "note": "About half a large pickup truck load of junk, or a single item like a small sofa"
     },
     {
       "key": "quarter",
       "label": "1/4 truck",
-      "price": 399
+      "price": 399,
+      "note": "About one large pickup truck load of junk"
     },
     {
       "key": "half",
       "label": "1/2 truck",
-      "price": 669
+      "price": 669,
+      "note": "About two large pickup truck loads of junk"
     },
     {
       "key": "three_quarter",
       "label": "3/4 truck",
-      "price": 829
+      "price": 829,
+      "note": "About three large pickup truck loads of junk"
     },
     {
       "key": "full",
       "label": "Full truck",
-      "price": 949
+      "price": 949,
+      "note": "About four large pickup truck loads of junk"
     }
   ],
   "volume_steps": [
@@ -131,6 +135,10 @@
     "sectional_piece": {
       "label": "Sectional, per seat, corner, chaise, or ottoman",
       "price": 77
+    },
+    "labor_hourly": {
+      "label": "Extra labor, such as complex disassembly",
+      "price": 249
     }
   }
 }
