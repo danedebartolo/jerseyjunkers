@@ -8,7 +8,7 @@
   var input = document.getElementById("guide-search");
   var items = document.querySelectorAll(".jjg-hub-sections .jjg-hub-item");
   var count = document.querySelector(".jjg-results-count");
-  var hideWhenSearching = document.querySelectorAll(".jjg-jump, .jjg-back-top, .jjg-see-all, .jjg-pick-block, .jjg-search-examples");
+  var hideWhenSearching = document.querySelectorAll(".jjg-jump, .jjg-back-top, .jjg-pick-block");
   var request = document.getElementById("request-guide");
   function apply() {
     var q = (input && input.value || "").trim().toLowerCase();
@@ -87,3 +87,5 @@
     });
   });
 })();
+
+document.querySelectorAll(".jjg-chip").forEach(function(c){c.addEventListener("click",function(){var i=document.getElementById("guide-search");if(!i)return;i.value=c.getAttribute("data-q");i.dispatchEvent(new Event("input",{bubbles:true}));var r=document.querySelector(".jjg-search-results");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});});});

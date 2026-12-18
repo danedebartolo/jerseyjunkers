@@ -542,22 +542,23 @@ def render_hub():
 
     # Hub: picker, search, link to the full index
     page = head(title, desc, SITE + "/guides/", robots, og_type="website", extra=jsonld(coll_ld) + jsonld(crumbs_ld))
+    hero_img = IMAGES["crew-hauling"]["src"]
+    chips = "".join(f'<button type="button" class="jjg-chip" data-q="{esc(q)}">{esc(q)}</button>' for q in
+                    ["couch", "hot tub", "mattress", "estate cleanout", "tires", "donate furniture"])
     page += f"""<main id="main" class="jjg-hub">
 {banner}
-<div class="wrap jjg">
-{crumbs_html}
-<header class="jjg-hub-hero">
-  <h1>What do you need to get rid of?</h1>
-  <p class="jjg-hub-sub">And how much it usually costs in New Jersey.</p>
-</header>
-<section class="jjg-hub-search-block jjg-hub-search-top" aria-label="Search our guides">
+<header class="hero photo jjg-hub-photo" style="background-image:linear-gradient(rgba(18,18,16,.62),rgba(18,18,16,.78)),url('{hero_img}')"><div class="wrap jjg">
+<div class="kicker" style="color:var(--gold)">Jersey Junkers® guides</div>
+<h1>What do you need to <span>get rid of?</span></h1>
+<p class="lead">Costs, disposal rules, and free options in New Jersey, from a local junk removal crew.</p>
 {search_box}
-<p class="jjg-search-examples">Try: <em>couch</em>, <em>hot tub</em>, <em>mattress</em>, <em>estate cleanout</em>, <em>tires</em>, or <em>where to donate furniture</em>.</p>
+<div class="jjg-chips-row"><span>Try:</span>{chips}</div>
 <p class="jjg-see-all"><a href="{url_for('all')}">See all our guides →</a></p>
+</div></header>
+<div class="wrap jjg">
 {flat}
-</section>
 <div class="jjg-pick-block">
-<h2 class="jjg-pick-head">Or tap something below to learn more</h2>
+<h2 class="jjg-pick-head">Or tap what you have</h2>
 <nav class="jjg-picker-wrap" aria-label="Choose an item"><ul class="jjg-picker">{picker}</ul></nav>
 </div>
 </div>
