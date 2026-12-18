@@ -372,3 +372,7 @@
 /trampoline-removal-nj/* /landing/trampoline-removal-nj/:splat 301
 /trampoline-removal-nj /landing/trampoline-removal-nj/ 301
 /before-and-after/* / 301
+
+# Guides builder source: not for the public
+/guides-src/*  /404.html  404!
+/guides-src  /404.html  404!

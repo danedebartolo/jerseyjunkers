@@ -1,0 +1,40 @@
+{
+  "name": "Jersey Junkers®",
+  "legal_name": "Jersey Junkers® LLC",
+  "site": "https://www.jerseyjunkers.com",
+  "founded": 2012,
+  "phone_display": "888-533-5865",
+  "phone_tel": "+18885335865",
+  "email": "info@jerseyjunkers.com",
+  "address": {
+    "street": "25 Railroad Ave. #39",
+    "city": "Atlantic Highlands",
+    "state": "NJ",
+    "zip": "07716"
+  },
+  "hours": "Mon–Fri 8am–7pm, Sat 8am–12pm",
+  "counties": [
+    "Monmouth",
+    "Ocean",
+    "Middlesex",
+    "Mercer",
+    "Somerset"
+  ],
+  "credentials": [
+    "Licensed & insured",
+    "NJDEP A-901 #03560"
+  ],
+  "links": {
+    "book": "/book/",
+    "pricing": "/how-we-price/",
+    "multi_item": "/how-we-price/multi-item/",
+    "quote": "/request-a-quote/",
+    "what_we_take": "/what-we-take/",
+    "service_area": "/location-search/",
+    "about": "/about-jersey-junkers/",
+    "reviews": "/customer-feedback/",
+    "contact": "/contact-us/"
+  },
+  "logo": "https://mcusercontent.com/b4304a0ed8543b85186708ba6/images/9c8653bb-c115-69cf-2e4a-fdfd37855ee8.png",
+  "og_image": "https://mcusercontent.com/b4304a0ed8543b85186708ba6/images/9c8653bb-c115-69cf-2e4a-fdfd37855ee8.png"
+}

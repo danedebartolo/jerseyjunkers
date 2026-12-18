@@ -1,0 +1,9 @@
+[
+  {"key": "pricing", "label": "Pricing & cost guides", "blurb": "What junk removal really costs, with our published prices and what changes them."},
+  {"key": "disposal", "label": "Disposal & removal", "blurb": "Every way to get rid of an item in New Jersey, including the free ones."},
+  {"key": "comparison", "label": "Service comparisons", "blurb": "Side-by-side looks at the options, so you can pick the right one."},
+  {"key": "education", "label": "How junk removal works", "blurb": "What to expect, what to ask, and how to prepare."},
+  {"key": "situational", "label": "Cleanouts & life events", "blurb": "Plans for estates, moves, rentals, and big cleanouts."},
+  {"key": "regional", "label": "New Jersey disposal", "blurb": "County facilities, state rules, and local programs."},
+  {"key": "about", "label": "About these guides", "blurb": "How we write, price, and correct our guides."}
+]
