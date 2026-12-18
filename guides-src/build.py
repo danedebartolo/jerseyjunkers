@@ -221,8 +221,7 @@ def extract_chrome():
     i = body.index('<div class="mm-cta">')
     top_end = body.index("</div>\n</div>", i) + len("</div>\n</div>")
     top = body[:top_end]
-    # Add "Guides" beside Pricing in the desktop and mobile nav of guide pages
-    top = top.replace('<a href="/how-we-price/">Pricing</a>', '<a href="/how-we-price/">Pricing</a>\n<a href="/guides/">Guides</a>', 2)
+    # "Guides" lives in the About menu (Good to Know) and the footer Company column of the site pages themselves
     f0 = body.index("<footer")
     f1 = body.index("</footer>", f0) + len("</footer>")
     foot = body[f0:f1]
