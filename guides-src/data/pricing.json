@@ -5,23 +5,96 @@
   "currency": "USD",
   "sales_tax_rate": 0.06625,
   "single_item": {
-    "small": {"label": "Small single item", "price": 99},
-    "large": {"label": "Large single item", "price_from": 199, "examples": ["sofa", "mattress", "appliance", "treadmill", "TV"]}
+    "small": {
+      "label": "Small single item",
+      "price": 99,
+      "note": "Something one person can carry; one-person pickup (half the labor of a two-person crew). Confirmed by Dane 2026-12-18."
+    },
+    "large": {
+      "label": "Large single item",
+      "price_from": 199,
+      "examples": [
+        "sofa",
+        "mattress",
+        "appliance",
+        "treadmill",
+        "TV"
+      ]
+    }
   },
   "volume_tiers": [
-    {"key": "minimum", "label": "Minimum load", "price": 199, "note": "About half a large pickup-truck load"},
-    {"key": "quarter", "label": "1/4 truck", "price": 399},
-    {"key": "half", "label": "1/2 truck", "price": 669},
-    {"key": "three_quarter", "label": "3/4 truck", "price": 829},
-    {"key": "full", "label": "Full truck", "price": 949}
+    {
+      "key": "minimum",
+      "label": "Minimum load",
+      "price": 199,
+      "note": "About half a large pickup-truck load"
+    },
+    {
+      "key": "quarter",
+      "label": "1/4 truck",
+      "price": 399
+    },
+    {
+      "key": "half",
+      "label": "1/2 truck",
+      "price": 669
+    },
+    {
+      "key": "three_quarter",
+      "label": "3/4 truck",
+      "price": 829
+    },
+    {
+      "key": "full",
+      "label": "Full truck",
+      "price": 949
+    }
   ],
-  "volume_steps": [199, 299, 399, 479, 549, 599, 669, 750, 789, 829, 879, 929, 949],
+  "volume_steps": [
+    199,
+    299,
+    399,
+    479,
+    549,
+    599,
+    669,
+    750,
+    789,
+    829,
+    879,
+    929,
+    949
+  ],
   "surcharges": [
-    {"key": "tv_monitor", "label": "TV or computer monitor", "amount": 25, "unit": "each"},
-    {"key": "tire", "label": "Tire", "amount": 10, "unit": "each"},
-    {"key": "tire_rim", "label": "Tire on a rim", "amount": 20, "unit": "each"},
-    {"key": "mattress_mercer", "label": "Mattress or box spring picked up in Mercer County", "amount": 50, "unit": "each"},
-    {"key": "elevator", "label": "Elevator required (not storage units)", "percent": 15}
+    {
+      "key": "tv_monitor",
+      "label": "TV or computer monitor",
+      "amount": 25,
+      "unit": "each"
+    },
+    {
+      "key": "tire",
+      "label": "Tire",
+      "amount": 10,
+      "unit": "each"
+    },
+    {
+      "key": "tire_rim",
+      "label": "Tire on a rim",
+      "amount": 20,
+      "unit": "each"
+    },
+    {
+      "key": "mattress_mercer",
+      "label": "Mattress or box spring picked up in Mercer County",
+      "amount": 50,
+      "unit": "each"
+    },
+    {
+      "key": "elevator",
+      "label": "Elevator required (not storage units)",
+      "percent": 15
+    }
   ],
   "may_cost_extra": [
     "Building materials such as lumber, drywall, tile, concrete, brick, pavers and sand, depending on quantity",
@@ -38,5 +111,15 @@
     "No fuel surcharge and no credit card fee",
     "A 2-hour arrival window"
   ],
-  "quote_only": ["Above-ground pool removal", "Billiard table removal", "Construction debris", "Deck removal", "Estate cleanouts", "Hot tub removal", "Shed removal", "Swing set removal", "Trampoline removal"]
+  "quote_only": [
+    "Above-ground pool removal",
+    "Billiard table removal",
+    "Construction debris",
+    "Deck removal",
+    "Estate cleanouts",
+    "Hot tub removal",
+    "Shed removal",
+    "Swing set removal",
+    "Trampoline removal"
+  ]
 }

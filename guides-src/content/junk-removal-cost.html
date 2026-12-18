@@ -27,7 +27,8 @@
     "Free options exist: town bulk pickup, county drop-off, and donation. They cost time instead of money."
   ],
   "faq": [
-    {"q": "What is the minimum charge for junk removal?", "a": "Our minimum load is {{tier:minimum}}, which is about half of a large pickup-truck load. A single small item on its own is {{price:single_item.small.price}}."},
+    {"q": "What is the minimum charge for junk removal?", "a": "Our minimum load is {{tier:minimum}}, which is about half of a large pickup-truck load. A single small item that one person can carry is {{price:single_item.small.price}}, because we send one person instead of two."},
+    {"q": "Why is a small item cheaper than a large one?", "a": "Why {{price:single_item.small.price}} and not {{price:single_item.large.price_from}}? A small item is one that one person can carry safely, like a dehumidifier, an office chair, or a nightstand. We send one person to pick it up, which cuts our labor cost in half. Large items and loads get a two-person crew, which is what {{price:single_item.large.price_from}} covers."},
     {"q": "Do you charge extra for stairs?", "a": "No. Basements, second floors, and stairs are included in our prices. We add 15% only when a job requires an elevator, and never for storage units."},
     {"q": "Is sales tax included in junk removal prices?", "a": "Our published prices are before tax. New Jersey sales tax of {{tax_rate}} is added to the total."},
     {"q": "Can I get an exact price before you come?", "a": "For single items and most specialty jobs, yes, by phone or online. For multi-item loads, the crew confirms the price on-site by looking at how much truck space your items will take, and you approve it before any work starts."},
@@ -56,12 +57,13 @@
   <caption>Jersey Junkers® published single-item prices (before tax)</caption>
   <thead><tr><th scope="col">What you have</th><th scope="col">Price</th></tr></thead>
   <tbody>
-    <tr><td>One small item</td><td>{{price:single_item.small.price}}</td></tr>
+    <tr><td>One small item that one person can carry</td><td>{{price:single_item.small.price}}</td></tr>
     <tr><td>One large item, such as a sofa, mattress, appliance, treadmill, or TV</td><td>From {{price:single_item.large.price_from}}</td></tr>
     <tr><td>A sofa and loveseat set</td><td>Priced as one large item</td></tr>
   </tbody>
 </table>
 </div>
+<p>Why {{price:single_item.small.price}} and not {{price:single_item.large.price_from}}? A small item is one that one person can carry safely, like a dehumidifier, an office chair, or a nightstand. We send one person to pick it up, which cuts our labor cost in half. Large items and loads get a two-person crew, which is what {{price:single_item.large.price_from}} covers.</p>
 
 <h3 id="truck-loads">Loads priced by truck space</h3>
 <p>When you have more than one or two things, we price by how much room your items take up in our truck.</p>
