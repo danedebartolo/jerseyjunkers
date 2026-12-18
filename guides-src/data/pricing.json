@@ -121,5 +121,16 @@
     "Shed removal",
     "Swing set removal",
     "Trampoline removal"
-  ]
+  ],
+  "item_prices": {
+    "_source": "Dane, 2026-12-18 (not yet on /how-we-price/)",
+    "sofa_loveseat_set": {
+      "label": "Sofa and loveseat set",
+      "price_from": 299
+    },
+    "sectional_piece": {
+      "label": "Sectional, per seat, corner, chaise, or ottoman",
+      "price": 77
+    }
+  }
 }
