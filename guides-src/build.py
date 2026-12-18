@@ -554,12 +554,12 @@ def render_hub():
 <section class="jjg-hub-search-block jjg-hub-search-top" aria-label="Search our guides">
 {search_box}
 <p class="jjg-search-examples">Try: <em>couch</em>, <em>hot tub</em>, <em>mattress</em>, <em>estate cleanout</em>, <em>tires</em>, or <em>where to donate furniture</em>.</p>
+<p class="jjg-see-all"><a href="{url_for('all')}">See all our guides →</a></p>
 {flat}
 </section>
 <div class="jjg-pick-block">
 <h2 class="jjg-pick-head">Or tap something below to learn more</h2>
 <nav class="jjg-picker-wrap" aria-label="Choose an item"><ul class="jjg-picker">{picker}</ul></nav>
-<p class="jjg-see-all"><a href="{url_for('all')}">See all our guides →</a></p>
 </div>
 </div>
 </main>
