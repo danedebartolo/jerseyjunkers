@@ -518,7 +518,15 @@ def render_hub():
               ("🔨", "Renovation debris", "construction-debris-removal-cost"), ("🏠", "Room or house cleanout", "cleanout-cost"), ("🚗", "Garage cleanout", "garage-cleanout-guide"),
               ("🖼️", "Estate cleanout", "estate-cleanout-cost"), ("📦", "Storage unit", "storage-unit-cleanout-cost"),
               ("🧹", "Hoarding cleanup", "hoarding-cleanout-cost"), ("🏢", "Business or office", "commercial-junk-removal-cost")]
-    picker = "".join(f'<li><a class="jjg-pick" href="{url_for(s)}" data-jj-event="picker_click"><span class="jjg-pick-ico" aria-hidden="true">{i}</span>{esc(l)}</a></li>'
+    ICON_DIR = ROOT / "icons"
+    def pick_icon(i, s):
+        f = ICON_DIR / f"{s}.png"
+        if f.exists():
+            outd = DIST / "guides" / "icons"; outd.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(f, outd / f.name)
+            return f'<img class="jjg-pick-img" src="/guides/icons/{f.name}" alt="" width="56" height="56">'
+        return i
+    picker = "".join(f'<li><a class="jjg-pick" href="{url_for(s)}" data-jj-event="picker_click"><span class="jjg-pick-ico" aria-hidden="true">{pick_icon(i, s)}</span>{esc(l)}</a></li>'
                      for i, l, s in PICKER if s in GUIDES and GUIDES[s]["status"] in LISTED)
     tax_txt = render_tokens("{{tax_rate}}")
     jump = " · ".join(f'<a href="#{c["key"]}">{esc(c["label"])}</a>' for c in browse)
@@ -526,7 +534,7 @@ def render_hub():
     banner = '' if any_published else '<div class="jjg-draft-banner" role="status"><strong>Draft for review.</strong> The hub stays noindex until the first guide is approved.</div>'
     search_box = f"""<form class="jjg-hub-search" role="search" action="/guides/" onsubmit="return false">
   <label for="guide-search" class="jjg-sr">Search our guides</label>
-  <input id="guide-search" type="search" placeholder="Search: piano, tires, estate, dumpster…" autocomplete="off">
+  <input id="guide-search" type="search" placeholder="Search our guides" autocomplete="off">
 </form>
 <p class="jjg-results-count" aria-live="polite"></p>
 <p class="jjg-no-results" hidden>No guide matches that yet. <a href="{url_for('all')}#request-guide">Request one</a> and we may write it.</p>"""
@@ -541,15 +549,17 @@ def render_hub():
 <header class="jjg-hub-hero">
   <h1>What do you need to get rid of?</h1>
   <p class="jjg-hub-sub">And how much it usually costs in New Jersey.</p>
-  <p class="jjg-lede">Tap what you have. Each guide covers what it costs and every way to get rid of it, including the free ones.</p>
 </header>
-<nav class="jjg-picker-wrap" aria-label="Choose an item"><ul class="jjg-picker">{picker}</ul></nav>
-<section class="jjg-hub-search-block" aria-labelledby="h-search">
-<h2 id="h-search">Or search our guides</h2>
+<section class="jjg-hub-search-block jjg-hub-search-top" aria-label="Search our guides">
 {search_box}
+<p class="jjg-search-examples">Try: <em>couch</em>, <em>hot tub</em>, <em>mattress</em>, <em>estate cleanout</em>, <em>tires</em>, or <em>where to donate furniture</em>.</p>
 {flat}
-<p class="jjg-see-all"><a href="{url_for('all')}">See all our guides →</a></p>
 </section>
+<div class="jjg-pick-block">
+<h2 class="jjg-pick-head">Or tap something below to learn more</h2>
+<nav class="jjg-picker-wrap" aria-label="Choose an item"><ul class="jjg-picker">{picker}</ul></nav>
+<p class="jjg-see-all"><a href="{url_for('all')}">See all our guides →</a></p>
+</div>
 </div>
 </main>
 """

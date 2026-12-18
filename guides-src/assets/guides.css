@@ -187,3 +187,10 @@
 .jjg .jjg-hub-sub{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,28px);margin:-2px 0 10px;color:var(--navy)}
 .jjg-pick-price{display:block;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:13.5px;color:var(--navy);margin-top:-2px}
 .jjg .jjg-price-note{font-size:13.5px;color:var(--jjg-muted);margin:4px 0 0}
+
+.jjg .jjg-hub-search-block.jjg-hub-search-top{margin-top:4px;padding-top:0!important;border-top:0}
+.jjg .jjg-hub-search-top .jjg-hub-search{margin:10px 0 0}
+.jjg .jjg-search-examples{margin:8px 2px 0;color:#555;font-size:15px}
+.jjg .jjg-pick-block{margin-top:28px}
+.jjg .jjg-pick-head{font-size:20px;margin:0 0 4px}
+.jjg .jjg-pick-img{width:56px;height:56px;object-fit:contain;display:block}

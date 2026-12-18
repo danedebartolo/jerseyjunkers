@@ -8,7 +8,7 @@
   var input = document.getElementById("guide-search");
   var items = document.querySelectorAll(".jjg-hub-sections .jjg-hub-item");
   var count = document.querySelector(".jjg-results-count");
-  var hideWhenSearching = document.querySelectorAll(".jjg-jump, .jjg-back-top, .jjg-see-all");
+  var hideWhenSearching = document.querySelectorAll(".jjg-jump, .jjg-back-top, .jjg-see-all, .jjg-pick-block, .jjg-search-examples");
   var request = document.getElementById("request-guide");
   function apply() {
     var q = (input && input.value || "").trim().toLowerCase();
