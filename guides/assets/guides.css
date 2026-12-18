@@ -215,3 +215,8 @@
 .jjg .jjg-pick:hover,.jjg .jjg-pick:focus-visible{border-color:var(--gold)!important;transform:translateY(-2px)}
 .jjg .jjg-search-results{margin-top:24px}
 @media(max-width:640px){.hero.photo.jjg-hub-photo{padding:44px 0 40px}.jjg-chip{font-size:14px;padding:5px 12px}.jjg-hub-photo .lead{font-size:17px}}
+
+.jjg .jjg-missing{margin:28px 0 0;padding:20px 22px;border:1.5px dashed #cfcab9;border-radius:16px;background:#fff;text-align:center}
+.jjg .jjg-missing p{margin:0}
+.jjg .jjg-missing-head{font-family:'Archivo',sans-serif;font-weight:800;font-size:19px;margin-bottom:6px!important}
+.jjg .jjg-missing a{font-weight:700}

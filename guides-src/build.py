@@ -560,6 +560,10 @@ def render_hub():
 <div class="jjg-pick-block">
 <h2 class="jjg-pick-head">Or tap what you have</h2>
 <nav class="jjg-picker-wrap" aria-label="Choose an item"><ul class="jjg-picker">{picker}</ul></nav>
+<div class="jjg-missing">
+<p class="jjg-missing-head">Don't see what you're looking for?</p>
+<p><a href="#guide-search" class="jjg-focus-search">Search our guides</a>, <a href="{url_for('all')}">browse all of them</a>, or <a href="{url_for('all')}?request=1#request-guide">request a guide</a> and we may write it for you.</p>
+</div>
 </div>
 </div>
 </main>

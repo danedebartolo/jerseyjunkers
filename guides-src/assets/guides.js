@@ -89,3 +89,5 @@
 })();
 
 document.querySelectorAll(".jjg-chip").forEach(function(c){c.addEventListener("click",function(){var i=document.getElementById("guide-search");if(!i)return;i.value=c.getAttribute("data-q");i.dispatchEvent(new Event("input",{bubbles:true}));var r=document.querySelector(".jjg-search-results");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});});});
+
+document.querySelectorAll(".jjg-focus-search").forEach(function(a){a.addEventListener("click",function(e){var i=document.getElementById("guide-search");if(!i)return;e.preventDefault();i.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){i.focus();},350);});});
