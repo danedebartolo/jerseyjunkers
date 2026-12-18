@@ -523,8 +523,9 @@ def render_hub():
         f = ICON_DIR / f"{s}.png"
         if f.exists():
             outd = DIST / "guides" / "icons"; outd.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(f, outd / f.name)
-            return f'<img class="jjg-pick-img" src="/guides/icons/{f.name}" alt="" width="56" height="56">'
+            from PIL import Image
+            Image.open(f).convert("RGBA").resize((128, 128), Image.LANCZOS).save(outd / f"{s}.webp", "WEBP", quality=82, method=6)
+            return f'<img class="jjg-pick-img" src="/guides/icons/{s}.webp" alt="" width="64" height="64" loading="lazy">'
         return i
     picker = "".join(f'<li><a class="jjg-pick" href="{url_for(s)}" data-jj-event="picker_click"><span class="jjg-pick-ico" aria-hidden="true">{pick_icon(i, s)}</span>{esc(l)}</a></li>'
                      for i, l, s in PICKER if s in GUIDES and GUIDES[s]["status"] in LISTED)
