@@ -382,5 +382,17 @@
   "title": "Somerset County Junk Disposal Guide",
   "category": "regional",
   "status": "planned"
+ },
+ {
+  "slug": "riding-mower-removal-cost",
+  "title": "Riding Mower Removal Cost",
+  "category": "pricing",
+  "status": "review"
+ },
+ {
+  "slug": "built-in-removal-cost",
+  "title": "Built-In Removal Cost",
+  "category": "pricing",
+  "status": "review"
  }
 ]

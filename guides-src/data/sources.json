@@ -198,5 +198,15 @@
     "label": "WRAL: Angie's List changes its name in a complete rebranding (2021)",
     "url": "https://www.wral.com/angies-list-changes-its-name-in-a-complete-rebranding/19579851/",
     "accessed": "2026-12-18"
+  },
+  "jj-mower": {
+    "label": "Jersey Junkers® riding mower removal",
+    "url": "https://www.jerseyjunkers.com/our-services/riding-mower-removal/",
+    "accessed": "2026-12-18"
+  },
+  "jj-builtin": {
+    "label": "Jersey Junkers® built-in removal",
+    "url": "https://www.jerseyjunkers.com/our-services/built-in-removal/",
+    "accessed": "2026-12-18"
   }
 }

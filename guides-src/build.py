@@ -459,9 +459,9 @@ def render_guide(g):
 PRICING_GROUPS = [
     ("Start here", ["junk-removal-cost", "how-junk-removal-pricing-works"]),
     ("Furniture & household items", ["furniture-removal-cost", "couch-removal-cost", "mattress-removal-cost", "appliance-removal-cost",
-        "refrigerator-removal-cost", "exercise-equipment-removal-cost", "piano-removal-cost", "pool-table-removal-cost", "carpet-removal-cost"]),
+        "refrigerator-removal-cost", "exercise-equipment-removal-cost", "piano-removal-cost", "pool-table-removal-cost", "carpet-removal-cost", "built-in-removal-cost"]),
     ("Outdoor & take-downs", ["hot-tub-removal-cost", "above-ground-pool-removal-cost", "shed-removal-cost", "deck-removal-cost",
-        "swing-set-removal-cost", "trampoline-removal-cost", "basketball-hoop-removal-cost", "construction-debris-removal-cost"]),
+        "swing-set-removal-cost", "trampoline-removal-cost", "basketball-hoop-removal-cost", "riding-mower-removal-cost", "construction-debris-removal-cost"]),
     ("Cleanouts", ["cleanout-cost", "storage-unit-cleanout-cost", "estate-cleanout-cost", "hoarding-cleanout-cost", "commercial-junk-removal-cost"]),
 ]
 
@@ -510,11 +510,12 @@ def render_hub():
     robots = "index, follow" if any_published else "noindex, nofollow"
     PICKER = [("🛋️", "Couch", "couch-removal-cost"), ("🛏️", "Mattress", "mattress-removal-cost"), ("🪑", "Furniture", "furniture-removal-cost"),
               ("🧊", "Fridge or appliance", "appliance-removal-cost"), ("📺", "TV or electronics", "how-to-dispose-of-electronics"),
-              ("🏋️", "Exercise equipment", "exercise-equipment-removal-cost"), ("🎱", "Pool table", "pool-table-removal-cost"),
+              ("🏋️", "Exercise equipment", "exercise-equipment-removal-cost"), ("🎱", "Pool table", "pool-table-removal-cost"), ("🎹", "Piano", "piano-removal-cost"),
+              ("🗄️", "Built-in cabinets", "built-in-removal-cost"), ("🧶", "Carpet", "carpet-removal-cost"), ("🛞", "Tires", "how-to-dispose-of-tires"),
               ("🛁", "Hot tub", "hot-tub-removal-cost"), ("🏊", "Above-ground pool", "above-ground-pool-removal-cost"),
               ("🏚️", "Shed", "shed-removal-cost"), ("🪵", "Deck", "deck-removal-cost"), ("🛝", "Swing set", "swing-set-removal-cost"),
-              ("🤸", "Trampoline", "trampoline-removal-cost"), ("🏀", "Basketball hoop", "basketball-hoop-removal-cost"),
-              ("🔨", "Renovation debris", "construction-debris-removal-cost"), ("🏠", "Room or house cleanout", "cleanout-cost"),
+              ("🤸", "Trampoline", "trampoline-removal-cost"), ("🏀", "Basketball hoop", "basketball-hoop-removal-cost"), ("🚜", "Riding mower", "riding-mower-removal-cost"),
+              ("🔨", "Renovation debris", "construction-debris-removal-cost"), ("🏠", "Room or house cleanout", "cleanout-cost"), ("🚗", "Garage cleanout", "garage-cleanout-guide"),
               ("🖼️", "Estate cleanout", "estate-cleanout-cost"), ("📦", "Storage unit", "storage-unit-cleanout-cost"),
               ("🧹", "Hoarding cleanup", "hoarding-cleanout-cost"), ("🏢", "Business or office", "commercial-junk-removal-cost")]
     picker = "".join(f'<li><a class="jjg-pick" href="{url_for(s)}" data-jj-event="picker_click"><span class="jjg-pick-ico" aria-hidden="true">{i}</span>{esc(l)}</a></li>'
