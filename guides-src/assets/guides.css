@@ -221,7 +221,7 @@
 .jjg .jjg-missing-head{font-family:'Archivo',sans-serif;font-weight:800;font-size:19px;margin-bottom:6px!important}
 .jjg .jjg-missing a{font-weight:700}
 /* Numbered steps: each step is its own card with a gold number badge */
-.jjg ol.steps,.jjg ol.jjg-steps{list-style:none;counter-reset:jjg-step;padding:0;margin:18px 0 26px;display:grid;gap:10px}
+.jjg ol.steps,.jjg ol.jjg-steps{list-style:none;counter-reset:jjg-step;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:1fr;gap:10px}
 .jjg ol.steps>li,.jjg ol.jjg-steps>li{counter-increment:jjg-step;position:relative;margin:0;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 18px 14px 64px;line-height:1.55;min-height:56px;display:flex;flex-direction:column;justify-content:center}
 .jjg ol.steps>li::before,.jjg ol.jjg-steps>li::before{content:counter(jjg-step);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Archivo',sans-serif;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
 .jjg ol.steps>li strong:first-child,.jjg ol.jjg-steps>li strong:first-child{display:block;color:var(--ink);margin-bottom:2px}

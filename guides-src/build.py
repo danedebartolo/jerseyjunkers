@@ -281,7 +281,29 @@ def breadcrumbs(trail):
         {"@type": "ListItem", "position": i + 1, "name": n, **({"item": SITE + u} if u else {})} for i, (n, u) in enumerate(trail)]}
     return f'<nav class="jjg-breadcrumbs" aria-label="Breadcrumb"><ol>{lis}</ol></nav>', ld
 
+# Services we quote before booking (Dane 2026-12-21): these guides get
+# "Request a quote" and "Call" buttons instead of booking or pricing buttons.
+QUOTE_FIRST = {
+    "above-ground-pool-removal-cost", "basketball-hoop-removal-cost", "built-in-removal-cost",
+    "carpet-removal-cost", "construction-debris-removal-cost", "deck-removal-cost",
+    "estate-cleanout-cost", "hoarding-cleanout-cost", "hot-tub-removal-cost",
+    "piano-removal-cost", "pool-table-removal-cost", "riding-mower-removal-cost",
+    "shed-removal-cost", "swing-set-removal-cost", "trampoline-removal-cost",
+}
+
+def is_quote_first(g):
+    return g["slug"] in QUOTE_FIRST or g.get("quote_first") is True
+
 def cta_block(g):
+    if is_quote_first(g):
+        return f"""<aside class="jjg-cta-card" aria-label="Get a quote from Jersey Junkers®">
+  <p class="jjg-cta-title">Want a price for your job?</p>
+  <p>Every one of these jobs is a little different, so we quote it first. Send a few photos or give us a call, and you'll have a price before we book anything. We serve Monmouth, Ocean, Middlesex, Mercer, and Somerset counties.</p>
+  <div class="jjg-cta-actions">
+    <a class="jjg-btn jjg-btn-primary" href="{COMPANY['links']['quote']}" data-jj-event="quote_click">Request a quote</a>
+    <a class="jjg-btn" {tel_attrs()} data-jj-event="phone_click">Call {COMPANY['phone_display']}</a>
+  </div>
+</aside>"""
     cat = g["category"]
     if cat == "pricing":
         primary = ("View upfront pricing", COMPANY["links"]["pricing"], "pricing_click")
@@ -448,7 +470,10 @@ def render_guide(g):
 </main>
 """
     if g["category"] != "about":
-        page += f'<div class="jjg-sticky-cta" aria-hidden="false"><a class="jjg-btn jjg-btn-primary" href="{COMPANY["links"]["book"]}" data-jj-event="book_click">Book your pickup</a><a class="jjg-btn" {tel_attrs()} data-jj-event="phone_click">Call</a></div>'
+        if is_quote_first(g):
+            page += f'<div class="jjg-sticky-cta" aria-hidden="false"><a class="jjg-btn jjg-btn-primary" href="{COMPANY["links"]["quote"]}" data-jj-event="quote_click">Get a quote</a><a class="jjg-btn" {tel_attrs()} data-jj-event="phone_click">Call</a></div>'
+        else:
+            page += f'<div class="jjg-sticky-cta" aria-hidden="false"><a class="jjg-btn jjg-btn-primary" href="{COMPANY["links"]["book"]}" data-jj-event="book_click">Book your pickup</a><a class="jjg-btn" {tel_attrs()} data-jj-event="phone_click">Call</a></div>'
     page += footer()
     out = DIST / url.strip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
