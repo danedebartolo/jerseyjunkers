@@ -58,8 +58,8 @@
   <thead><tr><th scope="col">What you have</th><th scope="col">Price</th></tr></thead>
   <tbody>
     <tr><td>One small item that one person can carry</td><td>{{price:single_item.small.price}}</td></tr>
-    <tr><td>One large item, such as a sofa, queen or king mattress, appliance, treadmill, or TV</td><td>From {{price:single_item.large.price_from}}</td></tr>
-    <tr><td>A sofa and loveseat set</td><td>Combo price from {{price:item_prices.sofa_loveseat_set.price_from}}</td></tr>
+    <tr><td>One large item, such as a sofa, queen or king mattress, appliance, treadmill, or TV</td><td>Starts at {{price:single_item.large.price_from}}</td></tr>
+    <tr><td>A sofa and loveseat set</td><td>Combo price starts at {{price:item_prices.sofa_loveseat_set.price_from}}</td></tr>
   </tbody>
 </table>
 </div>
@@ -91,7 +91,7 @@
   <caption>Illustrative pricing scenarios using Jersey Junkers® published prices</caption>
   <thead><tr><th scope="col">Scenario</th><th scope="col">How it's priced</th><th scope="col">Before tax</th><th scope="col">With {{tax_rate}} NJ tax</th></tr></thead>
   <tbody>
-    <tr><td>An old couch in a second-floor living room</td><td>One large item; stairs included</td><td>From {{price:single_item.large.price_from}}</td><td>From {{withtax:199}}</td></tr>
+    <tr><td>An old couch in a second-floor living room</td><td>One large item; stairs included</td><td>Starts at {{price:single_item.large.price_from}}</td><td>Starts at {{withtax:199}}</td></tr>
     <tr><td>A garage corner of boxes, a bike, and a broken grill filling about a quarter of the truck</td><td>1/4 truck tier</td><td>{{tier:quarter}}</td><td>{{withtax:399}}</td></tr>
     <tr><td>A basement cleanout filling about half the truck, including two old tube TVs</td><td>1/2 truck tier plus two TV fees</td><td>{{money:719}}</td><td>{{withtax:719}}</td></tr>
     <tr><td>Clearing a one-car garage packed floor to ceiling</td><td>Often a full truck; confirmed on-site</td><td>{{tier:full}}</td><td>{{withtax:949}}</td></tr>

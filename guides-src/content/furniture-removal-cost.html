@@ -12,7 +12,7 @@
   "quote_note": "TODO(Dane): confirm which furniture counts as a $99 small item (e.g., chair, nightstand, side table).",
   "quick_answer": "<p>At Jersey Junkers®, removing one small piece of furniture that one person can carry, like a small side table, costs <strong>{{price:single_item.small.price}}</strong>, and one large piece, such as a sofa or dresser, starts at <strong>{{price:single_item.large.price_from}}</strong>. Several pieces are priced by truck space: <strong>{{tier:minimum}}</strong> for a minimum load up to <strong>{{tier:full}}</strong> for a full truck. Prices are before NJ sales tax and include carrying everything out.</p>",
   "takeaways": [
-    "One small piece: {{price:single_item.small.price}}. One large piece: from {{price:single_item.large.price_from}}.",
+    "One small piece: {{price:single_item.small.price}}. One large piece: starts at {{price:single_item.large.price_from}}.",
     "A roomful of furniture is usually cheaper priced by truck space than piece by piece.",
     "Standard disassembly (bed frames, table legs) is included and can lower the load size.",
     "Furniture in good condition can often be donated; worn upholstered pieces usually can't."
@@ -31,8 +31,8 @@
 <thead><tr><th scope="col">What's going</th><th scope="col">Price</th></tr></thead>
 <tbody>
 <tr><td>One small piece one person can carry</td><td>{{price:single_item.small.price}}</td></tr>
-<tr><td>One sofa, dresser, armoire, or other large piece</td><td>From {{price:single_item.large.price_from}}</td></tr>
-<tr><td>Sofa and loveseat set</td><td>From {{price:item_prices.sofa_loveseat_set.price_from}} (combo price)</td></tr>
+<tr><td>One sofa, dresser, armoire, or other large piece</td><td>Starts at {{price:single_item.large.price_from}}</td></tr>
+<tr><td>Sofa and loveseat set</td><td>Starts at {{price:item_prices.sofa_loveseat_set.price_from}} (combo price)</td></tr>
 <tr><td>Several pieces or a whole room</td><td>{{tier:minimum}} to {{tier:full}} by truck space</td></tr>
 </tbody></table></div>
 <p>Why {{price:single_item.small.price}} and not {{price:single_item.large.price_from}}? A small item is one that one person can carry safely, like a dehumidifier, an office chair, or a nightstand. We send one person to pick it up, which cuts our labor cost in half. Large items and loads get a two-person crew, which is what {{price:single_item.large.price_from}} covers.</p>
@@ -45,7 +45,7 @@
 <thead><tr><th scope="col">Scenario</th><th scope="col">Likely pricing</th><th scope="col">Before tax</th></tr></thead>
 <tbody>
 <tr><td>One office chair</td><td>Small single item (one person can carry it)</td><td>{{price:single_item.small.price}}</td></tr>
-<tr><td>A dresser from a second-floor bedroom</td><td>Large single item; stairs included</td><td>From {{price:single_item.large.price_from}}</td></tr>
+<tr><td>A dresser from a second-floor bedroom</td><td>Large single item; stairs included</td><td>Starts at {{price:single_item.large.price_from}}</td></tr>
 <tr><td>Living room: sofa, loveseat, coffee table, two end tables</td><td>Truck space, often near a quarter truck</td><td>Around {{tier:quarter}}</td></tr>
 <tr><td>Furnishing a whole apartment</td><td>Truck space, often half to three-quarters</td><td>{{tier:half}} to {{tier:three_quarter}}</td></tr>
 </tbody></table></div>
