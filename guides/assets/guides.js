@@ -1,8 +1,6 @@
 /* Jersey Junkers® guides: progressive enhancement only. All content is in the HTML without this file. */
 (function () {
   if (document.querySelector(".jjg-sticky-cta")) document.body.classList.add("jjg-has-sticky");
-  var toc = document.querySelector(".jjg-toc");
-  if (toc && window.matchMedia("(max-width:999px)").matches) toc.open = false;
 
   // Hub search
   var input = document.getElementById("guide-search");

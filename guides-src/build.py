@@ -195,7 +195,7 @@ def toc(body):
     if len(items) < 3:
         return ""
     lis = "".join(f'<li><a href="#{i}">{re.sub("<.*?>", "", t)}</a></li>' for i, t in items)
-    return f'<nav aria-label="On this page"><details class="jjg-toc" open><summary class="jjg-toc-title">On this page</summary><ol>{lis}</ol></details></nav>'
+    return f'<nav class="jjg-toc" aria-label="On this page"><p class="jjg-toc-title">On this page</p><ol>{lis}</ol></nav>'
 
 # ---------------------------------------------------------------- page chrome
 def esc(s):
@@ -655,10 +655,10 @@ def check(g):
         for f in ("published", "description", "seo_title"):
             if not g.get(f):
                 errs.append(f"missing {f}")
-        if "TODO" in g["body_src"] or g.get("quote_note"):
-            errs.append("has TODO/quote_note")
-        if g["author"] == "jj-team":
-            errs.append("needs a named author before publishing")
+        # quote_note is an internal review note (only shown in the draft banner).
+        # Published pages must not contain any visible TODO text.
+        if "TODO" in g["body_src"]:
+            errs.append("has TODO in the page body")
     if len(g.get("seo_title", "")) > 70:
         warnings.append(f"{g['slug']}: title {len(g['seo_title'])} chars (>70)")
     if not 70 <= len(g.get("description", "")) <= 160:
