@@ -5,3 +5,4 @@ Disallow: /booking-confirmed/
 Disallow: /pages-access/
 
 Sitemap: https://www.jerseyjunkers.com/sitemap.xml
+Sitemap: https://www.jerseyjunkers.com/guides/sitemap-guides.xml
