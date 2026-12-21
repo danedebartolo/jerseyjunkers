@@ -106,9 +106,9 @@ body.menu-open .mobilemenu{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Archivo',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;background:var(--gold);color:var(--ink);padding:13px 26px;border:none;border-radius:999px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(245,196,0,.4)}
 .btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
-.promo{background:#222;color:#fff;text-align:center;font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;line-height:1.6}
-.promo .pg{color:var(--gold)}
-.promo .pterms{color:#7EB3FF;text-decoration:underline;font-weight:700}
+.promo{background:#F5C400;color:#1a1a1a;text-align:center;font-size:13.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:12px 16px;line-height:1.85}
+.promo .pg{display:inline-block;background:#1a1a1a;color:#F5C400;padding:2px 9px;border-radius:6px;letter-spacing:.07em;font-weight:900}
+.promo .pterms{color:#1a1a1a;text-decoration:underline;font-weight:800}
 .hero{padding:96px 0 110px}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
 .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:7px 16px;margin-bottom:26px;background:#fff}
@@ -371,7 +371,7 @@ function gtag_report_conversion(url) {
 </head>
 <body>
 
-<div class="promo">USE CODE <span class="pg">JUNKERS</span> TO SAVE <span class="pg">$20.00</span> ON YOUR SERVICE &middot; <a class="pterms" href="#" id="ptermsbtn">TERMS APPLY</a></div>
+<div class="promo">&#127881; YEAR-END &mdash; GET 10% OFF (UP TO $50) WHEN YOU <span class="pg">BOOK ONLINE</span> &middot; USE CODE <span class="pg">END10</span> &middot; <a class="pterms" href="#" id="ptermsbtn">TERMS APPLY</a></div>
 <div class="topbar"><div class="wrap topbar-in">
 <a class="brand" href="/"><img src="https://mcusercontent.com/b4304a0ed8543b85186708ba6/images/9c8653bb-c115-69cf-2e4a-fdfd37855ee8.png" alt="Jersey Junkers&reg; &mdash; New Jersey's Junk Removal Company"></a>
 <span class="tb-hours"><b>Office Hours:</b> Monday to Friday <b>8 am - 7 pm</b> / Saturday <b>8 am - 12 pm</b></span>
@@ -559,7 +559,7 @@ function gtag_report_conversion(url) {
 </div></footer>
 <div class="pt-modal" id="ptermsmodal" role="dialog" aria-modal="true" aria-label="Promo code terms">
 <button class="pt-close" aria-label="Close">&times;</button>
-<img src="/images/36a716_b7078fb7b56c4f68b5ee836dcd761d0e.jpg" alt="Promo code terms and conditions">
+<div class="pt-terms" onclick="event.stopPropagation()" style="max-width:min(540px,94%);max-height:92vh;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.4);padding:30px 28px;text-align:left;cursor:auto"><h3 style="margin:0 0 14px;font-family:'Archivo',sans-serif;font-size:20px">Year-End Offer &mdash; Terms</h3><ul style="margin:0;padding-left:20px;font-size:14.5px;line-height:1.75;color:#333"><li>Enter code <b>END10</b> when you <b>book online</b> to take 10% off your service.</li><li>Discount is 10% of your service total, up to a maximum of <b>$50</b>.</li><li><b>Online bookings only.</b> The code must be applied during online booking &mdash; it can&rsquo;t be redeemed by phone or on-site.</li><li>One code per job. Can&rsquo;t be combined with other offers or discounts.</li><li>Valid on new bookings during the year-end promotion. Jersey Junkers&reg; may change or end this offer at any time.</li></ul></div>
 </div>
 <script>
 const BOOKING_URL = "https://book.housecallpro.com/book/YOUR-COMPANY-SLUG";
