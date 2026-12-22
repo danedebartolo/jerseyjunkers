@@ -112,11 +112,11 @@ def tiers_table(material="junk"):
         n = t.get("note", "")
         return n if material == "junk" else n.split(", or ")[0].replace("of junk", f"of {material}")
     rows = "".join(
-        f"<tr><td>{html.escape(t['label'])}</td><td>{money(t['price'])}</td><td>{money(t['price'] * (1 + TAX))}</td><td>{html.escape(note(t))}</td></tr>"
+        f"<tr><td>{html.escape(t['label'])}</td><td>{money(t['price'])}</td><td>{html.escape(note(t))}</td></tr>"
         for t in PRICING["volume_tiers"])
-    return ('<div class="jjg-table-wrap"><table class="jjg-price-table"><caption>Jersey Junkers® published load prices '
+    return ('<div class="jjg-table-wrap"><table class="jjg-price-table"><caption>Jersey Junkers® published load prices (before tax) '
             f'<span class="jjg-source-tag jjg-tag-published">Jersey Junkers® price</span></caption><thead><tr><th scope="col">Load size</th>'
-            f'<th scope="col">Price</th><th scope="col">With {TAX*100:.3f}% tax</th><th scope="col">Notes</th></tr></thead>'
+            f'<th scope="col">Price</th><th scope="col">Notes</th></tr></thead>'
             f"<tbody>{rows}</tbody></table></div>")
 
 def surcharges_table():

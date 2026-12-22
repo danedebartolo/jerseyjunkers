@@ -89,16 +89,16 @@
 <div class="jjg-table-wrap">
 <table>
   <caption>Illustrative pricing scenarios using Jersey Junkers® published prices</caption>
-  <thead><tr><th scope="col">Scenario</th><th scope="col">How it's priced</th><th scope="col">Before tax</th><th scope="col">With {{tax_rate}} NJ tax</th></tr></thead>
+  <thead><tr><th scope="col">Scenario</th><th scope="col">How it's priced</th><th scope="col">Price before tax</th></tr></thead>
   <tbody>
-    <tr><td>An old couch in a second-floor living room</td><td>One large item; stairs included</td><td>Starts at {{price:single_item.large.price_from}}</td><td>Starts at {{withtax:199}}</td></tr>
-    <tr><td>A garage corner of boxes, a bike, and a broken grill filling about a quarter of the truck</td><td>1/4 truck tier</td><td>{{tier:quarter}}</td><td>{{withtax:399}}</td></tr>
-    <tr><td>A basement cleanout filling about half the truck, including two old tube TVs</td><td>1/2 truck tier plus two TV fees</td><td>{{money:719}}</td><td>{{withtax:719}}</td></tr>
-    <tr><td>Clearing a one-car garage packed floor to ceiling</td><td>Often a full truck; confirmed on-site</td><td>{{tier:full}}</td><td>{{withtax:949}}</td></tr>
+    <tr><td>An old couch in a second-floor living room</td><td>One large item; stairs included</td><td>Starts at {{price:single_item.large.price_from}}</td></tr>
+    <tr><td>A garage corner of boxes, a bike, and a broken grill filling about a quarter of the truck</td><td>1/4 truck tier</td><td>{{tier:quarter}}</td></tr>
+    <tr><td>A basement cleanout filling about half the truck, including two old tube TVs</td><td>1/2 truck tier plus two TV fees</td><td>{{money:719}}</td></tr>
+    <tr><td>Clearing a one-car garage packed floor to ceiling</td><td>Often a full truck; confirmed on-site</td><td>{{tier:full}}</td></tr>
   </tbody>
 </table>
 </div>
-<p>The half-truck example: {{tier:half}} + 2 × {{surcharge:tv_monitor}} = {{money:719}}. Tax on surcharges is shown as an estimate; your invoice is the final word.</p>
+<p>The half-truck example: {{tier:half}} + 2 × {{surcharge:tv_monitor}} = {{money:719}}. New Jersey sales tax ({{tax_rate}}) is added to your total.</p>
 
 <h2 id="cost-factors">What changes the price of junk removal</h2>
 
