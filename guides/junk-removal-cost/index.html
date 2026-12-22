@@ -507,7 +507,7 @@ function gtag_report_conversion(url) {
 
 <h3 id="truck-loads">Loads priced by truck space</h3>
 <p>When you have more than one or two things, we price by how much room your items take up in our truck.</p>
-<div class="jjg-table-wrap"><table class="jjg-price-table"><caption>Jersey Junkers® published load prices (before tax) <span class="jjg-source-tag jjg-tag-published">Jersey Junkers® price</span></caption><thead><tr><th scope="col">Load size</th><th scope="col">Price</th><th scope="col">Notes</th></tr></thead><tbody><tr><td>Minimum load</td><td>$199</td><td>About half a large pickup truck load of junk, or a single item like a small sofa</td></tr><tr><td>1/4 truck</td><td>$399</td><td>About one large pickup truck load of junk</td></tr><tr><td>1/2 truck</td><td>$669</td><td>About two large pickup truck loads of junk</td></tr><tr><td>3/4 truck</td><td>$829</td><td>About three large pickup truck loads of junk</td></tr><tr><td>Full truck</td><td>$949</td><td>About four large pickup truck loads of junk</td></tr></tbody></table></div>
+<div class="jjg-table-wrap"><table role="table" class="jjg-price-table jjg-stack"><caption>Jersey Junkers® published load prices (before tax) <span class="jjg-source-tag jjg-tag-published">Jersey Junkers® price</span></caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Load size</th><th role="columnheader" scope="col">Price</th><th role="columnheader" scope="col">Notes</th></tr></thead><tbody role="rowgroup"><tr role="row"><td role="cell" data-label="Load size">Minimum load</td><td role="cell" data-label="Price">$199</td><td role="cell" data-label="Notes">About half a large pickup truck load of junk, or a single item like a small sofa</td></tr><tr role="row"><td role="cell" data-label="Load size">1/4 truck</td><td role="cell" data-label="Price">$399</td><td role="cell" data-label="Notes">About one large pickup truck load of junk</td></tr><tr role="row"><td role="cell" data-label="Load size">1/2 truck</td><td role="cell" data-label="Price">$669</td><td role="cell" data-label="Notes">About two large pickup truck loads of junk</td></tr><tr role="row"><td role="cell" data-label="Load size">3/4 truck</td><td role="cell" data-label="Price">$829</td><td role="cell" data-label="Notes">About three large pickup truck loads of junk</td></tr><tr role="row"><td role="cell" data-label="Load size">Full truck</td><td role="cell" data-label="Price">$949</td><td role="cell" data-label="Notes">About four large pickup truck loads of junk</td></tr></tbody></table></div>
 <p>Between those marks, the price moves in smaller steps: $199, $299, $399, $479, $549, $599, $669, $750, $789, $829, $879, $929, $949. A load that's a little over a quarter truck doesn't jump to the half-truck price.</p>
 
 <h3 id="fees">Fees that apply to specific items</h3>
@@ -527,14 +527,14 @@ function gtag_report_conversion(url) {
 <h2 id="examples">What typical jobs cost: worked examples</h2>
 <p class="jjg-label-illustrative"><strong>Illustrative examples.</strong> These show how our published prices apply to common situations. They are not records of specific completed jobs.</p>
 <div class="jjg-table-wrap">
-<table>
+<table role="table" class="jjg-stack">
   <caption>Illustrative pricing scenarios using Jersey Junkers® published prices</caption>
-  <thead><tr><th scope="col">Scenario</th><th scope="col">How it's priced</th><th scope="col">Price before tax</th></tr></thead>
-  <tbody>
-    <tr><td>An old couch in a second-floor living room</td><td>One large item; stairs included</td><td>Starts at $199</td></tr>
-    <tr><td>A garage corner of boxes, a bike, and a broken grill filling about a quarter of the truck</td><td>1/4 truck tier</td><td>$399</td></tr>
-    <tr><td>A basement cleanout filling about half the truck, including two old tube TVs</td><td>1/2 truck tier plus two TV fees</td><td>$719</td></tr>
-    <tr><td>Clearing a one-car garage packed floor to ceiling</td><td>Often a full truck; confirmed on-site</td><td>$949</td></tr>
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Scenario</th><th role="columnheader" scope="col">How it's priced</th><th role="columnheader" scope="col">Price before tax</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><td role="cell" data-label="Scenario">An old couch in a second-floor living room</td><td role="cell" data-label="How it&#x27;s priced">One large item; stairs included</td><td role="cell" data-label="Price before tax">Starts at $199</td></tr>
+    <tr role="row"><td role="cell" data-label="Scenario">A garage corner of boxes, a bike, and a broken grill filling about a quarter of the truck</td><td role="cell" data-label="How it&#x27;s priced">1/4 truck tier</td><td role="cell" data-label="Price before tax">$399</td></tr>
+    <tr role="row"><td role="cell" data-label="Scenario">A basement cleanout filling about half the truck, including two old tube TVs</td><td role="cell" data-label="How it&#x27;s priced">1/2 truck tier plus two TV fees</td><td role="cell" data-label="Price before tax">$719</td></tr>
+    <tr role="row"><td role="cell" data-label="Scenario">Clearing a one-car garage packed floor to ceiling</td><td role="cell" data-label="How it&#x27;s priced">Often a full truck; confirmed on-site</td><td role="cell" data-label="Price before tax">$949</td></tr>
   </tbody>
 </table>
 </div>
@@ -571,12 +571,12 @@ function gtag_report_conversion(url) {
 </ul>
 <p>National figures also often mix different services together:</p>
 <div class="jjg-table-wrap">
-<table>
+<table role="table" class="jjg-stack">
   <caption>Comparing price sources</caption>
-  <thead><tr><th scope="col">Source</th><th scope="col">What it measures</th><th scope="col">Range shown</th></tr></thead>
-  <tbody>
-    <tr><td>Jersey Junkers® published prices</td><td>Our full-service prices in five Central NJ counties, before tax</td><td>$99 to $949</td></tr>
-    <tr><td>1-800-GOT-JUNK? pricing guide <span class="jjg-source-tag">Industry estimate</span></td><td>National price ranges for volume loads across their U.S. locations</td><td>$112 to $1,142 (small to large loads)</td></tr>
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Source</th><th role="columnheader" scope="col">What it measures</th><th role="columnheader" scope="col">Range shown</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><td role="cell" data-label="Source">Jersey Junkers® published prices</td><td role="cell" data-label="What it measures">Our full-service prices in five Central NJ counties, before tax</td><td role="cell" data-label="Range shown">$99 to $949</td></tr>
+    <tr role="row"><td role="cell" data-label="Source">1-800-GOT-JUNK? pricing guide <span class="jjg-source-tag">Industry estimate</span></td><td role="cell" data-label="What it measures">National price ranges for volume loads across their U.S. locations</td><td role="cell" data-label="Range shown">$112 to $1,142 (small to large loads)</td></tr>
   </tbody>
 </table>
 </div>
@@ -592,15 +592,15 @@ function gtag_report_conversion(url) {
 <h2 id="alternatives">Cheaper and free alternatives</h2>
 <p>Paying for junk removal isn't always the right call. Here's how the other options compare:</p>
 <div class="jjg-table-wrap">
-<table>
+<table role="table" class="jjg-stack">
   <caption>Junk removal alternatives in New Jersey</caption>
-  <thead><tr><th scope="col">Option</th><th scope="col">Cost</th><th scope="col">Best when</th><th scope="col">Trade-off</th></tr></thead>
-  <tbody>
-    <tr><td>Town bulk trash pickup</td><td>Usually covered by local taxes; rules vary by town</td><td>You have a few items and can wait for the pickup date</td><td>You carry items to the curb; many towns limit items per pickup and exclude TVs and building materials</td></tr>
-    <tr><td>Self-haul to a county facility</td><td>Charged by weight, and rates vary by site (Monmouth County, for example, charges $130.25/ton including tax)</td><td>You have a truck and help</td><td>Your time, fuel, lifting, and ID and vehicle requirements at the scale</td></tr>
-    <tr><td>Donation</td><td>Free; some charities pick up</td><td>Furniture is clean and in good shape</td><td>Charities decline many items, especially upholstered pieces with wear</td></tr>
-    <tr><td>Dumpster rental</td><td>Varies by size and town; permits may apply on the street</td><td>Multi-week renovations where debris builds up</td><td>You do all the loading; weight limits and banned items still apply</td></tr>
-    <tr><td>Full-service junk removal</td><td>$99 to $949 at Jersey Junkers®</td><td>You want it gone in one visit without lifting</td><td>The highest cash cost of these options</td></tr>
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Option</th><th role="columnheader" scope="col">Cost</th><th role="columnheader" scope="col">Best when</th><th role="columnheader" scope="col">Trade-off</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><td role="cell" data-label="Option">Town bulk trash pickup</td><td role="cell" data-label="Cost">Usually covered by local taxes; rules vary by town</td><td role="cell" data-label="Best when">You have a few items and can wait for the pickup date</td><td role="cell" data-label="Trade-off">You carry items to the curb; many towns limit items per pickup and exclude TVs and building materials</td></tr>
+    <tr role="row"><td role="cell" data-label="Option">Self-haul to a county facility</td><td role="cell" data-label="Cost">Charged by weight, and rates vary by site (Monmouth County, for example, charges $130.25/ton including tax)</td><td role="cell" data-label="Best when">You have a truck and help</td><td role="cell" data-label="Trade-off">Your time, fuel, lifting, and ID and vehicle requirements at the scale</td></tr>
+    <tr role="row"><td role="cell" data-label="Option">Donation</td><td role="cell" data-label="Cost">Free; some charities pick up</td><td role="cell" data-label="Best when">Furniture is clean and in good shape</td><td role="cell" data-label="Trade-off">Charities decline many items, especially upholstered pieces with wear</td></tr>
+    <tr role="row"><td role="cell" data-label="Option">Dumpster rental</td><td role="cell" data-label="Cost">Varies by size and town; permits may apply on the street</td><td role="cell" data-label="Best when">Multi-week renovations where debris builds up</td><td role="cell" data-label="Trade-off">You do all the loading; weight limits and banned items still apply</td></tr>
+    <tr role="row"><td role="cell" data-label="Option">Full-service junk removal</td><td role="cell" data-label="Cost">$99 to $949 at Jersey Junkers®</td><td role="cell" data-label="Best when">You want it gone in one visit without lifting</td><td role="cell" data-label="Trade-off">The highest cash cost of these options</td></tr>
   </tbody>
 </table>
 </div>
