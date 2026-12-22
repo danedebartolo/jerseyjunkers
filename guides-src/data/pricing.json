@@ -140,5 +140,75 @@
       "label": "Extra labor, such as complex disassembly",
       "price": 249
     }
+  },
+  "job_ranges": {
+    "_source": "Dane, 2026-12-21: what these jobs usually run, from experience. Not flat prices; every job is still quoted.",
+    "hot_tub": {
+      "small": 400,
+      "average_low": 700,
+      "average_high": 800,
+      "complex": 1000
+    },
+    "shed": {
+      "small": 1000,
+      "average_low": 1500,
+      "average_high": 2000,
+      "large_low": 2500,
+      "large_high": 3000
+    },
+    "swing_set": {
+      "small": 399,
+      "average_low": 700,
+      "average_high": 900,
+      "large": 1000
+    },
+    "carpet_haul": {
+      "rooms_low": 400,
+      "rooms_high": 600,
+      "home_low": 700,
+      "home_high": 1000
+    },
+    "piano": {
+      "ground_low": 400,
+      "ground_high": 600,
+      "four_person": 600
+    },
+    "pool_table": {
+      "easy": 500,
+      "average_low": 600,
+      "average_high": 700,
+      "complex": 1000
+    },
+    "trampoline": {
+      "low": 350,
+      "typical": 400,
+      "high": 550
+    },
+    "basketball_hoop": {
+      "small_low": 199,
+      "small_high": 299,
+      "large_low": 299,
+      "large_high": 399,
+      "concrete": 600
+    },
+    "riding_mower": {
+      "typical": 399
+    },
+    "attic": {
+      "small_low": 669,
+      "small_high": 1000
+    },
+    "estate": {
+      "small": 1000,
+      "average_low": 1500,
+      "average_high": 2500,
+      "large": 5000
+    },
+    "hoarding": {
+      "small_low": 1500,
+      "small_high": 2000,
+      "large_low": 5000,
+      "large_high": 10000
+    }
   }
 }

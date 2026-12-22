@@ -208,5 +208,15 @@
     "label": "Jersey Junkers® built-in removal",
     "url": "https://www.jerseyjunkers.com/our-services/built-in-removal/",
     "accessed": "2026-12-18"
+  },
+  "hotspring-grandee": {
+    "label": "Hot Spring Grandee spec sheet (dry weight)",
+    "url": "https://www.hotspring.com/wp-content/uploads/2022/03/hot-spring-highlife-collection-grandee-specsheet-2021.pdf",
+    "accessed": "2026-12-22"
+  },
+  "jacuzzi-j485": {
+    "label": "Jacuzzi J-485 specifications",
+    "url": "https://www.jacuzzi.com/en-us/J-485.html",
+    "accessed": "2026-12-22"
   }
 }
