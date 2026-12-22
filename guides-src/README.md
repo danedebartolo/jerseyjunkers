@@ -40,4 +40,4 @@ Links to guides that aren't published yet render as plain text, so production ne
 2. Commit the built output into `/guides/`. Netlify keeps publishing the repo root, and the deploy process doesn't change.
 3. On first publish: append published guide URLs to `sitemap.xml`, add a "Guides" link to the sitewide nav, and link
    service pages to their guides.
-4. Wave 2: 301 `/above-ground-pool-removal-cost-nj/` to `/guides/above-ground-pool-removal-cost/`.
+4. Done: `_redirects` sends `/above-ground-pool-removal-cost-nj/` (301) to `/guides/above-ground-pool-removal-cost/`.

@@ -31,6 +31,9 @@
 # consolidated pricing pages
 /see-prices /how-we-price/ 301
 /single-item-prices /how-we-price/ 301
+# old pool cost page -> guide
+/above-ground-pool-removal-cost-nj  /guides/above-ground-pool-removal-cost/  301!
+/above-ground-pool-removal-cost-nj/  /guides/above-ground-pool-removal-cost/  301!
 # booking
 /book-appointment /book/ 301
 /book-online /book/ 301
