@@ -222,3 +222,20 @@
 .jjg ol.steps>li::before,.jjg ol.jjg-steps>li::before{content:counter(jjg-step);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Archivo',sans-serif;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
 .jjg ol.steps>li strong:first-child,.jjg ol.jjg-steps>li strong:first-child{display:block;color:var(--ink);margin-bottom:2px}
 @media(max-width:600px){.jjg ol.steps>li,.jjg ol.jjg-steps>li{padding:12px 14px 12px 56px}.jjg ol.steps>li::before,.jjg ol.jjg-steps>li::before{left:12px;width:30px;height:30px;font-size:15px}}
+/* Phones: each table row becomes a block so descriptions get the full width */
+@media(max-width:700px){
+.jjg table.jjg-stack,.jjg .jjg-stack caption,.jjg .jjg-stack tbody,.jjg .jjg-stack tr,.jjg .jjg-stack td{display:block}
+.jjg .jjg-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.jjg .jjg-stack tr{padding:13px 18px;border-bottom:1px solid var(--line)}
+.jjg .jjg-stack tbody tr:last-child{border-bottom:0}
+.jjg table.jjg-stack tbody tr td{padding:0;border:0;background:none}
+.jjg table.jjg-stack tbody tr:nth-child(even){background:#FBFAF6}
+.jjg .jjg-stack td:first-child{font-weight:700;color:var(--ink)}
+.jjg .jjg-stack td+td{margin-top:6px}
+.jjg .jjg-stack td+td[data-label]::before{content:attr(data-label) ": ";font-weight:700;font-size:14px;color:var(--ink)}
+.jjg .jjg-stack-2 td+td[data-label]::before{content:none}
+.jjg .jjg-price-table.jjg-stack tr{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline}
+.jjg .jjg-price-table.jjg-stack td{margin:0}
+.jjg .jjg-price-table.jjg-stack td:nth-child(3){grid-column:1/-1}
+.jjg .jjg-price-table.jjg-stack td+td[data-label]::before{content:none}
+}

@@ -161,6 +161,33 @@ def render_tokens(text):
     return re.sub(r"\{\{([a-z_]+(?::[^}]+)?)\}\}", sub, text)
 
 # ---------------------------------------------------------------- content
+def stack_tables(body):
+    """Mark tables whose text columns get squeezed on a phone. guides.css turns each row of a .jjg-stack
+    table into a full-width block there, using data-label for the column names. The ARIA roles keep it a
+    table for screen readers, because display:block drops the built-in ones."""
+    def text(cell):
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", cell)).strip()
+    def one(m):
+        t = m.group(0)
+        heads = [text(h) for h in re.findall(r"<th\b[^>]*>(.*?)</th>", t, flags=re.S)]
+        rows = [re.findall(r"<td\b[^>]*>(.*?)</td>", r, flags=re.S) for r in re.findall(r"<tr\b.*?</tr>", t, flags=re.S)]
+        if len(heads) < 3 and not any(len(text(c)) > 60 for r in rows for c in r[1:]):
+            return t
+        cls = "jjg-stack" if len(heads) > 2 else "jjg-stack jjg-stack-2"
+        t = re.sub(r'<table class="([^"]*)"', rf'<table class="\1 {cls}"', t, count=1) if re.match(r"<table class", t) \
+            else t.replace("<table", f'<table class="{cls}"', 1)
+        def row(r):
+            i = iter(heads)
+            def cell(_):
+                h = next(i)
+                return f'<td role="cell" data-label="{html.escape(html.unescape(h))}"' if h else '<td role="cell"'
+            return re.sub(r"<td\b", cell, r.group(0)).replace("<tr", '<tr role="row"', 1)
+        t = re.sub(r"<tr\b.*?</tr>", row, t, flags=re.S)
+        t = re.sub(r"<th\b", '<th role="columnheader"', t)
+        t = re.sub(r"<(thead|tbody)\b", r'<\1 role="rowgroup"', t)
+        return t.replace("<table", '<table role="table"', 1)
+    return re.sub(r"<table\b.*?</table>", one, body, flags=re.S)
+
 def parse(path):
     raw = path.read_text()
     m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->", raw, re.S)
@@ -406,7 +433,7 @@ def render_guide(g):
     indexable = g["status"] in INDEXABLE
     robots = "index, follow, max-image-preview:large" if indexable else "noindex, nofollow"
     cat = CAT_BY_KEY[g["category"]]
-    body = fix_internal_links(render_tokens(g["body_src"]), slug)
+    body = stack_tables(fix_internal_links(render_tokens(g["body_src"]), slug))
     quick = render_tokens(g.get("quick_answer", ""))
     takeaways = [render_tokens(t) for t in g.get("takeaways", [])]
     faq = [{"q": render_tokens(f["q"]), "a": render_tokens(f["a"])} for f in g.get("faq", [])]
