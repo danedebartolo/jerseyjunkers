@@ -106,9 +106,13 @@ def ul(items, cls=""):
     c = f' class="{cls}"' if cls else ""
     return f"<ul{c}>" + "".join(f"<li>{html.escape(i)}</li>" for i in items) + "</ul>"
 
-def tiers_table():
+def tiers_table(material="junk"):
+    """Load prices. {{tiers_table:carpet}} describes each load in carpet instead of junk."""
+    def note(t):
+        n = t.get("note", "")
+        return n if material == "junk" else n.split(", or ")[0].replace("of junk", f"of {material}")
     rows = "".join(
-        f"<tr><td>{html.escape(t['label'])}</td><td>{money(t['price'])}</td><td>{money(t['price'] * (1 + TAX))}</td><td>{html.escape(t.get('note', ''))}</td></tr>"
+        f"<tr><td>{html.escape(t['label'])}</td><td>{money(t['price'])}</td><td>{money(t['price'] * (1 + TAX))}</td><td>{html.escape(note(t))}</td></tr>"
         for t in PRICING["volume_tiers"])
     return ('<div class="jjg-table-wrap"><table class="jjg-price-table"><caption>Jersey Junkers® published load prices '
             f'<span class="jjg-source-tag jjg-tag-published">Jersey Junkers® price</span></caption><thead><tr><th scope="col">Load size</th>'
@@ -140,6 +144,8 @@ def render_tokens(text):
             return html.escape(str(dig(COMPANY, arg)))
         if kind == "link":
             return COMPANY["links"][arg]
+        if kind == "tiers_table" and arg:
+            return tiers_table(arg)
         simple = {
             "tax_rate": f"{TAX*100:.3f}%",
             "step_count": str(len(PRICING["volume_steps"])),
