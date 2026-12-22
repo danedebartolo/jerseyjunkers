@@ -83,6 +83,40 @@ def figure(key):
             f'<img src="{base}-1200.jpg" srcset="{ss("jpg")}" sizes="(max-width: 760px) 100vw, 736px" '
             f'width="{w}" height="{h}" alt="{esc(info["alt"])}" loading="lazy" decoding="async"></picture>'
             f'<figcaption>{esc(info["caption"])}</figcaption></figure>')
+
+THUMB_WIDTHS = (480, 800)
+
+def gallery(keys):
+    """'Photos from our jobs' grid. Thumbnails go to /guides/img/<key>-sm-<w>.(webp|jpg), cropped to 4:3 in CSS."""
+    from PIL import Image, ImageOps
+    out_dir = DIST / "guides" / "img"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    items = ""
+    for key in keys:
+        if key not in IMAGES:
+            raise SystemExit(f"gallery: unknown image {key}")
+        info = IMAGES[key]
+        src = SITE_REPO / info["src"].lstrip("/")
+        if not src.exists():
+            raise SystemExit(f"image {key}: source not found at {src}")
+        im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+        srcset = []
+        for w in THUMB_WIDTHS:
+            r = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+            webp = out_dir / f"{key}-sm-{w}.webp"
+            if not webp.exists():
+                r.save(webp, "WEBP", quality=76, method=6)
+            srcset.append(f"/guides/img/{key}-sm-{w}.webp {r.width}w")
+        jpg = out_dir / f"{key}-sm-{THUMB_WIDTHS[-1]}.jpg"
+        if not jpg.exists():
+            r.save(jpg, "JPEG", quality=78, optimize=True, progressive=True)
+        sizes = "(max-width: 640px) 50vw, 368px"
+        items += (f'<li><figure><picture><source type="image/webp" srcset="{", ".join(srcset)}" sizes="{sizes}">'
+                  f'<img src="/guides/img/{key}-sm-{THUMB_WIDTHS[-1]}.jpg" width="{r.width}" height="{r.height}" '
+                  f'alt="{esc(info["alt"])}" loading="lazy" decoding="async"></picture>'
+                  f'<figcaption>{esc(info["caption"])}</figcaption></figure></li>')
+    return f'\n<h2 id="job-photos">Photos from our jobs</h2>\n<ul class="jjg-gallery">{items}</ul>\n'
+
 TAX = PRICING["sales_tax_rate"]
 warnings = []
 
@@ -369,6 +403,8 @@ def render_guide(g):
     robots = "index, follow, max-image-preview:large" if indexable else "noindex, nofollow"
     cat = CAT_BY_KEY[g["category"]]
     body = fix_internal_links(render_tokens(g["body_src"]), slug)
+    if g.get("gallery"):
+        body += gallery(g["gallery"])
     quick = render_tokens(g.get("quick_answer", ""))
     takeaways = [render_tokens(t) for t in g.get("takeaways", [])]
     faq = [{"q": render_tokens(f["q"]), "a": render_tokens(f["a"])} for f in g.get("faq", [])]

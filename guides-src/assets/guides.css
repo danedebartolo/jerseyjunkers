@@ -156,6 +156,18 @@
 .jjg .jjg-figure{margin:0 0 30px}
 .jjg-figure img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;border-radius:var(--jjg-radius);background:var(--cloud)}
 .jjg-figure figcaption{font-size:14px;color:var(--jjg-muted);margin-top:8px}
+/* Job photo grid: 3 across (2 when the count leaves a pair), 2 across on phones */
+.jjg .jjg-gallery{list-style:none;padding:0;margin:14px 0 34px;display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+.jjg-gallery li{margin:0;min-width:0}
+.jjg .jjg-gallery figure{margin:0}
+.jjg-gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--jjg-radius);background:var(--cloud)}
+.jjg-gallery figcaption{font-size:14px;line-height:1.35;color:var(--jjg-muted);margin-top:6px}
+@media(max-width:640px){.jjg-gallery li:first-child:nth-last-child(odd){grid-column:1/-1}}
+@media(min-width:641px){
+.jjg .jjg-gallery{grid-template-columns:repeat(6,1fr);gap:16px 12px}
+.jjg-gallery li{grid-column:span 2}
+.jjg-gallery li:first-child:nth-last-child(3n+2),.jjg-gallery li:first-child:nth-last-child(3n+2)+li,.jjg-gallery li:first-child:nth-last-child(4),.jjg-gallery li:first-child:nth-last-child(4)~li{grid-column:span 3}
+}
 /* Item picker hub (v3) */
 .jjg .jjg-picker{list-style:none;padding:0;margin:22px 0 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .jjg-picker li{margin:0}

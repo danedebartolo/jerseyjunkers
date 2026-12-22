@@ -188,5 +188,445 @@
     "src": "/images/built-in-removal-hero.jpg",
     "alt": "A full wall of gray built-in cabinets and shelving in a carpeted room",
     "caption": "A wall-to-wall built-in unit we removed."
+  },
+  "hot-tub-sunroom-before": {
+    "src": "/images/36a716_20d2bbf04494463d90820c220847af80_a552c7.jpg",
+    "alt": "Crew member checking a hot tub inside a tiled sunroom before removal",
+    "caption": "Before: a tub inside a sunroom"
+  },
+  "hot-tub-sunroom-cut": {
+    "src": "/images/36a716_668620155ad1421899a9340c1efe9234_a552c7.jpg",
+    "alt": "Hot tub cut into sections inside a sunroom, with floor protection underneath",
+    "caption": "Cut apart on site"
+  },
+  "hot-tub-sunroom-after": {
+    "src": "/images/36a716_67b9e9bcd4484791b6f642fd73b6c730_a552c7.jpeg",
+    "alt": "The same tiled sunroom, empty and clean after the hot tub was removed",
+    "caption": "After: the same room, cleared"
+  },
+  "hot-tub-deck-cut": {
+    "src": "/images/36a716_8b9438aed8a744b8bda58c3477ca3f1a_a552c7.jpg",
+    "alt": "Crew member cutting up a blue hot tub set into a deck",
+    "caption": "Cutting up a tub set into a deck"
+  },
+  "hot-tub-deck-after": {
+    "src": "/images/36a716_22103e696daa474a8618a70e52e12561_a552c7.jpeg",
+    "alt": "Empty concrete pad framed by decking where a hot tub used to sit",
+    "caption": "The empty pad after removal"
+  },
+  "hot-tub-dolly": {
+    "src": "/images/36a716_b44831fddd0b49d89781f39a81c0b156_a552c7.jpeg",
+    "alt": "Silver hot tub strapped on its side on a dolly beside a house",
+    "caption": "Rolled out whole on a dolly"
+  },
+  "hot-tub-strapped": {
+    "src": "/images/36a716_b50e8851c43d45c49fc550689adb6c37_a552c7.jpeg",
+    "alt": "Blue hot tub strapped down and tilted at the back of a truck",
+    "caption": "Strapped and going onto the truck"
+  },
+  "hot-tub-teal": {
+    "src": "/images/36a716_1b29afcd06ce4d178769e3263dc2e62d_a552c7.jpg",
+    "alt": "Teal hot tub standing on its side next to a white picket fence",
+    "caption": "Tipped on its side to move"
+  },
+  "hot-tub-crew": {
+    "src": "/images/36a716_1be5f41fe7104aa8bcb514cc294944e8_a552c7.jpg",
+    "alt": "Crew member leaning into a drained blue hot tub on a wooden deck",
+    "caption": "Taking a tub apart on a deck"
+  },
+  "pool-before": {
+    "src": "/images/36a716_4e0b6adc28924ed9b20add34fc6f6aae_a552c7.jpg",
+    "alt": "Round above-ground pool with a blue winter cover in a backyard",
+    "caption": "Before removal"
+  },
+  "pool-walls-open": {
+    "src": "/images/36a716_c04c03ec385d4b4796528111fc4ff803_a552c7.jpg",
+    "alt": "Above-ground pool with its metal walls cut open",
+    "caption": "Walls opened up"
+  },
+  "pool-in-deck": {
+    "src": "/images/36a716_23a0cadaeab4442fa1f3ba20b038b067_a552c7_d6ea9.jpeg",
+    "alt": "Above-ground pool surrounded by a deck, with the liner cut into pieces",
+    "caption": "A pool built into a deck"
+  },
+  "pool-crew": {
+    "src": "/images/36a716_a1189f6fc9ac44cb98064fe902415f87_a552c7.jpg",
+    "alt": "Crew member taking apart an above-ground pool wall and railing",
+    "caption": "Taking down the walls"
+  },
+  "pool-panels": {
+    "src": "/images/36a716_5556d1b65d924ba08f1e34cd3355a0be_a552c7.jpeg",
+    "alt": "Pool wall panels and framing stacked in a yard during removal",
+    "caption": "Panels and framing coming out"
+  },
+  "pool-liner": {
+    "src": "/images/36a716_e0dd0ac935244bd6a8bb54fdd5d04b2e_a552c7.jpeg",
+    "alt": "Above-ground pool with the liner pulled out and barrels ready for debris",
+    "caption": "Liner out, wall coming down"
+  },
+  "pool-liner-pile": {
+    "src": "/images/36a716_796eb3df47774c9fb2b46d0948d5d31a_a552c7_69e65.jpeg",
+    "alt": "Pool liner and cover piled inside a half-removed above-ground pool",
+    "caption": "Liner down, walls still up"
+  },
+  "pool-after": {
+    "src": "/images/36a716_445acb9121a543539d4eb0ed51da9ad9_a552c7.jpeg",
+    "alt": "Bare oval of sand in a lawn where an above-ground pool stood",
+    "caption": "After: just the sand base"
+  },
+  "pool-after-round": {
+    "src": "/images/36a716_aa5acd9c05a941e9b8f48968b1105756_a552c7.jpeg",
+    "alt": "Round bed of sand edged with stone after a pool was removed",
+    "caption": "Another yard, cleared"
+  },
+  "shed-before-woods": {
+    "src": "/images/36a716_a19112742ca64488b5266bd0ee66d893_a552c7.jpeg",
+    "alt": "Old wooden shed at the edge of a wooded yard",
+    "caption": "Before: an old wooden shed"
+  },
+  "shed-knocked-down": {
+    "src": "/images/36a716_e87ea2a141354627a4c07c3687db0f0e_a552c7_ee814.jpeg",
+    "alt": "The same wooden shed knocked down into roof and wall sections",
+    "caption": "The same shed, down"
+  },
+  "shed-siding-off": {
+    "src": "/images/36a716_514a21a6ac6941408af5335a7d39a273_a552c7_8e12d.jpeg",
+    "alt": "Shed stripped to its frame with a pile of siding on the lawn",
+    "caption": "Siding off, frame next"
+  },
+  "shed-crew-frame": {
+    "src": "/images/36a716_ad7852bd351e49b3be40037669eb6a12_a552c7.jpeg",
+    "alt": "Crew members working inside a shed stripped to its frame",
+    "caption": "Crew stripping the walls"
+  },
+  "shed-crew-wheelbarrow": {
+    "src": "/images/36a716_86058c23f4f4436e83bd66cc107f9c6a_a552c7_4f0d5.jpeg",
+    "alt": "Crew member with a wheelbarrow clearing out an open-sided shed",
+    "caption": "Clearing debris as we go"
+  },
+  "shed-playhouse": {
+    "src": "/images/36a716_f07431ffa1aa456b8ebac60d471fd5b7_a552c7.jpeg",
+    "alt": "Crew member taking apart a barn-style shed with white shutters",
+    "caption": "A barn-style shed coming apart"
+  },
+  "shed-metal": {
+    "src": "/images/36a716_b0ea9859f794490a91f1f81e88fbdc34_a552c7_fc1e4.jpeg",
+    "alt": "Rusted metal shed full of debris beside the woods",
+    "caption": "A rusted metal shed"
+  },
+  "shed-painted": {
+    "src": "/images/36a716_52aa6b33c8514dfcbaec556e23302e51_a552c7_b28bc.jpeg",
+    "alt": "Small white shed with peeling paint beside a wooden deck",
+    "caption": "A backyard shed before removal"
+  },
+  "shed-after": {
+    "src": "/images/36a716_80ea2b22dc944353a85a504f1bf9f16e_a552c7.jpeg",
+    "alt": "Bare dirt patch along a wooden fence after a shed was removed",
+    "caption": "After: cleared to the ground"
+  },
+  "deck-before": {
+    "src": "/images/36a716_e465d6dea74a49d9a5356b6645034f6f_a552c7.jpg",
+    "alt": "Low weathered wooden deck with tools set on top",
+    "caption": "Before removal"
+  },
+  "deck-cutting": {
+    "src": "/images/36a716_82cee777e85b406b8103e6f821eddb47_a552c7.jpeg",
+    "alt": "Crew member cutting deck boards with a reciprocating saw",
+    "caption": "Cutting up the boards"
+  },
+  "deck-pool": {
+    "src": "/images/36a716_df8b833319b3408d8d321386a715a8ce_a552c7.jpeg",
+    "alt": "Deck boards pulled up and piled beside a covered above-ground pool",
+    "caption": "A pool deck partway through"
+  },
+  "deck-after": {
+    "src": "/images/36a716_1b11451d09a64721bad5c21b8f1799fd_a552c7.jpg",
+    "alt": "Yard with only footings left after a deck was removed",
+    "caption": "The yard with the deck gone"
+  },
+  "swing-set-tower": {
+    "src": "/images/36a716_294efd7e88f64ca9b7352dbc7389b992_a552c7_39b72.jpeg",
+    "alt": "Wooden swing set with a climbing wall and covered tower",
+    "caption": "A tower set before removal"
+  },
+  "swing-set-large": {
+    "src": "/images/36a716_7b2392af27d84190bb32ba8c2667621a_a552c7_2e1d7.png",
+    "alt": "Large wooden playset with two towers and green slides",
+    "caption": "A large two-tower playset"
+  },
+  "swing-set-slide": {
+    "src": "/images/36a716_564c3d7d9912467d9817d34daa027ff1_a552c7_bb0b5.jpg",
+    "alt": "Crew member unbolting a blue slide from a wooden playset",
+    "caption": "Taking off the slide"
+  },
+  "swing-set-tipped": {
+    "src": "/images/36a716_35d2a736d86c44fd925b48d8a46e8b5a_a552c7.jpg",
+    "alt": "Wooden playset tipped on its side while a crew member takes it apart",
+    "caption": "Tipped over and taken apart"
+  },
+  "swing-set-sections": {
+    "src": "/images/36a716_a6a26c7cdf60414694e69b96d1c39854_1977c9.jpg",
+    "alt": "Playset broken into sections on a lawn with a crew member working",
+    "caption": "Broken down into sections"
+  },
+  "swing-set-old": {
+    "src": "/images/36a716_1fa6396c0ff34f7288cfe588e17b1b13_a552c7.jpeg",
+    "alt": "Weathered wooden playset with monkey bars next to trees",
+    "caption": "An older set with monkey bars"
+  },
+  "trampoline-before": {
+    "src": "/images/36a716_b800e4acbf9747a28771fc27104bc249_a552c7.jpeg",
+    "alt": "Large trampoline with a safety net in a backyard",
+    "caption": "Before removal"
+  },
+  "trampoline-mat-off": {
+    "src": "/images/36a716_8fd1ff1b6b6043b09688899a1fc57648_a552c7_2cca5.jpeg",
+    "alt": "The same trampoline with the mat and net coming off the frame",
+    "caption": "Net and mat coming off"
+  },
+  "trampoline-net": {
+    "src": "/images/36a716_bf69c42870df465ab456a666adadb64a_a552c7_a0f40.jpeg",
+    "alt": "Trampoline with a torn safety net and ladder on a mulch bed",
+    "caption": "A netted trampoline before removal"
+  },
+  "trampoline-after": {
+    "src": "/images/36a716_83b7743988414323ad961ebb5eb62746_a552c7_9a2a7.jpeg",
+    "alt": "The same mulch bed, empty after the trampoline was removed",
+    "caption": "The same spot after"
+  },
+  "trampoline-partway": {
+    "src": "/images/36a716_9638b32089934b3197f9e8303abfc5e9_a552c7.jpeg",
+    "alt": "Trampoline frame partly taken apart with blue padding on the grass",
+    "caption": "Pads off, frame next"
+  },
+  "trampoline-old": {
+    "src": "/images/c2fb4f_7c411f946f74466d9ccce7f2a58f3aaf_a552c7_2bee1.png",
+    "alt": "Old trampoline covered in leaves with its mat detached from the springs",
+    "caption": "An old one covered in leaves"
+  },
+  "pool-table-teal": {
+    "src": "/images/36a716_f61adeb985b0449e98fd291b1921ebcf_a552c7.jpg",
+    "alt": "Pool table with teal felt and leather pockets in a room with wood floors",
+    "caption": "Before: a slate table with teal felt"
+  },
+  "pool-table-slate": {
+    "src": "/images/36a716_c76691a728a74d8dbaaee01a8d440689_a552c7.jpg",
+    "alt": "Slate slabs of a pool table exposed with the felt and rails removed",
+    "caption": "Felt and rails off, slate exposed"
+  },
+  "pool-table-green": {
+    "src": "/images/36a716_f8dfbf537c4c4d4d9785953b5fd58913_a552c7.jpg",
+    "alt": "Pool table with worn green felt in a carpeted basement",
+    "caption": "A basement table before removal"
+  },
+  "basketball-hoop-inground": {
+    "src": "/images/36a716_cc2015776945e79da3781dc024992e74.jpg",
+    "alt": "In-ground basketball hoop with a clear backboard beside a driveway",
+    "caption": "An in-ground hoop before removal"
+  },
+  "basketball-hoop-after": {
+    "src": "/images/36a716_3b9f76a938e1e0db3354bf51421d5127.jpg",
+    "alt": "Driveway and lawn with the basketball hoop gone and planters in its place",
+    "caption": "The driveway after a hoop came out"
+  },
+  "mower-loading": {
+    "src": "/images/36a716_42bc0c111d2b0bd089a9b344b8c9fd9c.jpg",
+    "alt": "Crew loading a green riding mower up ramps into a Jersey Junkers® pickup",
+    "caption": "A riding mower going up the ramps"
+  },
+  "log-splitter": {
+    "src": "/images/36a716_0b4545ff810191021f903a3a8826e59e.jpg",
+    "alt": "Log splitter hitched behind a Jersey Junkers® pickup truck",
+    "caption": "A log splitter on its way out"
+  },
+  "built-in-before": {
+    "src": "/images/built-in-before.jpg",
+    "alt": "Wall of maple built-in cabinets with a desk",
+    "caption": "Before: a full wall of cabinets and desk"
+  },
+  "built-in-after": {
+    "src": "/images/built-in-after.jpg",
+    "alt": "The same wall, empty and clean after the built-in was removed",
+    "caption": "After: the same wall"
+  },
+  "storage-furniture": {
+    "src": "/images/36a716_807d06e4ab0e4903b6805a9538b70914_a552c7.jpg",
+    "alt": "Storage unit filled with furniture, bins, and loose items",
+    "caption": "A mixed unit before cleanout"
+  },
+  "storage-stacked": {
+    "src": "/images/36a716_64ac79d10b8e4763b867df95f6fa0185_a552c7.jpeg",
+    "alt": "Storage unit stacked with boxes, bins, and wrapped furniture",
+    "caption": "Boxes stacked to the walls"
+  },
+  "storage-truck": {
+    "src": "/images/36a716_54cd784c0dfa4fce994e28499f4bef21_a552c7.jpeg",
+    "alt": "Loaded truck backed up to an open storage unit",
+    "caption": "Truck backed up to the unit"
+  },
+  "storage-dressers": {
+    "src": "/images/36a716_8c8afc16d09e43a39ba850ef89d68edb_a552c7.jpg",
+    "alt": "Crew member loading wooden dressers onto a truck at a storage facility",
+    "caption": "Loading dressers from a unit"
+  },
+  "storage-loaded": {
+    "src": "/images/36a716_92722ef715d341b7ba595711f78980e8_a552c7.jpeg",
+    "alt": "Truck loaded with boxes, a wicker chair, and an old TV outside a storage facility",
+    "caption": "Loaded up at a storage facility"
+  },
+  "storage-swept": {
+    "src": "/images/36a716_de4a2bdf66304ef2977f7258f46ce154_a552c7.jpg",
+    "alt": "Crew member sweeping an empty storage unit",
+    "caption": "Emptied and swept out"
+  },
+  "drywall-crew": {
+    "src": "/images/36a716_cb65b86cad454ed4ad1e3fbd4729360a_a552c7.jpeg",
+    "alt": "Crew member picking up a large pile of torn-out drywall",
+    "caption": "Clearing torn-out drywall"
+  },
+  "flooring-pile": {
+    "src": "/images/36a716_8ae6396e42c14b46b66a3c6388771ec4_a552c7.jpeg",
+    "alt": "Large pile of torn-up wood flooring and trim",
+    "caption": "Torn-up flooring and trim"
+  },
+  "lumber-truck": {
+    "src": "/images/36a716_35f6ee7912fd49bea238929d18e2283a_a552c7.jpg",
+    "alt": "Truck packed with scrap lumber and renovation debris",
+    "caption": "A truckload of scrap lumber"
+  },
+  "couch-chairs-truck": {
+    "src": "/images/36a716_bfe88e8f3b83494aba1e68869244548c_a552c7.jpeg",
+    "alt": "Brown couch, wooden chairs, and a side table in the back of a truck",
+    "caption": "A couch, chairs, and a table"
+  },
+  "sectional-truck": {
+    "src": "/images/36a716_69f634cb77fa4223b0a60773f86556ea_a552c7.jpeg",
+    "alt": "Pieces of a dark sectional sofa in the back of a truck",
+    "caption": "A sectional, loaded in pieces"
+  },
+  "fridge-sofa-truck": {
+    "src": "/images/36a716_f02930ac54324b4887fa5b0fe086c749_a552c7.jpg",
+    "alt": "White refrigerator on top of a sofa in the back of a truck",
+    "caption": "A fridge and sofa, same trip"
+  },
+  "cardboard-alley": {
+    "src": "/images/36a716_7183beda345d45df9b9f9ef0d132ca6a_a552c7.jpeg",
+    "alt": "Large pile of cardboard boxes beside a truck behind a commercial building",
+    "caption": "Cardboard behind a business"
+  },
+  "medical-equipment": {
+    "src": "/images/36a716_0321c922168b4a5db2ddb195cbb1f8c8_a552c7.jpg",
+    "alt": "Row of old medical machines in a storage area",
+    "caption": "Old medical equipment"
+  },
+  "store-shelving": {
+    "src": "/images/36a716_1584db02e7bd49e9842c4b7cd8ef3309_a552c7.jpg",
+    "alt": "Empty retail shelving in a large store",
+    "caption": "Retail store shelving"
+  },
+  "cubicles": {
+    "src": "/images/36a716_3e3ef36e731d46728707a595537f92f0_a552c7.jpg",
+    "alt": "Rows of empty office cubicles",
+    "caption": "Office cubicles"
+  },
+  "file-cabinets": {
+    "src": "/images/36a716_7aed8eb0c8d04bca8b7d67281e0d0aec_a552c7.jpg",
+    "alt": "Long row of metal filing cabinets in an office",
+    "caption": "A long row of file cabinets"
+  },
+  "display-case": {
+    "src": "/images/36a716_b39a0010afe44817994fe032aefa967b_a552c7.jpg",
+    "alt": "Refrigerated display case beside a loaded truck",
+    "caption": "A refrigerated display case"
+  },
+  "office-storage": {
+    "src": "/images/36a716_7aec7f3e9aa544fba5e9209b1100fb31_a552c7.jpg",
+    "alt": "Office storage room full of boxes, shelving, and chairs",
+    "caption": "A packed office storage room"
+  },
+  "stockroom": {
+    "src": "/images/36a716_d702954f9d974a6cafab01d3db977579_a552c7.jpeg",
+    "alt": "Stockroom with metal shelving, boxes, and supplies",
+    "caption": "A stockroom before cleanout"
+  },
+  "conference-room": {
+    "src": "/images/36a716_71cd874ec4ec44ab85dc5682636e240a_a552c7_80c6f.jpg",
+    "alt": "Conference table and office chairs in a meeting room",
+    "caption": "A conference room set"
+  },
+  "monitors-pallet": {
+    "src": "/images/36a716_ee109849c3a340d4abde458d0ff415a1_a552c7.jpg",
+    "alt": "Pallet stacked with used computer monitors",
+    "caption": "A pallet of old monitors"
+  },
+  "basement-full": {
+    "src": "/images/36a716_b19fb15eea804cfe85e7903cf50f6b97_a552c7_64d38.jpg",
+    "alt": "Unfinished basement filled with boxes, bins, and shelving",
+    "caption": "A full basement before cleanout"
+  },
+  "basement-corner-before": {
+    "src": "/images/hoard-before-1.jpg",
+    "alt": "Basement corner packed with clothes, boxes, and bags",
+    "caption": "Before: a packed basement"
+  },
+  "basement-corner-after": {
+    "src": "/images/hoard-after-2.jpg",
+    "alt": "Bare block wall and clean floor of a basement after a cleanout",
+    "caption": "After: down to the bare wall"
+  },
+  "hoarding-bathroom": {
+    "src": "/images/36a716_fe1724495b53337222f5c448b14030ab.jpg",
+    "alt": "Room filled to the windowsill with clothes, bags, and household items",
+    "caption": "A room filled to the windowsill"
+  },
+  "driveway-pile": {
+    "src": "/images/36a716_ab80a05b13544380a8c3dfd630926d90_a552c7.jpeg",
+    "alt": "Crew member walking up to a large pile of household items in a driveway",
+    "caption": "A big driveway pile"
+  },
+  "garage-bags": {
+    "src": "/images/36a716_4e72dfb1c35847d29f6a8284bc346a6b_a552c7.jpg",
+    "alt": "Crew member next to trash bags, bins, and household items outside a garage",
+    "caption": "Bags and bins outside a garage"
+  },
+  "side-yard-pile": {
+    "src": "/images/36a716_f7283187276447f888b834507c05af00_a552c7_fbc7d.jpeg",
+    "alt": "Boxes, bins, and bags stacked along the side of a house",
+    "caption": "Stacked and ready to go"
+  },
+  "garage-toys": {
+    "src": "/images/36a716_5f0375e904a84216864ceaf99c36689a_a552c7.png",
+    "alt": "Garage packed with toys, trash cans, bags, and boxes",
+    "caption": "A packed garage before cleanout"
+  },
+  "garage-cardboard": {
+    "src": "/images/36a716_cc7fc5caf4b140fabedcab71ff2a5355_a552c7.jpeg",
+    "alt": "Garage filled with empty cardboard boxes and packaging",
+    "caption": "A garage full of boxes"
+  },
+  "load-full": {
+    "src": "/images/36a716_83dd5b8733f44fc8a5eb8d72adb371c8_a552c7.jpg",
+    "alt": "Truck filled to the top with furniture, boxes, and an old TV",
+    "caption": "A full truck load"
+  },
+  "load-minimum": {
+    "src": "/images/36a716_630d717992e749a8ba49c9ececf0a5c5_a552c7.jpg",
+    "alt": "Small dresser and rocking chair in an otherwise empty truck",
+    "caption": "Minimum load"
+  },
+  "load-quarter": {
+    "src": "/images/36a716_0854235a275c46649a80d7a5c10cad0a_a552c7.jpg",
+    "alt": "Truck about a quarter full of wood, metal, and furniture",
+    "caption": "About 1/4 truck load"
+  },
+  "load-half": {
+    "src": "/images/36a716_ffd77826b1ad40df870d3d4bc5943701_a552c7.png",
+    "alt": "Truck about half full of furniture, bins, and scrap wood",
+    "caption": "About 1/2 truck load"
+  },
+  "load-three-quarter": {
+    "src": "/images/36a716_a15159ba0d254b3a89c22381c439da82_a552c7.jpg",
+    "alt": "Truck about three-quarters full of furniture, bins, and a generator",
+    "caption": "About 3/4 truck load"
   }
 }
