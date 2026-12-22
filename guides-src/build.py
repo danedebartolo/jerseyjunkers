@@ -300,6 +300,44 @@ QUOTE_FIRST = {
 def is_quote_first(g):
     return g["slug"] in QUOTE_FIRST or g.get("quote_first") is True
 
+# Plain names for the service pages, used in the one-line link under each guide's buttons.
+SERVICE_PAGES = {
+    "/our-services/above-ground-pool-removal/": "above-ground pool removal service",
+    "/our-services/appliance-removal/": "appliance removal service",
+    "/our-services/basketball-hoop-removal/": "basketball hoop removal service",
+    "/our-services/billiard-table-removal/": "pool table removal service",
+    "/our-services/built-in-removal/": "built-in removal service",
+    "/our-services/cleanouts/": "cleanout service",
+    "/our-services/construction-waste-removal/": "construction debris removal service",
+    "/our-services/deck-removal/": "deck removal service",
+    "/our-services/e-waste-removal/": "electronics removal service",
+    "/our-services/estate-clean-outs/": "estate cleanout service",
+    "/our-services/furniture-removal/": "furniture removal service",
+    "/our-services/hoarding-cleanup/": "hoarding cleanout service",
+    "/our-services/hot-tub-removal/": "hot tub removal service",
+    "/our-services/junk-removal/": "junk removal service",
+    "/our-services/riding-mower-removal/": "riding mower removal service",
+    "/our-services/shed-removal/": "shed removal service",
+    "/our-services/storage-unit-junk-removal/": "storage unit cleanout service",
+    "/our-services/swing-set-removal/": "swing set removal service",
+    "/our-services/trampoline-removal/": "trampoline removal service",
+    "/commercial/": "commercial junk removal service",
+    "/commercial-bulk-pickup/": "monthly bulk pickup program",
+    "/locations/mercer-county-service/": "junk removal service in Mercer County",
+    "/locations/middlesex-county-service/": "junk removal service in Middlesex County",
+    "/locations/monmouth-county-service/": "junk removal service in Monmouth County",
+    "/locations/ocean-county-service/": "junk removal service in Ocean County",
+    "/locations/somerset-county-service/": "junk removal service in Somerset County",
+}
+
+def service_line(g):
+    """One line linking a guide to its service page: the first service_links entry that is a service page."""
+    for link in g["service_links"]:
+        name = SERVICE_PAGES.get(link["href"])
+        if name:
+            return f'\n  <p class="jjg-cta-more">Learn more about our <a href="{link["href"]}">{name}</a>.</p>'
+    return ""
+
 def cta_block(g):
     if is_quote_first(g):
         return f"""<aside class="jjg-cta-card" aria-label="Get a quote from Jersey Junkers®">
@@ -308,7 +346,7 @@ def cta_block(g):
   <div class="jjg-cta-actions">
     <a class="jjg-btn jjg-btn-primary" href="{COMPANY['links']['quote']}" data-jj-event="quote_click">Request a quote</a>
     <a class="jjg-btn" {tel_attrs()} data-jj-event="phone_click">Call {COMPANY['phone_display']}</a>
-  </div>
+  </div>{service_line(g)}
 </aside>"""
     cat = g["category"]
     if cat == "pricing":
@@ -324,7 +362,7 @@ def cta_block(g):
     <a class="jjg-btn jjg-btn-primary" href="{COMPANY['links']['book']}" data-jj-event="book_click">Check availability</a>
     <a class="jjg-btn" href="{primary[1]}" data-jj-event="{primary[2]}">{primary[0]}</a>
     <a class="jjg-btn jjg-btn-link" {tel_attrs()} data-jj-event="phone_click">Call {COMPANY['phone_display']}</a>
-  </div>
+  </div>{service_line(g)}
 </aside>"""
 
 def request_form(slug="hub"):
